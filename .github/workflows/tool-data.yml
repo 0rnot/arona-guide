@@ -9,7 +9,10 @@ name: tool-data
 
 on:
   schedule:
-    - cron: "41 3 * * *"   # 毎日 1 回（UTC 3:41 ＝ JST 12:41）
+    # 6 時間ごと（UTC 3:41/9:41/15:41/21:41）。**GitHub の schedule は数時間遅れる**
+    # （11/25〜28 は JST 21〜22 時台に走った）ので、1 日 1 回だと新キャラの data.js が
+    # 丸 1 日以上遅れることがある。2026-11-29 に増やした。変わらなければ commit しない。
+    - cron: "41 3,9,15,21 * * *"
   workflow_dispatch:
   push:
     paths:
