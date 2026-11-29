@@ -66,8 +66,10 @@ jobs:
             echo "変化なし"
             exit 0
           fi
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 作者は先生（noreply のアドレス）。bot 名義だと GitHub の草に数えられない
+          # （2026-11-29 先生の判断）。公開リポジトリなので本物のメールは書かない
+          git config user.name  "0rnot"
+          git config user.email "100481786+0rnot@users.noreply.github.com"
           git add tools/ scripts/schema.json
           [ -f scripts/schema-changes.md ] && git add scripts/schema-changes.md
           git commit -m "tool-data: ゲームのデータを取り直した"
