@@ -87,6 +87,7 @@ TPL = '''<!DOCTYPE html>
 <script>
 {script}
 </script>
+<script src="/tools/pv.js?v=1" defer></script>
 </body>
 </html>
 '''
