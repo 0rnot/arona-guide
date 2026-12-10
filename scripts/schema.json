@@ -17047,6 +17047,24 @@
 "int"
 ]
 },
+".Enemies.#.ServerData.Global": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Enemies.#.ServerData.Global.MaxHP1": {
+"e": null,
+"t": [
+"int"
+]
+},
+".Enemies.#.ServerData.Global.MaxHP100": {
+"e": null,
+"t": [
+"int"
+]
+},
 ".Enemies.#.Size": {
 "e": [
 "Large",
@@ -49827,8 +49845,7 @@
 },
 ".#.ItemsGlobal[].Type": {
 "e": [
-"Furniture",
-"Item"
+"Furniture"
 ],
 "t": [
 "str"
@@ -77130,94 +77147,6 @@
 "e": [
 "Currency",
 "Equipment",
-"GachaGroup",
-"Item"
-],
-"t": [
-"str"
-]
-},
-".#.ServerData.Global": {
-"e": null,
-"t": [
-"obj"
-]
-},
-".#.ServerData.Global.Formations": {
-"e": null,
-"t": [
-"list"
-]
-},
-".#.ServerData.Global.Formations[]": {
-"e": null,
-"t": [
-"obj"
-]
-},
-".#.ServerData.Global.Formations[].EnemyList": {
-"e": null,
-"t": [
-"list"
-]
-},
-".#.ServerData.Global.Formations[].EnemyList[]": {
-"e": null,
-"t": [
-"int"
-]
-},
-".#.ServerData.Global.Formations[].GradeMinion": {
-"e": null,
-"t": [
-"int"
-]
-},
-".#.ServerData.Global.Formations[].Id": {
-"e": null,
-"t": [
-"int"
-]
-},
-".#.ServerData.Global.Formations[].LevelMinion": {
-"e": null,
-"t": [
-"int"
-]
-},
-".#.ServerData.Global.Rewards": {
-"e": null,
-"t": [
-"list"
-]
-},
-".#.ServerData.Global.Rewards[]": {
-"e": null,
-"t": [
-"obj"
-]
-},
-".#.ServerData.Global.Rewards[].Amount": {
-"e": null,
-"t": [
-"int"
-]
-},
-".#.ServerData.Global.Rewards[].Chance": {
-"e": null,
-"t": [
-"float"
-]
-},
-".#.ServerData.Global.Rewards[].Id": {
-"e": null,
-"t": [
-"int"
-]
-},
-".#.ServerData.Global.Rewards[].Type": {
-"e": [
-"Currency",
 "GachaGroup",
 "Item"
 ],

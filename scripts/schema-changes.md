@@ -2,6 +2,30 @@
 
 新しいものが上。`scripts/schema-guard.py` が書く。**変化を見たら、その表を読む builder と画面を確かめる。**
 
+## 2026-12-10
+
+- **SchaleDB/enemies**
+  - 欄が増えた `.Enemies.#.ServerData.Global`（obj）
+  - 欄が増えた `.Enemies.#.ServerData.Global.MaxHP1`（int）
+  - 欄が増えた `.Enemies.#.ServerData.Global.MaxHP100`（int）
+- **SchaleDB/items**
+  - 値が消えた `.#.ItemsGlobal[].Type`: Item
+- **SchaleDB/stages**
+  - 欄が消えた `.#.ServerData.Global`
+  - 欄が消えた `.#.ServerData.Global.Formations`
+  - 欄が消えた `.#.ServerData.Global.Formations[]`
+  - 欄が消えた `.#.ServerData.Global.Formations[].EnemyList`
+  - 欄が消えた `.#.ServerData.Global.Formations[].EnemyList[]`
+  - 欄が消えた `.#.ServerData.Global.Formations[].GradeMinion`
+  - 欄が消えた `.#.ServerData.Global.Formations[].Id`
+  - 欄が消えた `.#.ServerData.Global.Formations[].LevelMinion`
+  - 欄が消えた `.#.ServerData.Global.Rewards`
+  - 欄が消えた `.#.ServerData.Global.Rewards[]`
+  - 欄が消えた `.#.ServerData.Global.Rewards[].Amount`
+  - 欄が消えた `.#.ServerData.Global.Rewards[].Chance`
+  - 欄が消えた `.#.ServerData.Global.Rewards[].Id`
+  - 欄が消えた `.#.ServerData.Global.Rewards[].Type`
+
 ## 2026-11-26
 
 - **SchaleDB/localization**
