@@ -17185,6 +17185,12 @@
 "str"
 ]
 },
+".Skills.BinahExSkill01.Effects[].Group": {
+"e": null,
+"t": [
+"int"
+]
+},
 ".Skills.BinahExSkill01.Effects[].Hits": {
 "e": null,
 "t": [
@@ -17218,6 +17224,33 @@
 ".Skills.BinahExSkill01.Effects[].Type": {
 "e": [
 "Damage"
+],
+"t": [
+"str"
+]
+},
+".Skills.BinahExSkill01.GroupLabel": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.BinahExSkill01.GroupLabel.#": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.BinahExSkill01.GroupLabel.#.Icon": {
+"e": null,
+"t": [
+"str"
+]
+},
+".Skills.BinahExSkill01.GroupLabel.#.LabelTranslated": {
+"e": [
+"setting_off",
+"setting_on"
 ],
 "t": [
 "str"
@@ -17371,10 +17404,16 @@
 "obj"
 ]
 },
+".Skills.BinahExSkill02.GroupLabel.#.Icon": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".Skills.BinahExSkill02.GroupLabel.#.LabelTranslated": {
 "e": [
-"skill_new",
-"skill_previous"
+"setting_off",
+"setting_on"
 ],
 "t": [
 "str"
@@ -17444,6 +17483,12 @@
 ],
 "t": [
 "str"
+]
+},
+".Skills.BinahExSkill03.Effects[].Group": {
+"e": null,
+"t": [
+"int"
 ]
 },
 ".Skills.BinahExSkill03.Effects[].Hits": {
@@ -17523,6 +17568,33 @@
 "e": null,
 "t": [
 "int"
+]
+},
+".Skills.BinahExSkill03.GroupLabel": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.BinahExSkill03.GroupLabel.#": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.BinahExSkill03.GroupLabel.#.Icon": {
+"e": null,
+"t": [
+"str"
+]
+},
+".Skills.BinahExSkill03.GroupLabel.#.LabelTranslated": {
+"e": [
+"setting_off",
+"setting_on"
+],
+"t": [
+"str"
 ]
 },
 ".Skills.BinahExSkill03.Icon": {
@@ -17647,10 +17719,16 @@
 "obj"
 ]
 },
+".Skills.BinahInsaneExSkill02.GroupLabel.#.Icon": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".Skills.BinahInsaneExSkill02.GroupLabel.#.LabelTranslated": {
 "e": [
-"skill_new",
-"skill_previous"
+"setting_off",
+"setting_on"
 ],
 "t": [
 "str"
@@ -17716,6 +17794,12 @@
 "str"
 ]
 },
+".Skills.BinahLunaticExSkill01.Effects[].Group": {
+"e": null,
+"t": [
+"int"
+]
+},
 ".Skills.BinahLunaticExSkill01.Effects[].Hits": {
 "e": null,
 "t": [
@@ -17749,6 +17833,33 @@
 ".Skills.BinahLunaticExSkill01.Effects[].Type": {
 "e": [
 "Damage"
+],
+"t": [
+"str"
+]
+},
+".Skills.BinahLunaticExSkill01.GroupLabel": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.BinahLunaticExSkill01.GroupLabel.#": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.BinahLunaticExSkill01.GroupLabel.#.Icon": {
+"e": null,
+"t": [
+"str"
+]
+},
+".Skills.BinahLunaticExSkill01.GroupLabel.#.LabelTranslated": {
+"e": [
+"setting_off",
+"setting_on"
 ],
 "t": [
 "str"
@@ -17946,6 +18057,12 @@
 "str"
 ]
 },
+".Skills.BinahNormalSkill01.Effects[].Group": {
+"e": null,
+"t": [
+"int"
+]
+},
 ".Skills.BinahNormalSkill01.Effects[].Hits": {
 "e": null,
 "t": [
@@ -17984,6 +18101,33 @@
 "str"
 ]
 },
+".Skills.BinahNormalSkill01.GroupLabel": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.BinahNormalSkill01.GroupLabel.#": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.BinahNormalSkill01.GroupLabel.#.Icon": {
+"e": null,
+"t": [
+"str"
+]
+},
+".Skills.BinahNormalSkill01.GroupLabel.#.LabelTranslated": {
+"e": [
+"setting_off",
+"setting_on"
+],
+"t": [
+"str"
+]
+},
 ".Skills.BinahNormalSkill01.Icon": {
 "e": null,
 "t": [
@@ -18007,113 +18151,6 @@
 ".Skills.BinahNormalSkill01.Type": {
 "e": [
 "Normal"
-],
-"t": [
-"str"
-]
-},
-".Skills.BinahPassive01": {
-"e": null,
-"t": [
-"obj"
-]
-},
-".Skills.BinahPassive01.Effects": {
-"e": null,
-"t": [
-"list"
-]
-},
-".Skills.BinahPassive01.Effects[]": {
-"e": null,
-"t": [
-"obj"
-]
-},
-".Skills.BinahPassive01.Effects[].Channel": {
-"e": null,
-"t": [
-"int"
-]
-},
-".Skills.BinahPassive01.Effects[].Stat": {
-"e": [
-"AccuracyPoint_Coefficient",
-"StabilityRate_Coefficient"
-],
-"t": [
-"str"
-]
-},
-".Skills.BinahPassive01.Effects[].Target": {
-"e": null,
-"t": [
-"list"
-]
-},
-".Skills.BinahPassive01.Effects[].Target[]": {
-"e": [
-"Enemy"
-],
-"t": [
-"str"
-]
-},
-".Skills.BinahPassive01.Effects[].Type": {
-"e": [
-"Buff"
-],
-"t": [
-"str"
-]
-},
-".Skills.BinahPassive01.Effects[].Value": {
-"e": null,
-"t": [
-"list"
-]
-},
-".Skills.BinahPassive01.Effects[].Value[]": {
-"e": null,
-"t": [
-"list"
-]
-},
-".Skills.BinahPassive01.Effects[].Value[][]": {
-"e": null,
-"t": [
-"int"
-]
-},
-".Skills.BinahPassive01.Icon": {
-"e": null,
-"t": [
-"str"
-]
-},
-".Skills.BinahPassive01.IconType": {
-"e": [
-"raid"
-],
-"t": [
-"str"
-]
-},
-".Skills.BinahPassive01.ListCharacter": {
-"e": null,
-"t": [
-"int"
-]
-},
-".Skills.BinahPassive01.Name": {
-"e": null,
-"t": [
-"str"
-]
-},
-".Skills.BinahPassive01.Type": {
-"e": [
-"Passive"
 ],
 "t": [
 "str"
@@ -18151,6 +18188,12 @@
 "str"
 ]
 },
+".Skills.BinahTormentExSkill01.Effects[].Group": {
+"e": null,
+"t": [
+"int"
+]
+},
 ".Skills.BinahTormentExSkill01.Effects[].Hits": {
 "e": null,
 "t": [
@@ -18184,6 +18227,33 @@
 ".Skills.BinahTormentExSkill01.Effects[].Type": {
 "e": [
 "Damage"
+],
+"t": [
+"str"
+]
+},
+".Skills.BinahTormentExSkill01.GroupLabel": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.BinahTormentExSkill01.GroupLabel.#": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.BinahTormentExSkill01.GroupLabel.#.Icon": {
+"e": null,
+"t": [
+"str"
+]
+},
+".Skills.BinahTormentExSkill01.GroupLabel.#.LabelTranslated": {
+"e": [
+"setting_off",
+"setting_on"
 ],
 "t": [
 "str"
@@ -19892,6 +19962,130 @@
 ".Skills.EN0005_Ex03_Lunatic_Center.Type": {
 "e": [
 "Ex"
+],
+"t": [
+"str"
+]
+},
+".Skills.EN0005_Insane_Passive01": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.EN0005_Insane_Passive01.Effects": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.EN0005_Insane_Passive01.Effects[]": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.EN0005_Insane_Passive01.Effects[].Channel": {
+"e": null,
+"t": [
+"int"
+]
+},
+".Skills.EN0005_Insane_Passive01.Effects[].StackingIcon": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.EN0005_Insane_Passive01.Effects[].StackingIcon[]": {
+"e": [
+"Special_DebuffCountGreen",
+"Special_DebuffCountRed",
+"Special_DebuffCountYellow"
+],
+"t": [
+"str"
+]
+},
+".Skills.EN0005_Insane_Passive01.Effects[].Stat": {
+"e": [
+"AttackPower_Coefficient",
+"DamagedRatio2_Coefficient"
+],
+"t": [
+"str"
+]
+},
+".Skills.EN0005_Insane_Passive01.Effects[].Target": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.EN0005_Insane_Passive01.Effects[].Target[]": {
+"e": [
+"AllyMain",
+"Self"
+],
+"t": [
+"str"
+]
+},
+".Skills.EN0005_Insane_Passive01.Effects[].Type": {
+"e": [
+"Buff"
+],
+"t": [
+"str"
+]
+},
+".Skills.EN0005_Insane_Passive01.Effects[].Value": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.EN0005_Insane_Passive01.Effects[].Value[]": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.EN0005_Insane_Passive01.Effects[].Value[][]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".Skills.EN0005_Insane_Passive01.Icon": {
+"e": null,
+"t": [
+"str"
+]
+},
+".Skills.EN0005_Insane_Passive01.IconType": {
+"e": [
+"raid"
+],
+"t": [
+"str"
+]
+},
+".Skills.EN0005_Insane_Passive01.ListCharacter": {
+"e": null,
+"t": [
+"int"
+]
+},
+".Skills.EN0005_Insane_Passive01.Name": {
+"e": null,
+"t": [
+"str"
+]
+},
+".Skills.EN0005_Insane_Passive01.Type": {
+"e": [
+"Passive"
 ],
 "t": [
 "str"
@@ -24567,9 +24761,48 @@
 "int"
 ]
 },
+".Skills.EN0010InsanePassive02.Effects[].Restrictions": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.EN0010InsanePassive02.Effects[].Restrictions[]": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.EN0010InsanePassive02.Effects[].Restrictions[].Operand": {
+"e": [
+"Equal",
+"NotEqual"
+],
+"t": [
+"str"
+]
+},
+".Skills.EN0010InsanePassive02.Effects[].Restrictions[].Property": {
+"e": [
+"SquadType"
+],
+"t": [
+"str"
+]
+},
+".Skills.EN0010InsanePassive02.Effects[].Restrictions[].Value": {
+"e": [
+"Support"
+],
+"t": [
+"str"
+]
+},
 ".Skills.EN0010InsanePassive02.Effects[].Stat": {
 "e": [
-"DamagedRatio_Coefficient"
+"DamageRatio_Coefficient",
+"DamagedRatio_Coefficient",
+"RegenCost_Coefficient"
 ],
 "t": [
 "str"
@@ -24638,7 +24871,7 @@
 ".Skills.EN0010InsanePassive02.Name": {
 "e": null,
 "t": [
-"null"
+"str"
 ]
 },
 ".Skills.EN0010InsanePassive02.Type": {
@@ -24862,7 +25095,7 @@
 ".Skills.EN0010NotInsanePassive02.Name": {
 "e": null,
 "t": [
-"null"
+"str"
 ]
 },
 ".Skills.EN0010NotInsanePassive02.Type": {
@@ -32370,6 +32603,12 @@
 "obj"
 ]
 },
+".Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Channel": {
+"e": null,
+"t": [
+"int"
+]
+},
 ".Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Hits": {
 "e": null,
 "t": [
@@ -32400,8 +32639,31 @@
 "int"
 ]
 },
+".Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Stat": {
+"e": [
+"AttackPower_Coefficient"
+],
+"t": [
+"str"
+]
+},
+".Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Target": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Target[]": {
+"e": [
+"Enemy"
+],
+"t": [
+"str"
+]
+},
 ".Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Type": {
 "e": [
+"Buff",
 "Damage"
 ],
 "t": [
@@ -32412,6 +32674,24 @@
 "e": null,
 "t": [
 "bool"
+]
+},
+".Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Value": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Value[]": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Value[][]": {
+"e": null,
+"t": [
+"int"
 ]
 },
 ".Skills.EN0023InsaneMonkeyBombPassive02.Icon": {
@@ -32426,6 +32706,12 @@
 ],
 "t": [
 "str"
+]
+},
+".Skills.EN0023InsaneMonkeyBombPassive02.ListCharacter": {
+"e": null,
+"t": [
+"int"
 ]
 },
 ".Skills.EN0023InsaneMonkeyBombPassive02.RaidSkillId": {
@@ -39867,9 +40153,7 @@
 },
 ".Skills.HieronymusInsanePassive02.Effects[].Stat": {
 "e": [
-"AttackPower_Coefficient",
-"DefensePower_Base",
-"HealEffectivenessRate_Base"
+"DefensePower_Base"
 ],
 "t": [
 "str"
@@ -39883,7 +40167,6 @@
 },
 ".Skills.HieronymusInsanePassive02.Effects[].Target[]": {
 "e": [
-"Enemy",
 "Self"
 ],
 "t": [
@@ -40335,6 +40618,142 @@
 "str"
 ]
 },
+".Skills.HieronymusRelic03TormentPublic01": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Effects": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Effects[]": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Effects[].Channel": {
+"e": null,
+"t": [
+"int"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Effects[].Stat": {
+"e": [
+"AttackPower_Coefficient",
+"DamageRatio2_Coefficient",
+"HealEffectivenessRate_Base"
+],
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Effects[].Target": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Effects[].Target[]": {
+"e": [
+"Enemy"
+],
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Effects[].Type": {
+"e": [
+"Buff"
+],
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Effects[].Value": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Effects[].Value[]": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Effects[].Value[][]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Icon": {
+"e": null,
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.IconType": {
+"e": [
+"raid"
+],
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.ListCharacter": {
+"e": null,
+"t": [
+"int"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Radius": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Radius[]": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Radius[].Radius": {
+"e": null,
+"t": [
+"int"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Radius[].Type": {
+"e": [
+"Circle"
+],
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.RaidSkillId": {
+"e": [
+"HieronymusTormentPassiveDummy01"
+],
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelic03TormentPublic01.Type": {
+"e": [
+"Passive"
+],
+"t": [
+"str"
+]
+},
 ".Skills.HieronymusRelicPassive03": {
 "e": null,
 "t": [
@@ -40437,6 +40856,141 @@
 "str"
 ]
 },
+".Skills.HieronymusRelicPublic05": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.HieronymusRelicPublic05.Effects": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.HieronymusRelicPublic05.Effects[]": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.HieronymusRelicPublic05.Effects[].Channel": {
+"e": null,
+"t": [
+"int"
+]
+},
+".Skills.HieronymusRelicPublic05.Effects[].Stat": {
+"e": [
+"AttackPower_Coefficient",
+"HealEffectivenessRate_Base"
+],
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelicPublic05.Effects[].Target": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.HieronymusRelicPublic05.Effects[].Target[]": {
+"e": [
+"Enemy"
+],
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelicPublic05.Effects[].Type": {
+"e": [
+"Buff"
+],
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelicPublic05.Effects[].Value": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.HieronymusRelicPublic05.Effects[].Value[]": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.HieronymusRelicPublic05.Effects[].Value[][]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".Skills.HieronymusRelicPublic05.Icon": {
+"e": null,
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelicPublic05.IconType": {
+"e": [
+"raid"
+],
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelicPublic05.ListCharacter": {
+"e": null,
+"t": [
+"int"
+]
+},
+".Skills.HieronymusRelicPublic05.Radius": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.HieronymusRelicPublic05.Radius[]": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".Skills.HieronymusRelicPublic05.Radius[].Radius": {
+"e": null,
+"t": [
+"int"
+]
+},
+".Skills.HieronymusRelicPublic05.Radius[].Type": {
+"e": [
+"Circle"
+],
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelicPublic05.RaidSkillId": {
+"e": [
+"HieronymusInsanePassive02"
+],
+"t": [
+"str"
+]
+},
+".Skills.HieronymusRelicPublic05.Type": {
+"e": [
+"Passive"
+],
+"t": [
+"str"
+]
+},
 ".Skills.HieronymusTormentPassiveDummy01": {
 "e": null,
 "t": [
@@ -40463,10 +41017,7 @@
 },
 ".Skills.HieronymusTormentPassiveDummy01.Effects[].Stat": {
 "e": [
-"AttackPower_Coefficient",
-"DamageRatio2_Coefficient",
-"DefensePower_Base",
-"HealEffectivenessRate_Base"
+"DefensePower_Base"
 ],
 "t": [
 "str"
@@ -40480,7 +41031,6 @@
 },
 ".Skills.HieronymusTormentPassiveDummy01.Effects[].Target[]": {
 "e": [
-"Enemy",
 "Self"
 ],
 "t": [
@@ -46672,6 +47222,12 @@
 "bool"
 ]
 },
+".Skills.Perorozilla01InsaneEx01.Effects[].Channel": {
+"e": null,
+"t": [
+"int"
+]
+},
 ".Skills.Perorozilla01InsaneEx01.Effects[].Hits": {
 "e": null,
 "t": [
@@ -46702,12 +47258,53 @@
 "int"
 ]
 },
+".Skills.Perorozilla01InsaneEx01.Effects[].Stat": {
+"e": [
+"DefensePower_Base"
+],
+"t": [
+"str"
+]
+},
+".Skills.Perorozilla01InsaneEx01.Effects[].Target": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.Perorozilla01InsaneEx01.Effects[].Target[]": {
+"e": [
+"Enemy"
+],
+"t": [
+"str"
+]
+},
 ".Skills.Perorozilla01InsaneEx01.Effects[].Type": {
 "e": [
+"Buff",
 "Damage"
 ],
 "t": [
 "str"
+]
+},
+".Skills.Perorozilla01InsaneEx01.Effects[].Value": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.Perorozilla01InsaneEx01.Effects[].Value[]": {
+"e": null,
+"t": [
+"list"
+]
+},
+".Skills.Perorozilla01InsaneEx01.Effects[].Value[][]": {
+"e": null,
+"t": [
+"int"
 ]
 },
 ".Skills.Perorozilla01InsaneEx01.Icon": {
@@ -46722,6 +47319,12 @@
 ],
 "t": [
 "str"
+]
+},
+".Skills.Perorozilla01InsaneEx01.ListCharacter": {
+"e": null,
+"t": [
+"int"
 ]
 },
 ".Skills.Perorozilla01InsaneEx01.Name": {
@@ -47415,7 +48018,8 @@
 },
 ".Skills.Perorozilla01TormentEx01.Effects[].Stat": {
 "e": [
-"AttackPower_Coefficient"
+"AttackPower_Coefficient",
+"DefensePower_Base"
 ],
 "t": [
 "str"
@@ -51198,6 +51802,12 @@
 "str"
 ]
 },
+".BuffName.Special_ChangeSkillCardToCopiedCard": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".BuffName.Special_CostRegenBan": {
 "e": null,
 "t": [
@@ -52322,6 +52932,12 @@
 "str"
 ]
 },
+".BuffNameLong.Special_ChangeSkillCardToCopiedCard": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".BuffNameLong.Special_CostRegenBan": {
 "e": null,
 "t": [
@@ -53439,6 +54055,12 @@
 ]
 },
 ".BuffTooltip.Special_CH0379_ExtraPassive": {
+"e": null,
+"t": [
+"str"
+]
+},
+".BuffTooltip.Special_ChangeSkillCardToCopiedCard": {
 "e": null,
 "t": [
 "str"
@@ -56172,6 +56794,12 @@
 "str"
 ]
 },
+".UI.add_cost": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.add_recommended": {
 "e": null,
 "t": [
@@ -56185,6 +56813,18 @@
 ]
 },
 ".UI.ally": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.allymain": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.allysupport": {
 "e": null,
 "t": [
 "str"
@@ -56322,6 +56962,30 @@
 "str"
 ]
 },
+".UI.buff": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.buff_aura": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.buff_condition": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.buff_condition_help": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.buff_custom": {
 "e": null,
 "t": [
@@ -56358,6 +57022,12 @@
 "str"
 ]
 },
+".UI.buff_default": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.buff_effects": {
 "e": null,
 "t": [
@@ -56371,6 +57041,30 @@
 ]
 },
 ".UI.buff_search": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.buff_special": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.buff_specialextrapassive": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.buff_type": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.buff_type_help": {
 "e": null,
 "t": [
 "str"
@@ -56450,6 +57144,14 @@
 },
 ".UI.category": {
 "e": null,
+"t": [
+"str"
+]
+},
+".UI.cc": {
+"e": [
+"CC"
+],
 "t": [
 "str"
 ]
@@ -56574,6 +57276,36 @@
 "str"
 ]
 },
+".UI.combination_logic": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.combination_logic_and": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.combination_logic_auto": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.combination_logic_auto_help": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.combination_logic_or": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.comfort": {
 "e": null,
 "t": [
@@ -56581,6 +57313,18 @@
 ]
 },
 ".UI.community_resources": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.compare": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.condition": {
 "e": null,
 "t": [
 "str"
@@ -56617,6 +57361,24 @@
 ]
 },
 ".UI.conquest_operate": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.copy_from": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.cover_field": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.cover_self": {
 "e": null,
 "t": [
 "str"
@@ -56700,7 +57462,19 @@
 "str"
 ]
 },
+".UI.damage": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.damage_calculator": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.damage_extra": {
 "e": null,
 "t": [
 "str"
@@ -56730,7 +57504,19 @@
 "str"
 ]
 },
+".UI.damage_zone": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.date_today": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.debuff": {
 "e": null,
 "t": [
 "str"
@@ -56761,6 +57547,18 @@
 ]
 },
 ".UI.difficulty": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.dispel": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.distance": {
 "e": null,
 "t": [
 "str"
@@ -56814,12 +57612,6 @@
 "str"
 ]
 },
-".UI.dmginfo_heal": {
-"e": null,
-"t": [
-"str"
-]
-},
 ".UI.dmginfo_heal_amount": {
 "e": null,
 "t": [
@@ -56862,6 +57654,12 @@
 "str"
 ]
 },
+".UI.dmginfo_shield_restore": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.dmginfo_tickapplycount": {
 "e": null,
 "t": [
@@ -56876,6 +57674,14 @@
 },
 ".UI.doesnt_use_cover": {
 "e": null,
+"t": [
+"str"
+]
+},
+".UI.dot": {
+"e": [
+"DoT"
+],
 "t": [
 "str"
 ]
@@ -57254,6 +58060,12 @@
 "str"
 ]
 },
+".UI.grid_view": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.group_tooltip_overflow": {
 "e": null,
 "t": [
@@ -57261,6 +58073,18 @@
 ]
 },
 ".UI.group_view": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.heal": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.heal_zone": {
 "e": null,
 "t": [
 "str"
@@ -57321,6 +58145,12 @@
 ]
 },
 ".UI.ignores_cover_partial": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.ignores_def": {
 "e": null,
 "t": [
 "str"
@@ -57506,7 +58336,19 @@
 "str"
 ]
 },
+".UI.list_view": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.lock_attributes": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.lock_attributes_disabled": {
 "e": null,
 "t": [
 "str"
@@ -57626,6 +58468,18 @@
 "str"
 ]
 },
+".UI.momotalk_unlock": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.multitarget": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.name": {
 "e": null,
 "t": [
@@ -57663,6 +58517,18 @@
 ]
 },
 ".UI.no_results": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.nocondition": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.none_selected": {
 "e": null,
 "t": [
 "str"
@@ -57764,6 +58630,12 @@
 "str"
 ]
 },
+".UI.raid_buffs": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.raid_season": {
 "e": null,
 "t": [
@@ -57831,6 +58703,18 @@
 ]
 },
 ".UI.remove": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.reposition": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.reset_attributes": {
 "e": null,
 "t": [
 "str"
@@ -57908,6 +58792,18 @@
 "str"
 ]
 },
+".UI.search_add_hint": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.search_shortcut_hint": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.seasons": {
 "e": null,
 "t": [
@@ -57974,6 +58870,12 @@
 "str"
 ]
 },
+".UI.setting_all": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.setting_frames": {
 "e": null,
 "t": [
@@ -57987,6 +58889,24 @@
 ]
 },
 ".UI.setting_metric": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.setting_no_alts": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.setting_no_talents": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.setting_no_talents_alts": {
 "e": null,
 "t": [
 "str"
@@ -58160,6 +59080,18 @@
 "str"
 ]
 },
+".UI.settings_max_attribute_behavior": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.settings_max_attribute_behavior_description": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.settings_preferences": {
 "e": null,
 "t": [
@@ -58280,6 +59212,12 @@
 "str"
 ]
 },
+".UI.singletarget": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.skill_buff_specials": {
 "e": null,
 "t": [
@@ -58358,6 +59296,12 @@
 "str"
 ]
 },
+".UI.skill_type": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.skill_upgraded": {
 "e": null,
 "t": [
@@ -58388,7 +59332,7 @@
 "str"
 ]
 },
-".UI.sp_sub_skill": {
+".UI.special": {
 "e": null,
 "t": [
 "str"
@@ -58620,12 +59564,6 @@
 "str"
 ]
 },
-".UI.student_compare": {
-"e": null,
-"t": [
-"str"
-]
-},
 ".UI.student_event_short": {
 "e": null,
 "t": [
@@ -58770,6 +59708,12 @@
 "str"
 ]
 },
+".UI.support_stats_character": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.synthesis": {
 "e": null,
 "t": [
@@ -58789,6 +59733,12 @@
 ]
 },
 ".UI.target": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.target_count": {
 "e": null,
 "t": [
 "str"
@@ -58932,7 +59882,19 @@
 "str"
 ]
 },
+".UI.unequipped": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.unit_clear_map_filter": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.use_extra_cost": {
 "e": null,
 "t": [
 "str"
@@ -58945,6 +59907,12 @@
 ]
 },
 ".UI.uses_cover": {
+"e": null,
+"t": [
+"str"
+]
+},
+".UI.vehicle": {
 "e": null,
 "t": [
 "str"
@@ -77790,6 +78758,24 @@
 "int"
 ]
 },
+".#.MomoTalk": {
+"e": null,
+"t": [
+"list"
+]
+},
+".#.MomoTalk[]": {
+"e": null,
+"t": [
+"list"
+]
+},
+".#.MomoTalk[][]": {
+"e": null,
+"t": [
+"int"
+]
+},
 ".#.Name": {
 "e": null,
 "t": [
@@ -78047,6 +79033,15 @@
 "int"
 ]
 },
+".#.Skills.Ex.Effects[].BuffType": {
+"e": [
+"Aura",
+"Special"
+],
+"t": [
+"str"
+]
+},
 ".#.Skills.Ex.Effects[].CasterStat": {
 "e": [
 "AttackPower",
@@ -78059,6 +79054,18 @@
 ]
 },
 ".#.Skills.Ex.Effects[].Chance": {
+"e": null,
+"t": [
+"int"
+]
+},
+".#.Skills.Ex.Effects[].ChangeRateByCost": {
+"e": null,
+"t": [
+"list"
+]
+},
+".#.Skills.Ex.Effects[].ChangeRateByCost[]": {
 "e": null,
 "t": [
 "int"
@@ -78187,6 +79194,12 @@
 "int"
 ]
 },
+".#.Skills.Ex.Effects[].Hidden": {
+"e": null,
+"t": [
+"bool"
+]
+},
 ".#.Skills.Ex.Effects[].HitFrames": {
 "e": null,
 "t": [
@@ -78245,18 +79258,12 @@
 "AmplifyDoTAdditionalTick_Poison",
 "AmplifyDoTReducePeriod_Chill",
 "CH0187Mod",
+"CH0220_Public",
 "CH0280_Ex_01",
+"ChangeSkillCardToCopiedCard",
 "FormChange",
+"Holiday",
 "SilverBullet"
-],
-"t": [
-"str"
-]
-},
-".#.Skills.Ex.Effects[].OverrideSlot": {
-"e": [
-"Passive",
-"Public"
 ],
 "t": [
 "str"
@@ -78276,7 +79283,7 @@
 },
 ".#.Skills.Ex.Effects[].Reposition[]": {
 "e": [
-"Ally",
+"AllyMain",
 "Enemy",
 "Self"
 ],
@@ -78426,13 +79433,17 @@
 ]
 },
 ".#.Skills.Ex.Effects[].Target": {
+"e": null,
+"t": [
+"list"
+]
+},
+".#.Skills.Ex.Effects[].TargetCount": {
 "e": [
-"Ally",
-"Any",
-"Self"
+"MultiTarget",
+"SingleTarget"
 ],
 "t": [
-"list",
 "str"
 ]
 },
@@ -78469,7 +79480,6 @@
 },
 ".#.Skills.Ex.Effects[].Target[]": {
 "e": [
-"Ally",
 "AllyMain",
 "AllySupport",
 "Enemy",
@@ -78482,19 +79492,24 @@
 ".#.Skills.Ex.Effects[].Type": {
 "e": [
 "Accumulation",
+"AddCost",
 "Buff",
 "ConcentratedTarget",
 "CostChange",
+"CostOverload",
 "CrowdControl",
 "Damage",
 "DamageDebuff",
 "Dispel",
+"ExtraCostChange",
 "Heal",
+"HealByHit",
 "Knockback",
 "Regen",
 "Shield",
 "Special",
-"Summon"
+"Summon",
+"TacticalShield"
 ],
 "t": [
 "str"
@@ -78628,6 +79643,14 @@
 "e": null,
 "t": [
 "int"
+]
+},
+".#.Skills.Ex.ExtraSkills[].Effects[].BuffType": {
+"e": [
+"Aura"
+],
+"t": [
+"str"
 ]
 },
 ".#.Skills.Ex.ExtraSkills[].Effects[].CasterStat": {
@@ -78810,6 +79833,15 @@
 "list"
 ]
 },
+".#.Skills.Ex.ExtraSkills[].Effects[].TargetCount": {
+"e": [
+"MultiTarget",
+"SingleTarget"
+],
+"t": [
+"str"
+]
+},
 ".#.Skills.Ex.ExtraSkills[].Effects[].Target[]": {
 "e": [
 "AllyMain",
@@ -78825,7 +79857,8 @@
 "CrowdControl",
 "Damage",
 "DamageDebuff",
-"Summon"
+"Summon",
+"TacticalShieldHealByHit"
 ],
 "t": [
 "str"
@@ -79016,6 +80049,15 @@
 "int"
 ]
 },
+".#.Skills.Ex.ExtraSkills[].TargetCount": {
+"e": [
+"MultiTarget",
+"SingleTarget"
+],
+"t": [
+"str"
+]
+},
 ".#.Skills.Ex.ExtraSkills[].Type": {
 "e": [
 "Ex",
@@ -79168,6 +80210,15 @@
 "int"
 ]
 },
+".#.Skills.Ex.TargetCount": {
+"e": [
+"MultiTarget",
+"SingleTarget"
+],
+"t": [
+"str"
+]
+},
 ".#.Skills.ExtraPassive": {
 "e": null,
 "t": [
@@ -79192,10 +80243,24 @@
 "obj"
 ]
 },
+".#.Skills.ExtraPassive.Effects[].AdditionalDamage": {
+"e": null,
+"t": [
+"bool"
+]
+},
 ".#.Skills.ExtraPassive.Effects[].Block": {
 "e": null,
 "t": [
 "int"
+]
+},
+".#.Skills.ExtraPassive.Effects[].BuffType": {
+"e": [
+"Special"
+],
+"t": [
+"str"
 ]
 },
 ".#.Skills.ExtraPassive.Effects[].Chance": {
@@ -79218,7 +80283,8 @@
 },
 ".#.Skills.ExtraPassive.Effects[].Condition.Operand": {
 "e": [
-"Equal"
+"Equal",
+"OneOf"
 ],
 "t": [
 "str"
@@ -79243,9 +80309,20 @@
 },
 ".#.Skills.ExtraPassive.Effects[].Condition.Value": {
 "e": [
+"HeavyArmor",
 "Large",
 "Medium",
 "Unarmed"
+],
+"t": [
+"list",
+"str"
+]
+},
+".#.Skills.ExtraPassive.Effects[].Condition.Value[]": {
+"e": [
+"Large",
+"XLarge"
 ],
 "t": [
 "str"
@@ -79339,8 +80416,10 @@
 },
 ".#.Skills.ExtraPassive.Effects[].Icon": {
 "e": [
+"AidAttitude",
 "Burn",
 "Chill",
+"NinjaWalking",
 "Provoke",
 "Special_CH0231_ExtraPassive",
 "Special_CH0247_ExtraPassive",
@@ -79407,6 +80486,22 @@
 "e": null,
 "t": [
 "int"
+]
+},
+".#.Skills.ExtraPassive.Effects[].RestrictSkillType": {
+"e": null,
+"t": [
+"list"
+]
+},
+".#.Skills.ExtraPassive.Effects[].RestrictSkillType[]": {
+"e": [
+"Ex",
+"Normal",
+"Public"
+],
+"t": [
+"str"
 ]
 },
 ".#.Skills.ExtraPassive.Effects[].Restrictions": {
@@ -79564,14 +80659,48 @@
 ]
 },
 ".#.Skills.ExtraPassive.Effects[].Target": {
+"e": null,
+"t": [
+"list"
+]
+},
+".#.Skills.ExtraPassive.Effects[].TargetCount": {
 "e": [
-"Ally",
-"Any",
-"Self"
+"MultiTarget",
+"SingleTarget"
 ],
 "t": [
-"list",
 "str"
+]
+},
+".#.Skills.ExtraPassive.Effects[].TargetDistanceModifier": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".#.Skills.ExtraPassive.Effects[].TargetDistanceModifier.MaxDistance": {
+"e": null,
+"t": [
+"int"
+]
+},
+".#.Skills.ExtraPassive.Effects[].TargetDistanceModifier.MinDistance": {
+"e": null,
+"t": [
+"int"
+]
+},
+".#.Skills.ExtraPassive.Effects[].TargetDistanceModifier.MultiplierMax": {
+"e": null,
+"t": [
+"int"
+]
+},
+".#.Skills.ExtraPassive.Effects[].TargetDistanceModifier.MultiplierMin": {
+"e": null,
+"t": [
+"float"
 ]
 },
 ".#.Skills.ExtraPassive.Effects[].Target[]": {
@@ -79901,6 +81030,7 @@
 "e": [
 "CH0224_Public",
 "Fury",
+"Immortal",
 "Karin_Original_GearPublic"
 ],
 "t": [
@@ -80031,12 +81161,17 @@
 ]
 },
 ".#.Skills.GearPublic.Effects[].Target": {
+"e": null,
+"t": [
+"list"
+]
+},
+".#.Skills.GearPublic.Effects[].TargetCount": {
 "e": [
-"Ally",
-"Self"
+"MultiTarget",
+"SingleTarget"
 ],
 "t": [
-"list",
 "str"
 ]
 },
@@ -80083,6 +81218,7 @@
 },
 ".#.Skills.GearPublic.Effects[].Type": {
 "e": [
+"AddCost",
 "Buff",
 "CostChange",
 "CrowdControl",
@@ -80285,6 +81421,14 @@
 "list"
 ]
 },
+".#.Skills.GearPublic.ExtraSkills[].Effects[].TargetCount": {
+"e": [
+"SingleTarget"
+],
+"t": [
+"str"
+]
+},
 ".#.Skills.GearPublic.ExtraSkills[].Effects[].Target[]": {
 "e": [
 "Self"
@@ -80364,6 +81508,14 @@
 "e": null,
 "t": [
 "int"
+]
+},
+".#.Skills.GearPublic.ExtraSkills[].TargetCount": {
+"e": [
+"SingleTarget"
+],
+"t": [
+"str"
 ]
 },
 ".#.Skills.GearPublic.ExtraSkills[].Type": {
@@ -80467,6 +81619,15 @@
 "e": null,
 "t": [
 "int"
+]
+},
+".#.Skills.GearPublic.TargetCount": {
+"e": [
+"MultiTarget",
+"SingleTarget"
+],
+"t": [
+"str"
 ]
 },
 ".#.Skills.Normal": {
@@ -81062,6 +82223,14 @@
 "list"
 ]
 },
+".#.Skills.Passive.Effects[].TargetCount": {
+"e": [
+"SingleTarget"
+],
+"t": [
+"str"
+]
+},
 ".#.Skills.Passive.Effects[].Target[]": {
 "e": [
 "Self"
@@ -81171,6 +82340,15 @@
 "e": null,
 "t": [
 "int"
+]
+},
+".#.Skills.Public.Effects[].BuffType": {
+"e": [
+"Aura",
+"Special"
+],
+"t": [
+"str"
 ]
 },
 ".#.Skills.Public.Effects[].CasterStat": {
@@ -81339,7 +82517,8 @@
 ".#.Skills.Public.Effects[].Key": {
 "e": [
 "CH0309_Ex",
-"Fury"
+"Fury",
+"Immortal"
 ],
 "t": [
 "str"
@@ -81556,13 +82735,17 @@
 ]
 },
 ".#.Skills.Public.Effects[].Target": {
+"e": null,
+"t": [
+"list"
+]
+},
+".#.Skills.Public.Effects[].TargetCount": {
 "e": [
-"Ally",
-"Any",
-"Self"
+"MultiTarget",
+"SingleTarget"
 ],
 "t": [
-"list",
 "str"
 ]
 },
@@ -81609,6 +82792,7 @@
 },
 ".#.Skills.Public.Effects[].Type": {
 "e": [
+"AddCost",
 "Buff",
 "ConcentratedTarget",
 "CostChange",
@@ -81652,6 +82836,18 @@
 ]
 },
 ".#.Skills.Public.Effects[].Value[][]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".#.Skills.Public.Effects[].ZoneDuration": {
+"e": null,
+"t": [
+"int"
+]
+},
+".#.Skills.Public.Effects[].ZoneHitInterval": {
 "e": null,
 "t": [
 "int"
@@ -81842,6 +83038,14 @@
 "int"
 ]
 },
+".#.Skills.Public.ExtraSkills[].TargetCount": {
+"e": [
+"SingleTarget"
+],
+"t": [
+"str"
+]
+},
 ".#.Skills.Public.ExtraSkills[].Type": {
 "e": [
 "Public"
@@ -81963,6 +83167,15 @@
 "int"
 ]
 },
+".#.Skills.Public.TargetCount": {
+"e": [
+"MultiTarget",
+"SingleTarget"
+],
+"t": [
+"str"
+]
+},
 ".#.Skills.WeaponPassive": {
 "e": null,
 "t": [
@@ -82025,6 +83238,14 @@
 "e": null,
 "t": [
 "list"
+]
+},
+".#.Skills.WeaponPassive.Effects[].TargetCount": {
+"e": [
+"SingleTarget"
+],
+"t": [
+"str"
 ]
 },
 ".#.Skills.WeaponPassive.Effects[].Target[]": {

@@ -2,6 +2,266 @@
 
 新しいものが上。`scripts/schema-guard.py` が書く。**変化を見たら、その表を読む builder と画面を確かめる。**
 
+## 2026-12-11
+
+- **SchaleDB/enemies**
+  - 欄が増えた `.Skills.BinahExSkill01.Effects[].Group`（int）
+  - 欄が増えた `.Skills.BinahExSkill01.GroupLabel`（obj）
+  - 欄が増えた `.Skills.BinahExSkill01.GroupLabel.#`（obj）
+  - 欄が増えた `.Skills.BinahExSkill01.GroupLabel.#.Icon`（str）
+  - 欄が増えた `.Skills.BinahExSkill01.GroupLabel.#.LabelTranslated`（str）
+  - 欄が増えた `.Skills.BinahExSkill02.GroupLabel.#.Icon`（str）
+  - 欄が増えた `.Skills.BinahExSkill03.Effects[].Group`（int）
+  - 欄が増えた `.Skills.BinahExSkill03.GroupLabel`（obj）
+  - 欄が増えた `.Skills.BinahExSkill03.GroupLabel.#`（obj）
+  - 欄が増えた `.Skills.BinahExSkill03.GroupLabel.#.Icon`（str）
+  - 欄が増えた `.Skills.BinahExSkill03.GroupLabel.#.LabelTranslated`（str）
+  - 欄が増えた `.Skills.BinahInsaneExSkill02.GroupLabel.#.Icon`（str）
+  - 欄が増えた `.Skills.BinahLunaticExSkill01.Effects[].Group`（int）
+  - 欄が増えた `.Skills.BinahLunaticExSkill01.GroupLabel`（obj）
+  - 欄が増えた `.Skills.BinahLunaticExSkill01.GroupLabel.#`（obj）
+  - 欄が増えた `.Skills.BinahLunaticExSkill01.GroupLabel.#.Icon`（str）
+  - 欄が増えた `.Skills.BinahLunaticExSkill01.GroupLabel.#.LabelTranslated`（str）
+  - 欄が増えた `.Skills.BinahNormalSkill01.Effects[].Group`（int）
+  - 欄が増えた `.Skills.BinahNormalSkill01.GroupLabel`（obj）
+  - 欄が増えた `.Skills.BinahNormalSkill01.GroupLabel.#`（obj）
+  - 欄が増えた `.Skills.BinahNormalSkill01.GroupLabel.#.Icon`（str）
+  - 欄が増えた `.Skills.BinahNormalSkill01.GroupLabel.#.LabelTranslated`（str）
+  - 欄が増えた `.Skills.BinahTormentExSkill01.Effects[].Group`（int）
+  - 欄が増えた `.Skills.BinahTormentExSkill01.GroupLabel`（obj）
+  - 欄が増えた `.Skills.BinahTormentExSkill01.GroupLabel.#`（obj）
+  - 欄が増えた `.Skills.BinahTormentExSkill01.GroupLabel.#.Icon`（str）
+  - 欄が増えた `.Skills.BinahTormentExSkill01.GroupLabel.#.LabelTranslated`（str）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01`（obj）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Effects`（list）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Effects[]`（obj）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Effects[].Channel`（int）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Effects[].StackingIcon`（list）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Effects[].StackingIcon[]`（str）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Effects[].Stat`（str）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Effects[].Target`（list）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Effects[].Target[]`（str）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Effects[].Type`（str）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Effects[].Value`（list）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Effects[].Value[]`（list）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Effects[].Value[][]`（int）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Icon`（str）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.IconType`（str）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.ListCharacter`（int）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Name`（str）
+  - 欄が増えた `.Skills.EN0005_Insane_Passive01.Type`（str）
+  - 欄が増えた `.Skills.EN0010InsanePassive02.Effects[].Restrictions`（list）
+  - 欄が増えた `.Skills.EN0010InsanePassive02.Effects[].Restrictions[]`（obj）
+  - 欄が増えた `.Skills.EN0010InsanePassive02.Effects[].Restrictions[].Operand`（str）
+  - 欄が増えた `.Skills.EN0010InsanePassive02.Effects[].Restrictions[].Property`（str）
+  - 欄が増えた `.Skills.EN0010InsanePassive02.Effects[].Restrictions[].Value`（str）
+  - 欄が増えた `.Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Channel`（int）
+  - 欄が増えた `.Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Stat`（str）
+  - 欄が増えた `.Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Target`（list）
+  - 欄が増えた `.Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Target[]`（str）
+  - 欄が増えた `.Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Value`（list）
+  - 欄が増えた `.Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Value[]`（list）
+  - 欄が増えた `.Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Value[][]`（int）
+  - 欄が増えた `.Skills.EN0023InsaneMonkeyBombPassive02.ListCharacter`（int）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01`（obj）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Effects`（list）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Effects[]`（obj）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Effects[].Channel`（int）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Effects[].Stat`（str）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Effects[].Target`（list）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Effects[].Target[]`（str）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Effects[].Type`（str）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Effects[].Value`（list）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Effects[].Value[]`（list）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Effects[].Value[][]`（int）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Icon`（str）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.IconType`（str）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.ListCharacter`（int）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Radius`（list）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Radius[]`（obj）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Radius[].Radius`（int）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Radius[].Type`（str）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.RaidSkillId`（str）
+  - 欄が増えた `.Skills.HieronymusRelic03TormentPublic01.Type`（str）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05`（obj）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Effects`（list）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Effects[]`（obj）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Effects[].Channel`（int）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Effects[].Stat`（str）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Effects[].Target`（list）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Effects[].Target[]`（str）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Effects[].Type`（str）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Effects[].Value`（list）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Effects[].Value[]`（list）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Effects[].Value[][]`（int）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Icon`（str）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.IconType`（str）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.ListCharacter`（int）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Radius`（list）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Radius[]`（obj）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Radius[].Radius`（int）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Radius[].Type`（str）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.RaidSkillId`（str）
+  - 欄が増えた `.Skills.HieronymusRelicPublic05.Type`（str）
+  - 欄が増えた `.Skills.Perorozilla01InsaneEx01.Effects[].Channel`（int）
+  - 欄が増えた `.Skills.Perorozilla01InsaneEx01.Effects[].Stat`（str）
+  - 欄が増えた `.Skills.Perorozilla01InsaneEx01.Effects[].Target`（list）
+  - 欄が増えた `.Skills.Perorozilla01InsaneEx01.Effects[].Target[]`（str）
+  - 欄が増えた `.Skills.Perorozilla01InsaneEx01.Effects[].Value`（list）
+  - 欄が増えた `.Skills.Perorozilla01InsaneEx01.Effects[].Value[]`（list）
+  - 欄が増えた `.Skills.Perorozilla01InsaneEx01.Effects[].Value[][]`（int）
+  - 欄が増えた `.Skills.Perorozilla01InsaneEx01.ListCharacter`（int）
+  - 欄が消えた `.Skills.BinahPassive01`
+  - 欄が消えた `.Skills.BinahPassive01.Effects`
+  - 欄が消えた `.Skills.BinahPassive01.Effects[]`
+  - 欄が消えた `.Skills.BinahPassive01.Effects[].Channel`
+  - 欄が消えた `.Skills.BinahPassive01.Effects[].Stat`
+  - 欄が消えた `.Skills.BinahPassive01.Effects[].Target`
+  - 欄が消えた `.Skills.BinahPassive01.Effects[].Target[]`
+  - 欄が消えた `.Skills.BinahPassive01.Effects[].Type`
+  - 欄が消えた `.Skills.BinahPassive01.Effects[].Value`
+  - 欄が消えた `.Skills.BinahPassive01.Effects[].Value[]`
+  - 欄が消えた `.Skills.BinahPassive01.Effects[].Value[][]`
+  - 欄が消えた `.Skills.BinahPassive01.Icon`
+  - 欄が消えた `.Skills.BinahPassive01.IconType`
+  - 欄が消えた `.Skills.BinahPassive01.ListCharacter`
+  - 欄が消えた `.Skills.BinahPassive01.Name`
+  - 欄が消えた `.Skills.BinahPassive01.Type`
+  - 値が増えた `.Skills.BinahExSkill02.GroupLabel.#.LabelTranslated`: setting_off, setting_on
+  - 値が消えた `.Skills.BinahExSkill02.GroupLabel.#.LabelTranslated`: skill_new, skill_previous
+  - 値が増えた `.Skills.BinahInsaneExSkill02.GroupLabel.#.LabelTranslated`: setting_off, setting_on
+  - 値が消えた `.Skills.BinahInsaneExSkill02.GroupLabel.#.LabelTranslated`: skill_new, skill_previous
+  - 値が増えた `.Skills.EN0010InsanePassive02.Effects[].Stat`: DamageRatio_Coefficient, RegenCost_Coefficient
+  - 値が増えた `.Skills.EN0023InsaneMonkeyBombPassive02.Effects[].Type`: Buff
+  - 値が消えた `.Skills.HieronymusInsanePassive02.Effects[].Stat`: AttackPower_Coefficient, HealEffectivenessRate_Base
+  - 値が消えた `.Skills.HieronymusInsanePassive02.Effects[].Target[]`: Enemy
+  - 値が消えた `.Skills.HieronymusTormentPassiveDummy01.Effects[].Stat`: AttackPower_Coefficient, DamageRatio2_Coefficient, HealEffectivenessRate_Base
+  - 値が消えた `.Skills.HieronymusTormentPassiveDummy01.Effects[].Target[]`: Enemy
+  - 値が増えた `.Skills.Perorozilla01InsaneEx01.Effects[].Type`: Buff
+  - 値が増えた `.Skills.Perorozilla01TormentEx01.Effects[].Stat`: DefensePower_Base
+- **SchaleDB/localization**
+  - 欄が増えた `.BuffName.Special_ChangeSkillCardToCopiedCard`（str）
+  - 欄が増えた `.BuffNameLong.Special_ChangeSkillCardToCopiedCard`（str）
+  - 欄が増えた `.BuffTooltip.Special_ChangeSkillCardToCopiedCard`（str）
+  - 欄が増えた `.UI.add_cost`（str）
+  - 欄が増えた `.UI.allymain`（str）
+  - 欄が増えた `.UI.allysupport`（str）
+  - 欄が増えた `.UI.buff`（str）
+  - 欄が増えた `.UI.buff_aura`（str）
+  - 欄が増えた `.UI.buff_condition`（str）
+  - 欄が増えた `.UI.buff_condition_help`（str）
+  - 欄が増えた `.UI.buff_default`（str）
+  - 欄が増えた `.UI.buff_special`（str）
+  - 欄が増えた `.UI.buff_specialextrapassive`（str）
+  - 欄が増えた `.UI.buff_type`（str）
+  - 欄が増えた `.UI.buff_type_help`（str）
+  - 欄が増えた `.UI.cc`（str）
+  - 欄が増えた `.UI.combination_logic`（str）
+  - 欄が増えた `.UI.combination_logic_and`（str）
+  - 欄が増えた `.UI.combination_logic_auto`（str）
+  - 欄が増えた `.UI.combination_logic_auto_help`（str）
+  - 欄が増えた `.UI.combination_logic_or`（str）
+  - 欄が増えた `.UI.compare`（str）
+  - 欄が増えた `.UI.condition`（str）
+  - 欄が増えた `.UI.copy_from`（str）
+  - 欄が増えた `.UI.cover_field`（str）
+  - 欄が増えた `.UI.cover_self`（str）
+  - 欄が増えた `.UI.damage`（str）
+  - 欄が増えた `.UI.damage_extra`（str）
+  - 欄が増えた `.UI.damage_zone`（str）
+  - 欄が増えた `.UI.debuff`（str）
+  - 欄が増えた `.UI.dispel`（str）
+  - 欄が増えた `.UI.distance`（str）
+  - 欄が増えた `.UI.dmginfo_shield_restore`（str）
+  - 欄が増えた `.UI.dot`（str）
+  - 欄が増えた `.UI.grid_view`（str）
+  - 欄が増えた `.UI.heal`（str）
+  - 欄が増えた `.UI.heal_zone`（str）
+  - 欄が増えた `.UI.ignores_def`（str）
+  - 欄が増えた `.UI.list_view`（str）
+  - 欄が増えた `.UI.lock_attributes_disabled`（str）
+  - 欄が増えた `.UI.momotalk_unlock`（str）
+  - 欄が増えた `.UI.multitarget`（str）
+  - 欄が増えた `.UI.nocondition`（str）
+  - 欄が増えた `.UI.none_selected`（str）
+  - 欄が増えた `.UI.raid_buffs`（str）
+  - 欄が増えた `.UI.reposition`（str）
+  - 欄が増えた `.UI.reset_attributes`（str）
+  - 欄が増えた `.UI.search_add_hint`（str）
+  - 欄が増えた `.UI.search_shortcut_hint`（str）
+  - 欄が増えた `.UI.setting_all`（str）
+  - 欄が増えた `.UI.setting_no_alts`（str）
+  - 欄が増えた `.UI.setting_no_talents`（str）
+  - 欄が増えた `.UI.setting_no_talents_alts`（str）
+  - 欄が増えた `.UI.settings_max_attribute_behavior`（str）
+  - 欄が増えた `.UI.settings_max_attribute_behavior_description`（str）
+  - 欄が増えた `.UI.singletarget`（str）
+  - 欄が増えた `.UI.skill_type`（str）
+  - 欄が増えた `.UI.special`（str）
+  - 欄が増えた `.UI.support_stats_character`（str）
+  - 欄が増えた `.UI.target_count`（str）
+  - 欄が増えた `.UI.unequipped`（str）
+  - 欄が増えた `.UI.use_extra_cost`（str）
+  - 欄が増えた `.UI.vehicle`（str）
+  - 欄が消えた `.UI.dmginfo_heal`
+  - 欄が消えた `.UI.sp_sub_skill`
+  - 欄が消えた `.UI.student_compare`
+- **SchaleDB/students**
+  - 欄が増えた `.#.MomoTalk`（list）
+  - 欄が増えた `.#.MomoTalk[]`（list）
+  - 欄が増えた `.#.MomoTalk[][]`（int）
+  - 欄が増えた `.#.Skills.Ex.Effects[].BuffType`（str）
+  - 欄が増えた `.#.Skills.Ex.Effects[].ChangeRateByCost`（list）
+  - 欄が増えた `.#.Skills.Ex.Effects[].ChangeRateByCost[]`（int）
+  - 欄が増えた `.#.Skills.Ex.Effects[].Hidden`（bool）
+  - 欄が増えた `.#.Skills.Ex.Effects[].TargetCount`（str）
+  - 欄が増えた `.#.Skills.Ex.ExtraSkills[].Effects[].BuffType`（str）
+  - 欄が増えた `.#.Skills.Ex.ExtraSkills[].Effects[].TargetCount`（str）
+  - 欄が増えた `.#.Skills.Ex.ExtraSkills[].TargetCount`（str）
+  - 欄が増えた `.#.Skills.Ex.TargetCount`（str）
+  - 欄が増えた `.#.Skills.ExtraPassive.Effects[].AdditionalDamage`（bool）
+  - 欄が増えた `.#.Skills.ExtraPassive.Effects[].BuffType`（str）
+  - 欄が増えた `.#.Skills.ExtraPassive.Effects[].Condition.Value[]`（str）
+  - 欄が増えた `.#.Skills.ExtraPassive.Effects[].RestrictSkillType`（list）
+  - 欄が増えた `.#.Skills.ExtraPassive.Effects[].RestrictSkillType[]`（str）
+  - 欄が増えた `.#.Skills.ExtraPassive.Effects[].TargetCount`（str）
+  - 欄が増えた `.#.Skills.ExtraPassive.Effects[].TargetDistanceModifier`（obj）
+  - 欄が増えた `.#.Skills.ExtraPassive.Effects[].TargetDistanceModifier.MaxDistance`（int）
+  - 欄が増えた `.#.Skills.ExtraPassive.Effects[].TargetDistanceModifier.MinDistance`（int）
+  - 欄が増えた `.#.Skills.ExtraPassive.Effects[].TargetDistanceModifier.MultiplierMax`（int）
+  - 欄が増えた `.#.Skills.ExtraPassive.Effects[].TargetDistanceModifier.MultiplierMin`（float）
+  - 欄が増えた `.#.Skills.GearPublic.Effects[].TargetCount`（str）
+  - 欄が増えた `.#.Skills.GearPublic.ExtraSkills[].Effects[].TargetCount`（str）
+  - 欄が増えた `.#.Skills.GearPublic.ExtraSkills[].TargetCount`（str）
+  - 欄が増えた `.#.Skills.GearPublic.TargetCount`（str）
+  - 欄が増えた `.#.Skills.Passive.Effects[].TargetCount`（str）
+  - 欄が増えた `.#.Skills.Public.Effects[].BuffType`（str）
+  - 欄が増えた `.#.Skills.Public.Effects[].TargetCount`（str）
+  - 欄が増えた `.#.Skills.Public.Effects[].ZoneDuration`（int）
+  - 欄が増えた `.#.Skills.Public.Effects[].ZoneHitInterval`（int）
+  - 欄が増えた `.#.Skills.Public.ExtraSkills[].TargetCount`（str）
+  - 欄が増えた `.#.Skills.Public.TargetCount`（str）
+  - 欄が増えた `.#.Skills.WeaponPassive.Effects[].TargetCount`（str）
+  - 欄が消えた `.#.Skills.Ex.Effects[].OverrideSlot`
+  - 値が増えた `.#.Skills.Ex.Effects[].Key`: CH0220_Public, ChangeSkillCardToCopiedCard, Holiday
+  - 値が増えた `.#.Skills.Ex.Effects[].Reposition[]`: AllyMain
+  - 値が消えた `.#.Skills.Ex.Effects[].Reposition[]`: Ally
+  - 型が変わった `.#.Skills.Ex.Effects[].Target`: list/str → list
+  - 値が消えた `.#.Skills.Ex.Effects[].Target[]`: Ally
+  - 値が増えた `.#.Skills.Ex.Effects[].Type`: AddCost, CostOverload, ExtraCostChange, HealByHit, TacticalShield
+  - 値が増えた `.#.Skills.Ex.ExtraSkills[].Effects[].Type`: TacticalShieldHealByHit
+  - 値が増えた `.#.Skills.ExtraPassive.Effects[].Condition.Operand`: OneOf
+  - 型が変わった `.#.Skills.ExtraPassive.Effects[].Condition.Value`: str → list/str
+  - 値が増えた `.#.Skills.ExtraPassive.Effects[].Condition.Value`: HeavyArmor
+  - 値が増えた `.#.Skills.ExtraPassive.Effects[].Icon`: AidAttitude, NinjaWalking
+  - 型が変わった `.#.Skills.ExtraPassive.Effects[].Target`: list/str → list
+  - 値が増えた `.#.Skills.GearPublic.Effects[].Key`: Immortal
+  - 型が変わった `.#.Skills.GearPublic.Effects[].Target`: list/str → list
+  - 値が増えた `.#.Skills.GearPublic.Effects[].Type`: AddCost
+  - 値が増えた `.#.Skills.Public.Effects[].Key`: Immortal
+  - 型が変わった `.#.Skills.Public.Effects[].Target`: list/str → list
+  - 値が増えた `.#.Skills.Public.Effects[].Type`: AddCost
+
 ## 2026-12-10
 
 - **SchaleDB/enemies**
