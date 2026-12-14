@@ -2,6 +2,63 @@
 
 新しいものが上。`scripts/schema-guard.py` が書く。**変化を見たら、その表を読む builder と画面を確かめる。**
 
+## 2026-12-14
+
+- **SchaleDB/localization**
+  - 欄が増えた `.BuffName.Special_CH0193_GearPublic`（str）
+  - 欄が増えた `.BuffName.Special_Mashiro_default_GearPublic`（str）
+  - 欄が増えた `.BuffName.Special_Shimiko_Original_GearPublic`（str）
+  - 欄が増えた `.BuffNameLong.Special_CH0193_GearPublic`（str）
+  - 欄が増えた `.BuffNameLong.Special_Mashiro_default_GearPublic`（str）
+  - 欄が増えた `.BuffNameLong.Special_Shimiko_Original_GearPublic`（str）
+  - 欄が増えた `.BuffTooltip.Special_CH0193_GearPublic`（str）
+  - 欄が増えた `.BuffTooltip.Special_Mashiro_default_GearPublic`（str）
+  - 欄が増えた `.BuffTooltip.Special_Shimiko_Original_GearPublic`（str）
+  - 欄が増えた `.Stat.EnhanceBulletTypeRate`（str）
+  - 欄が増えた `.Stat.EnhanceNormalRate`（str）
+  - 欄が消えた `.UI.type_effectiveness`
+- **SchaleDB/students**
+  - 値が増えた `.#.Skills.Ex.Effects[].Condition.Operand`: NotEqual
+  - 値が増えた `.#.Skills.Ex.Effects[].Condition.Parameter`: Dummy_CH0224_Effect_GearPublicZeal, Dummy_CH0239_Sneak, Dummy_Neru_Rage, Dummy_Shimiko_GearPublic_Self, Dummy_Wakamo_Swimsuit_GearPublic_Lv3
+  - 値が消えた `.#.Skills.Ex.Effects[].Condition.Parameter`: CH0224_Public, CH0239_ExtraPassive, Fury
+  - 型が変わった `.#.Skills.Ex.Effects[].Condition.Value`: bool/list/str → bool/int/list/str
+  - 値が増えた `.#.Skills.Ex.Effects[].Icon`: Special_AmplifyDoTAdditionalTick_Poison, Special_AmplifyDoTReducePeriod_Chill, Special_CH0187Mod, Special_CH0220_Public, Special_CH0280_Ex_01, Special_ChangeSkillCardToCopiedCard, Special_FormChange, Special_Holiday, Special_SilverBullet
+  - 値が増えた `.#.Skills.Ex.Effects[].Key`: Buff_FormConversion, Debuff_AmplifyDoTAdditionalTick, Debuff_AmplifyDoTReducePeriod, Dummy_CH0067_ExAdditionalDamageCheck, Dummy_CH0187_Energy03, Dummy_CH0280_Battle, Dummy_ChangeSkillCardToCopiedCard, Dummy_Melody_Check01, Dummy_SantaGift_CountCheck
+  - 値が消えた `.#.Skills.Ex.Effects[].Key`: AmplifyDoTAdditionalTick_Poison, AmplifyDoTReducePeriod_Chill, CH0187Mod, CH0220_Public, CH0280_Ex_01, ChangeSkillCardToCopiedCard, FormChange, Holiday, SilverBullet
+  - 値が増えた `.#.Skills.Ex.ExtraSkills[].Effects[].Condition.Parameter`: Dummy_CH0280_Battle
+  - 値が消えた `.#.Skills.Ex.ExtraSkills[].Effects[].Condition.Parameter`: CH0280_Ex_01
+  - 値が増えた `.#.Skills.ExtraPassive.Effects[].Condition.Operand`: NotEqual
+  - 値が増えた `.#.Skills.ExtraPassive.Effects[].Condition.Parameter`: Dummy_Wakamo_Swimsuit_GearPublic_Lv3
+  - 値が増えた `.#.Skills.ExtraPassive.Effects[].Condition.Type`: Special
+  - 型が変わった `.#.Skills.ExtraPassive.Effects[].Condition.Value`: list/str → int/list/str
+  - 値が増えた `.#.Skills.ExtraPassive.Effects[].CriticalCheck`: Always
+  - 値が増えた `.#.Skills.ExtraPassive.Effects[].Icon`: Special_CH0239_ExtraPassive
+  - 値が増えた `.#.Skills.ExtraPassive.Effects[].Key`: Dummy_CH0239_Sneak
+  - 値が消えた `.#.Skills.ExtraPassive.Effects[].Key`: CH0239_ExtraPassive
+  - 値が増えた `.#.Skills.GearPublic.Effects[].Condition.Parameter`: Dummy_CH0187_Energy03
+  - 値が消えた `.#.Skills.GearPublic.Effects[].Condition.Parameter`: CH0187Mod
+  - 値が増えた `.#.Skills.GearPublic.Effects[].Icon`: Special_CH0224_Public, Special_Fury, Special_Immortal, Special_Karin_Original_GearPublic, Special_Shimiko_Original_GearPublic
+  - 値が増えた `.#.Skills.GearPublic.Effects[].Key`: Buff_StatusAdd_Immortal, Dummy_CH0224_Effect_GearPublicZeal, Dummy_Karin_GearPublic_Self, Dummy_Neru_Rage, Dummy_Shimiko_GearPublic_Self, Dummy_Wakamo_Swimsuit_GearPublic_Lv3
+  - 値が消えた `.#.Skills.GearPublic.Effects[].Key`: CH0224_Public, Fury, Immortal, Karin_Original_GearPublic
+  - 値が増えた `.#.Skills.GearPublic.ExtraSkills[].Effects[].Condition.Parameter`: Dummy_CH0187_Energy03
+  - 値が消えた `.#.Skills.GearPublic.ExtraSkills[].Effects[].Condition.Parameter`: CH0187Mod
+  - 値が増えた `.#.Skills.Normal.Effects[].Condition.Operand`: NotEqual
+  - 値が増えた `.#.Skills.Normal.Effects[].Condition.Parameter`: Dummy_CH0067_ExAdditionalDamageCheck, Dummy_CH0280_Battle, Dummy_Wakamo_Swimsuit_GearPublic_Lv3
+  - 値が消えた `.#.Skills.Normal.Effects[].Condition.Parameter`: CH0280_Ex_01, SilverBullet
+  - 値が増えた `.#.Skills.Normal.FormChange.Effects[].Condition.Parameter`: Dummy_CH0309_FragmentAmmo
+  - 値が消えた `.#.Skills.Normal.FormChange.Effects[].Condition.Parameter`: CH0309_Ex
+  - 値が増えた `.#.Skills.Public.Effects[].Condition.Parameter`: Buff_FormConversion, Dummy_CH0187_Energy03
+  - 値が消えた `.#.Skills.Public.Effects[].Condition.Parameter`: CH0187Mod, FormChange
+  - 値が増えた `.#.Skills.Public.Effects[].Icon`: Special_CH0309_Ex, Special_Fury, Special_Immortal
+  - 値が増えた `.#.Skills.Public.Effects[].Key`: Buff_StatusAdd_Immortal, Dummy_CH0309_FragmentAmmo, Dummy_Neru_Rage
+  - 値が消えた `.#.Skills.Public.Effects[].Key`: CH0309_Ex, Fury, Immortal
+  - 値が増えた `.#.Skills.Public.ExtraSkills[].Effects[].Condition.Parameter`: Buff_FormConversion, Dummy_CH0187_Energy03
+  - 値が消えた `.#.Skills.Public.ExtraSkills[].Effects[].Condition.Parameter`: CH0187Mod, FormChange
+- **SchaleDB/config**
+  - 欄が増えた `.Regions[].CurrentRaid[].season`（int）
+  - 欄が増えた `.Regions[].CurrentRaid[].terrain`（str）
+  - 値が増えた `.Regions[].CurrentRaid[].type`: EliminateRaid, Raid
+
 ## 2026-12-11
 
 - **SchaleDB/enemies**

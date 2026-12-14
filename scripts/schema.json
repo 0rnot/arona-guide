@@ -9319,15 +9319,32 @@
 "int"
 ]
 },
+".Regions[].CurrentRaid[].season": {
+"e": null,
+"t": [
+"int"
+]
+},
 ".Regions[].CurrentRaid[].start": {
 "e": null,
 "t": [
 "int"
 ]
 },
+".Regions[].CurrentRaid[].terrain": {
+"e": [
+"Indoor",
+"Street"
+],
+"t": [
+"str"
+]
+},
 ".Regions[].CurrentRaid[].type": {
 "e": [
+"EliminateRaid",
 "MultiFloorRaid",
+"Raid",
 "TimeAttack"
 ],
 "t": [
@@ -51544,6 +51561,12 @@
 "str"
 ]
 },
+".BuffName.Special_CH0193_GearPublic": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".BuffName.Special_CH0220_Public": {
 "e": null,
 "t": [
@@ -51934,6 +51957,12 @@
 "str"
 ]
 },
+".BuffName.Special_Mashiro_default_GearPublic": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".BuffName.Special_Misdeed": {
 "e": null,
 "t": [
@@ -51953,6 +51982,12 @@
 ]
 },
 ".BuffName.Special_Pray": {
+"e": null,
+"t": [
+"str"
+]
+},
+".BuffName.Special_Shimiko_Original_GearPublic": {
 "e": null,
 "t": [
 "str"
@@ -52674,6 +52709,12 @@
 "str"
 ]
 },
+".BuffNameLong.Special_CH0193_GearPublic": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".BuffNameLong.Special_CH0220_Public": {
 "e": null,
 "t": [
@@ -53064,6 +53105,12 @@
 "str"
 ]
 },
+".BuffNameLong.Special_Mashiro_default_GearPublic": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".BuffNameLong.Special_Misdeed": {
 "e": null,
 "t": [
@@ -53083,6 +53130,12 @@
 ]
 },
 ".BuffNameLong.Special_Pray": {
+"e": null,
+"t": [
+"str"
+]
+},
+".BuffNameLong.Special_Shimiko_Original_GearPublic": {
 "e": null,
 "t": [
 "str"
@@ -53802,6 +53855,12 @@
 "str"
 ]
 },
+".BuffTooltip.Special_CH0193_GearPublic": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".BuffTooltip.Special_CH0220_Public": {
 "e": null,
 "t": [
@@ -54192,6 +54251,12 @@
 "str"
 ]
 },
+".BuffTooltip.Special_Mashiro_default_GearPublic": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".BuffTooltip.Special_Misdeed": {
 "e": null,
 "t": [
@@ -54211,6 +54276,12 @@
 ]
 },
 ".BuffTooltip.Special_Pray": {
+"e": null,
+"t": [
+"str"
+]
+},
+".BuffTooltip.Special_Shimiko_Original_GearPublic": {
 "e": null,
 "t": [
 "str"
@@ -56254,6 +56325,12 @@
 "str"
 ]
 },
+".Stat.EnhanceBulletTypeRate": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".Stat.EnhanceElasticArmorRate": {
 "e": null,
 "t": [
@@ -56285,6 +56362,12 @@
 ]
 },
 ".Stat.EnhanceMysticRate": {
+"e": null,
+"t": [
+"str"
+]
+},
+".Stat.EnhanceNormalRate": {
 "e": null,
 "t": [
 "str"
@@ -59865,12 +59948,6 @@
 ]
 },
 ".UI.type": {
-"e": null,
-"t": [
-"str"
-]
-},
-".UI.type_effectiveness": {
 "e": null,
 "t": [
 "str"
@@ -79087,6 +79164,7 @@
 "e": [
 "Equal",
 "Exists",
+"NotEqual",
 "OneOf"
 ],
 "t": [
@@ -79096,10 +79174,12 @@
 ".#.Skills.Ex.Effects[].Condition.Parameter": {
 "e": [
 "ArmorType",
-"CH0224_Public",
-"CH0239_ExtraPassive",
+"Dummy_CH0224_Effect_GearPublicZeal",
+"Dummy_CH0239_Sneak",
+"Dummy_Neru_Rage",
+"Dummy_Shimiko_GearPublic_Self",
+"Dummy_Wakamo_Swimsuit_GearPublic_Lv3",
 "ExtraPassive",
-"Fury",
 "Size",
 "Special_CH0320_Public"
 ],
@@ -79124,6 +79204,7 @@
 ],
 "t": [
 "bool",
+"int",
 "list",
 "str"
 ]
@@ -79234,7 +79315,16 @@
 "Fear",
 "Poison",
 "Provoke",
+"Special_AmplifyDoTAdditionalTick_Poison",
+"Special_AmplifyDoTReducePeriod_Chill",
+"Special_CH0187Mod",
+"Special_CH0220_Public",
+"Special_CH0280_Ex_01",
 "Special_CH0321_Ex",
+"Special_ChangeSkillCardToCopiedCard",
+"Special_FormChange",
+"Special_Holiday",
+"Special_SilverBullet",
 "Stunned"
 ],
 "t": [
@@ -79255,15 +79345,15 @@
 },
 ".#.Skills.Ex.Effects[].Key": {
 "e": [
-"AmplifyDoTAdditionalTick_Poison",
-"AmplifyDoTReducePeriod_Chill",
-"CH0187Mod",
-"CH0220_Public",
-"CH0280_Ex_01",
-"ChangeSkillCardToCopiedCard",
-"FormChange",
-"Holiday",
-"SilverBullet"
+"Buff_FormConversion",
+"Debuff_AmplifyDoTAdditionalTick",
+"Debuff_AmplifyDoTReducePeriod",
+"Dummy_CH0067_ExAdditionalDamageCheck",
+"Dummy_CH0187_Energy03",
+"Dummy_CH0280_Battle",
+"Dummy_ChangeSkillCardToCopiedCard",
+"Dummy_Melody_Check01",
+"Dummy_SantaGift_CountCheck"
 ],
 "t": [
 "str"
@@ -79690,7 +79780,7 @@
 },
 ".#.Skills.Ex.ExtraSkills[].Effects[].Condition.Parameter": {
 "e": [
-"CH0280_Ex_01"
+"Dummy_CH0280_Battle"
 ],
 "t": [
 "str"
@@ -80284,6 +80374,7 @@
 ".#.Skills.ExtraPassive.Effects[].Condition.Operand": {
 "e": [
 "Equal",
+"NotEqual",
 "OneOf"
 ],
 "t": [
@@ -80293,6 +80384,7 @@
 ".#.Skills.ExtraPassive.Effects[].Condition.Parameter": {
 "e": [
 "ArmorType",
+"Dummy_Wakamo_Swimsuit_GearPublic_Lv3",
 "Size"
 ],
 "t": [
@@ -80301,6 +80393,7 @@
 },
 ".#.Skills.ExtraPassive.Effects[].Condition.Type": {
 "e": [
+"Special",
 "TargetProp"
 ],
 "t": [
@@ -80315,6 +80408,7 @@
 "Unarmed"
 ],
 "t": [
+"int",
 "list",
 "str"
 ]
@@ -80330,6 +80424,7 @@
 },
 ".#.Skills.ExtraPassive.Effects[].CriticalCheck": {
 "e": [
+"Always",
 "Check"
 ],
 "t": [
@@ -80422,6 +80517,7 @@
 "NinjaWalking",
 "Provoke",
 "Special_CH0231_ExtraPassive",
+"Special_CH0239_ExtraPassive",
 "Special_CH0247_ExtraPassive",
 "Special_CH0291_ExtraPassive",
 "Special_CH0345_ExtraPassive_01",
@@ -80447,7 +80543,7 @@
 },
 ".#.Skills.ExtraPassive.Effects[].Key": {
 "e": [
-"CH0239_ExtraPassive"
+"Dummy_CH0239_Sneak"
 ],
 "t": [
 "str"
@@ -80928,7 +81024,7 @@
 },
 ".#.Skills.GearPublic.Effects[].Condition.Parameter": {
 "e": [
-"CH0187Mod",
+"Dummy_CH0187_Energy03",
 "Id"
 ],
 "t": [
@@ -81008,6 +81104,11 @@
 "Chill",
 "DamageByHit_Damaged",
 "Poison",
+"Special_CH0224_Public",
+"Special_Fury",
+"Special_Immortal",
+"Special_Karin_Original_GearPublic",
+"Special_Shimiko_Original_GearPublic",
 "Stunned"
 ],
 "t": [
@@ -81028,10 +81129,12 @@
 },
 ".#.Skills.GearPublic.Effects[].Key": {
 "e": [
-"CH0224_Public",
-"Fury",
-"Immortal",
-"Karin_Original_GearPublic"
+"Buff_StatusAdd_Immortal",
+"Dummy_CH0224_Effect_GearPublicZeal",
+"Dummy_Karin_GearPublic_Self",
+"Dummy_Neru_Rage",
+"Dummy_Shimiko_GearPublic_Self",
+"Dummy_Wakamo_Swimsuit_GearPublic_Lv3"
 ],
 "t": [
 "str"
@@ -81331,7 +81434,7 @@
 },
 ".#.Skills.GearPublic.ExtraSkills[].Effects[].Condition.Parameter": {
 "e": [
-"CH0187Mod"
+"Dummy_CH0187_Energy03"
 ],
 "t": [
 "str"
@@ -81663,7 +81766,8 @@
 ".#.Skills.Normal.Effects[].Condition.Operand": {
 "e": [
 "Equal",
-"Exists"
+"Exists",
+"NotEqual"
 ],
 "t": [
 "str"
@@ -81671,9 +81775,10 @@
 },
 ".#.Skills.Normal.Effects[].Condition.Parameter": {
 "e": [
-"CH0280_Ex_01",
-"ExtraPassive",
-"SilverBullet"
+"Dummy_CH0067_ExAdditionalDamageCheck",
+"Dummy_CH0280_Battle",
+"Dummy_Wakamo_Swimsuit_GearPublic_Lv3",
+"ExtraPassive"
 ],
 "t": [
 "str"
@@ -81854,7 +81959,7 @@
 },
 ".#.Skills.Normal.FormChange.Effects[].Condition.Parameter": {
 "e": [
-"CH0309_Ex"
+"Dummy_CH0309_FragmentAmmo"
 ],
 "t": [
 "str"
@@ -82389,9 +82494,9 @@
 },
 ".#.Skills.Public.Effects[].Condition.Parameter": {
 "e": [
-"CH0187Mod",
+"Buff_FormConversion",
+"Dummy_CH0187_Energy03",
 "ExtraPassive",
-"FormChange",
 "School",
 "Size",
 "Special_CH0231_ExtraPassive",
@@ -82495,7 +82600,10 @@
 "Fear",
 "Poison",
 "Provoke",
+"Special_CH0309_Ex",
 "Special_CH0320_Public",
+"Special_Fury",
+"Special_Immortal",
 "Stunned"
 ],
 "t": [
@@ -82516,9 +82624,9 @@
 },
 ".#.Skills.Public.Effects[].Key": {
 "e": [
-"CH0309_Ex",
-"Fury",
-"Immortal"
+"Buff_StatusAdd_Immortal",
+"Dummy_CH0309_FragmentAmmo",
+"Dummy_Neru_Rage"
 ],
 "t": [
 "str"
@@ -82911,8 +83019,8 @@
 },
 ".#.Skills.Public.ExtraSkills[].Effects[].Condition.Parameter": {
 "e": [
-"CH0187Mod",
-"FormChange"
+"Buff_FormConversion",
+"Dummy_CH0187_Energy03"
 ],
 "t": [
 "str"
