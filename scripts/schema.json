@@ -9344,8 +9344,7 @@
 "e": [
 "EliminateRaid",
 "MultiFloorRaid",
-"Raid",
-"TimeAttack"
+"Raid"
 ],
 "t": [
 "str"
@@ -58245,6 +58244,12 @@
 "str"
 ]
 },
+".UI.include_passive_skill": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".UI.info_unavailable": {
 "e": null,
 "t": [
@@ -79346,8 +79351,8 @@
 ".#.Skills.Ex.Effects[].Key": {
 "e": [
 "Buff_FormConversion",
-"Debuff_AmplifyDoTAdditionalTick",
-"Debuff_AmplifyDoTReducePeriod",
+"Debuff_AmplifyDoTAdditionalTick_Poison",
+"Debuff_AmplifyDoTReducePeriod_Chill",
 "Dummy_CH0067_ExAdditionalDamageCheck",
 "Dummy_CH0187_Energy03",
 "Dummy_CH0280_Battle",
@@ -79901,7 +79906,6 @@
 "AttackPower_Base",
 "AttackPower_Coefficient",
 "CriticalDamageRate_Coefficient",
-"CriticalPoint_Coefficient",
 "EnhanceBasicsDamageRate_Base",
 "EnhanceExplosionRate_Base",
 "MaxHP_Base",
@@ -80038,7 +80042,6 @@
 "CH0356Ex02",
 "CH0368Ex02",
 "SM019701Passive01",
-"SM030001Passive01",
 "SM032201Ex01",
 "SM038001Passive01",
 "SM038001Public01",

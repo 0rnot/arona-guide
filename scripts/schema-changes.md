@@ -2,6 +2,18 @@
 
 新しいものが上。`scripts/schema-guard.py` が書く。**変化を見たら、その表を読む builder と画面を確かめる。**
 
+## 2026-12-16
+
+- **SchaleDB/localization**
+  - 欄が増えた `.UI.include_passive_skill`（str）
+- **SchaleDB/students**
+  - 値が増えた `.#.Skills.Ex.Effects[].Key`: Debuff_AmplifyDoTAdditionalTick_Poison, Debuff_AmplifyDoTReducePeriod_Chill
+  - 値が消えた `.#.Skills.Ex.Effects[].Key`: Debuff_AmplifyDoTAdditionalTick, Debuff_AmplifyDoTReducePeriod
+  - 値が消えた `.#.Skills.Ex.ExtraSkills[].Effects[].Stat`: CriticalPoint_Coefficient
+  - 値が消えた `.#.Skills.Ex.ExtraSkills[].Id`: SM030001Passive01
+- **SchaleDB/config**
+  - 値が消えた `.Regions[].CurrentRaid[].type`: TimeAttack
+
 ## 2026-12-14
 
 - **SchaleDB/localization**
