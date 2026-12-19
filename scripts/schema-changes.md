@@ -14,6 +14,8 @@
 - **SchaleDB/config**
   - 値が消えた `.Regions[].CurrentRaid[].type`: TimeAttack
 
+対応（2026-12-19、12/10・12/11・12/14・12/16 の 4 回分をまとめて点検）: 手直しは不要。builder が読むのは `Target`・`Condition`・`OverrideSlot` だけで、`Target` の配列化（12/11）は `eff_side` などが文字列・配列の両方を受けるので影響なし。12/14 の Special の Key / Parameter の付け替え（`CH0280_Ex_01` → `Dummy_CH0280_Battle` など）は EX 側と形態側で揃って変わっていて、`_form_cond` の照合は 10 件とも一致（不一致 0）。`Condition.Value` の int は `cond_label` が `str()` で出すだけ。`Ex` の `OverrideSlot` が消えたのは SchaleDB 側の整理で、残りは `Public`・`ExtraPassive` の 2 件。`stages` の `ServerData.Global`・`localization` の `UI.*`・`enemies` の `BinahPassive01`・`config` の `TimeAttack` は builder もツールも読んでいない。14 ツールとも data に JP の生徒 284/284 が揃っていて、本番を headless で開いて pageerror 0。
+
 ## 2026-12-14
 
 - **SchaleDB/localization**
