@@ -5937,6 +5937,7 @@
 "CharacterPotential",
 "CharacterTranscendence",
 "Craft",
+"EngraveOpen",
 "EquipmentTierUp",
 "SelectRecruit",
 "SelectionItem",
@@ -6137,7 +6138,6 @@
 "SchoolDungeonTicket",
 "SecretStone",
 "SecretStoneGrowth",
-"TacticalRelayBeta",
 "TimeAttack"
 ],
 "t": [
@@ -6284,7 +6284,6 @@
 "SchoolDungeonTicket",
 "SecretStone",
 "SecretStoneGrowth",
-"TacticalRelayBeta",
 "TimeAttack"
 ],
 "t": [
@@ -6561,6 +6560,7 @@
 "New",
 "NewbieDateLimited",
 "None",
+"Revival",
 "SelectRecruit",
 "ThreeStar",
 "Unowned"
@@ -9319,32 +9319,16 @@
 "int"
 ]
 },
-".Regions[].CurrentRaid[].season": {
-"e": null,
-"t": [
-"int"
-]
-},
 ".Regions[].CurrentRaid[].start": {
 "e": null,
 "t": [
 "int"
 ]
 },
-".Regions[].CurrentRaid[].terrain": {
-"e": [
-"Indoor",
-"Street"
-],
-"t": [
-"str"
-]
-},
 ".Regions[].CurrentRaid[].type": {
 "e": [
-"EliminateRaid",
 "MultiFloorRaid",
-"Raid"
+"TimeAttack"
 ],
 "t": [
 "str"
@@ -54546,6 +54530,12 @@
 "str"
 ]
 },
+".Club.GardeningClub": {
+"e": null,
+"t": [
+"str"
+]
+},
 ".Club.Genryumon": {
 "e": null,
 "t": [
@@ -79179,6 +79169,7 @@
 ".#.Skills.Ex.Effects[].Condition.Parameter": {
 "e": [
 "ArmorType",
+"Dummy_CH0061_GearPublic",
 "Dummy_CH0224_Effect_GearPublicZeal",
 "Dummy_CH0239_Sneak",
 "Dummy_Neru_Rage",
@@ -80618,7 +80609,8 @@
 ".#.Skills.ExtraPassive.Effects[].Restrictions[].Operand": {
 "e": [
 "Between",
-"Equal"
+"Equal",
+"NotEqual"
 ],
 "t": [
 "str"
@@ -80629,6 +80621,7 @@
 "ArmorType",
 "BulletType",
 "Id",
+"Size",
 "SquadType",
 "TacticRole"
 ],
@@ -80644,7 +80637,8 @@
 "Main",
 "Mystic",
 "Pierce",
-"Unarmed"
+"Unarmed",
+"XLarge"
 ],
 "t": [
 "list",
@@ -81133,6 +81127,7 @@
 ".#.Skills.GearPublic.Effects[].Key": {
 "e": [
 "Buff_StatusAdd_Immortal",
+"Dummy_CH0061_GearPublic",
 "Dummy_CH0224_Effect_GearPublicZeal",
 "Dummy_Karin_GearPublic_Self",
 "Dummy_Neru_Rage",
@@ -81653,6 +81648,7 @@
 "COMMON_SKILLICON_TARGET",
 "COMMON_SKILLICON_WEAPONBUFF",
 "COMMON_SKILLICON_WEAPONDEBUFF",
+"COMMON_SKILLICON_WEAPONDUALEFFECT",
 "SKILLICON_ARIS_PUBLICSKILL",
 "SKILLICON_CH0110_EXSKILL",
 "SKILLICON_CH0175_PUBLICSKILL",
@@ -82694,6 +82690,7 @@
 ".#.Skills.Public.Effects[].Restrictions[].Value": {
 "e": [
 "DamageDealer",
+"ElasticArmor",
 "Healer",
 "HeavyArmor",
 "LightArmor",

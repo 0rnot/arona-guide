@@ -2,6 +2,32 @@
 
 新しいものが上。`scripts/schema-guard.py` が書く。**変化を見たら、その表を読む builder と画面を確かめる。**
 
+## 2026-12-23
+
+- **DB/RecipeExcelTable**
+  - 値が増えた `.DataList[].RecipeType`: EngraveOpen
+- **DB/ShopExcelTable**
+  - 値が消えた `.DataList[].CategoryType`: TacticalRelayBeta
+- **DB/ShopInfoExcelTable**
+  - 値が消えた `.DataList[].CategoryType`: TacticalRelayBeta
+- **DB/ShopRecruitExcelTable**
+  - 値が増えた `.DataList[].DisplayTag`: Revival
+- **SchaleDB/localization**
+  - 欄が増えた `.Club.GardeningClub`（str）
+- **SchaleDB/students**
+  - 値が増えた `.#.Skills.Ex.Effects[].Condition.Parameter`: Dummy_CH0061_GearPublic
+  - 値が増えた `.#.Skills.ExtraPassive.Effects[].Restrictions[].Operand`: NotEqual
+  - 値が増えた `.#.Skills.ExtraPassive.Effects[].Restrictions[].Property`: Size
+  - 値が増えた `.#.Skills.ExtraPassive.Effects[].Restrictions[].Value`: XLarge
+  - 値が増えた `.#.Skills.GearPublic.Effects[].Key`: Dummy_CH0061_GearPublic
+  - 値が増えた `.#.Skills.GearPublic.Icon`: COMMON_SKILLICON_WEAPONDUALEFFECT
+  - 値が増えた `.#.Skills.Public.Effects[].Restrictions[].Value`: ElasticArmor
+- **SchaleDB/config**
+  - 欄が消えた `.Regions[].CurrentRaid[].season`
+  - 欄が消えた `.Regions[].CurrentRaid[].terrain`
+  - 値が増えた `.Regions[].CurrentRaid[].type`: TimeAttack
+  - 値が消えた `.Regions[].CurrentRaid[].type`: EliminateRaid, Raid
+
 ## 2026-12-16
 
 - **SchaleDB/localization**
