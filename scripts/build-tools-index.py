@@ -27,7 +27,9 @@ def icon(t, prefix="", size=66):
     width/height は CSS と揃える（ずれると読み込み中に行がガタつく）。"""
     if not t.get("img"):
         return ""
-    return (f'<img class="ticon" src="{prefix}img/{esc(t["img"])}.webp" alt="" '
+    # 白 1 色の絵は、白いカードの上では何も見えない。mono のときは下に色を敷く
+    cls = "ticon mono" if t.get("mono") else "ticon"
+    return (f'<img class="{cls}" src="{prefix}img/{esc(t["img"])}.webp" alt="" '
             f'width="{size}" height="{size}" loading="lazy">')
 
 def card(t):
@@ -60,7 +62,7 @@ def band(t):
 
 # **並び順。**tools.json は作った順で、一覧に出すとばらばらに見える。
 # 絞り込みの 3 つ（data-group）を大きな塊にして、その中を肩書きでまとめる。
-# 同じ肩書きの中は tools.json の順（＝作った順）のまま
+# 同じ肩書きの中は、よく使われる順（top）、あとは tools.json の順（＝作った順）
 GROUP_ORDER = ["育てる", "装備", "カフェ", "戦う", "集める・つくる"]
 CAT_ORDER = ["育成", "装備", "カフェ", "総力戦", "戦術対抗戦", "戦闘",
              "募集", "イベント", "素材集め", "つくる"]
@@ -70,14 +72,20 @@ def sort_key(i_t):
     g = t.get("group", "")
     c = (t["cat"] or [""])[0]
     return (GROUP_ORDER.index(g) if g in GROUP_ORDER else len(GROUP_ORDER),
-            CAT_ORDER.index(c) if c in CAT_ORDER else len(CAT_ORDER), i)
+            CAT_ORDER.index(c) if c in CAT_ORDER else len(CAT_ORDER), t.get("top", 99), i)
 
 def ordered(tools):
     return [t for _, t in sorted(enumerate(tools), key=sort_key)]
 
 def main():
     data = json.loads(SRC.read_text(encoding="utf-8"))
-    blocks = [card(t) for t in ordered(data.get("tools", []))]
+    blocks, last = [], None
+    for t in ordered(data.get("tools", [])):
+        # 組の見出し。**スマホの一覧でだけ出す**（広い画面は絞り込みのボタンがある）
+        if t.get("group") != last:
+            last = t.get("group")
+            blocks.append(f'    <h2 class="tgroup">{esc(last or "")}</h2>')
+        blocks.append(card(t))
     blocks += [soon(s) for s in data.get("soon", [])]
     body = "<!-- TOOLS:START -->\n" + "\n\n".join(blocks) + "\n<!-- TOOLS:END -->"
 
@@ -92,9 +100,9 @@ def main():
     else:
         print("tools/index.html はそのまま")
 
-    # 本編の帯。**新しい順に 6 本。**3 列の並びなので 2 行できれいに収まる。
-    # 3 本だと 26 本あることが伝わらず、絵も 3 枚しか出ない（2026-08-31 に 3→6）
-    picks = list(reversed(data.get("tools", [])))[:6]
+    # 本編の帯。**よく使われる 6 本**（top の順）。3 列の並びなので 2 行できれいに収まる。
+    # 2026-12-24 まで新しい順で、いちばん使われている絆・先生レベル・育成が載っていなかった
+    picks = sorted((t for t in data.get("tools", []) if t.get("top")), key=lambda t: t["top"])[:6]
     body2 = "<!-- BAND:START -->\n" + "\n\n".join(band(t) for t in picks) + "\n<!-- BAND:END -->"
     t = TOP.read_text(encoding="utf-8")
     new2, n2 = re.subn(r"<!-- BAND:START -->.*?<!-- BAND:END -->", lambda m: body2, t, count=1, flags=re.S)

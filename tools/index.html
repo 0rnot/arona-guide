@@ -70,6 +70,31 @@
     font-size: .76rem; font-weight: 700; letter-spacing: .04em;
   }
   .beta a { color: var(--accent); }
+  /* 白 1 色の絵（コストの時計・攻撃属性の剣）。**白いカードの上では見えていなかった**（2026-12-24） */
+  .tcard .ticon.mono { background: var(--accent); padding: 7px; box-sizing: border-box; }
+  .tgroup { display: none; }
+  /* **スマホは 1 本 1 行の一覧にする。**カードのままだと 14 本で 4,000px あって、
+     下の半分までたどり着きにくかった（2026-12-24）。組の見出しが付くので、絞り込みは出さない */
+  @media (max-width: 639px) {
+    .beta { margin-top: 16px; padding: 9px 12px; font-size: .78rem; line-height: 1.7; }
+    .filters { display: none; }
+    .tgrid { display: block; margin-top: 14px; }
+    .tgroup { display: block; margin: 18px 2px 6px; font-size: .8rem; font-weight: 800; color: var(--accent-tx); }
+    a.tcard, .tcard {
+      display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: 12px; align-items: center;
+      padding: 10px 14px; border-radius: 0; border-bottom-width: 0;
+    }
+    .tgroup + .tcard { border-radius: 14px 14px 0 0; }
+    .tcard:has(+ .tgroup), .tcard:has(+ .soon) { border-bottom-width: 1px; border-radius: 0 0 14px 14px; }
+    .tgroup + .tcard:has(+ .tgroup) { border-radius: 14px; }
+    a.tcard:hover { transform: none; box-shadow: none; }
+    a.tcard::before { display: none; }
+    .tcard .ticon { position: static; width: 42px; height: 42px; grid-row: 1 / span 2; }
+    .tcard .cat, .tcard .go { display: none; }
+    .tcard h2 { margin: 0; padding: 0; font-size: .98rem; line-height: 1.4; }
+    .tcard p { grid-column: 2; font-size: .76rem; line-height: 1.5; }
+    .tcard.soon { display: block; margin-top: 18px; border-width: 1px; border-radius: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -167,7 +192,7 @@
   </div>
   <div class="thero-body wide">
     <h1>ブルアカの計算を、ブラウザだけで。</h1>
-    <p class="thero-lead">先生レベル、募集の天井、装備の周回、対抗戦の順位。ブルアカで手が止まりがちな計算を、ここにまとめてあります。</p>
+    <p class="thero-lead">絆、先生レベル、育成の素材、カフェ、募集の天井。手が止まりがちな計算をまとめてあります。</p>
   </div>
 </header>
 
@@ -175,8 +200,8 @@
 
   <p class="beta">
     <span class="tag">β</span><b>まだテスト中です。</b>
-    おかしなところ・ほしい機能は、各ツールの下の「このツールへの要望・不具合」から。
-    <a href="https://github.com/0rnot/arona-guide/issues" target="_blank" rel="noopener">これまでに届いたもの</a>も見られます。<button type="button" class="qm" data-hint="GitHub のアカウントが無ければ、Discord の @0r.not へどうぞ。数字が合わない・表示が崩れる・使いにくい、どれでも構いません。"></button>
+    要望・不具合は、各ツールのいちばん下から。
+    <a href="https://github.com/0rnot/arona-guide/issues" target="_blank" rel="noopener">これまでに届いたもの</a><button type="button" class="qm" data-hint="GitHub のアカウントが無ければ、Discord の @0r.not へどうぞ。数字が合わない・表示が崩れる・使いにくい、どれでも構いません。"></button>
   </p>
 
   <!-- SchaleDB の遅れ。**生徒は SchaleDB から取っている**ので、SchaleDB が
@@ -216,11 +241,29 @@
 
   <div class="tgrid c3" id="grid">
 <!-- TOOLS:START -->
+    <h2 class="tgroup">育てる</h2>
+
+    <a class="tcard" href="bond/" data-cat="育成" data-group="育てる">
+      <img class="ticon" src="img/item_icon_favor_0.webp" alt="" width="66" height="66" loading="lazy">
+      <div class="cat">育成</div>
+      <h2>絆と贈り物の計算機</h2>
+      <p>効く贈り物と、目標の絆ランクまでの日数。上げると増える能力や青輝石も。</p>
+      <span class="go">つかう <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 5.5 12.1 6.9l4.1 4.1H4v2h12.2l-4.1 4.1 1.4 1.4 6.5-6.5z"/></svg></span>
+    </a>
+
     <a class="tcard" href="teacher-level/" data-cat="育成" data-group="育てる">
       <img class="ticon" src="img/currency_icon_ap.webp" alt="" width="66" height="66" loading="lazy">
       <div class="cat">育成</div>
       <h2>先生レベル計算機</h2>
-      <p>目標のレベルまで、あと何 AP・何日か。経験値 2 倍の期間にも対応。</p>
+      <p>目標のレベルまで、あと何日・何 AP か。Lv90 なら熟達証書で何が買えるか。</p>
+      <span class="go">つかう <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 5.5 12.1 6.9l4.1 4.1H4v2h12.2l-4.1 4.1 1.4 1.4 6.5-6.5z"/></svg></span>
+    </a>
+
+    <a class="tcard" href="student-cost/" data-cat="育成" data-group="育てる">
+      <img class="ticon" src="img/currency_icon_gold.webp" alt="" width="66" height="66" loading="lazy">
+      <div class="cat">育成</div>
+      <h2>生徒の育成計算機</h2>
+      <p>生徒を選ぶだけで、育てきるクレジットと素材。星上げと潜在解放も。</p>
       <span class="go">つかう <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 5.5 12.1 6.9l4.1 4.1H4v2h12.2l-4.1 4.1 1.4 1.4 6.5-6.5z"/></svg></span>
     </a>
 
@@ -232,21 +275,7 @@
       <span class="go">つかう <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 5.5 12.1 6.9l4.1 4.1H4v2h12.2l-4.1 4.1 1.4 1.4 6.5-6.5z"/></svg></span>
     </a>
 
-    <a class="tcard" href="student-cost/" data-cat="育成" data-group="育てる">
-      <img class="ticon" src="img/currency_icon_gold.webp" alt="" width="66" height="66" loading="lazy">
-      <div class="cat">育成</div>
-      <h2>生徒の育成計算機</h2>
-      <p>1 人を育てきるクレジットと素材。星上げの神名文字と、潜在解放のオーパーツも。</p>
-      <span class="go">つかう <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 5.5 12.1 6.9l4.1 4.1H4v2h12.2l-4.1 4.1 1.4 1.4 6.5-6.5z"/></svg></span>
-    </a>
-
-    <a class="tcard" href="bond/" data-cat="育成" data-group="育てる">
-      <img class="ticon" src="img/item_icon_favor_0.webp" alt="" width="66" height="66" loading="lazy">
-      <div class="cat">育成</div>
-      <h2>絆と贈り物の計算機</h2>
-      <p>生徒からは効く贈り物と目標ランクまでの日数、贈り物からは ×4 で効く生徒。</p>
-      <span class="go">つかう <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 5.5 12.1 6.9l4.1 4.1H4v2h12.2l-4.1 4.1 1.4 1.4 6.5-6.5z"/></svg></span>
-    </a>
+    <h2 class="tgroup">装備</h2>
 
     <a class="tcard" href="equipment/" data-cat="装備" data-group="装備">
       <img class="ticon" src="img/equipment_icon_hat_tier10_piece.webp" alt="" width="66" height="66" loading="lazy">
@@ -256,6 +285,8 @@
       <span class="go">つかう <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 5.5 12.1 6.9l4.1 4.1H4v2h12.2l-4.1 4.1 1.4 1.4 6.5-6.5z"/></svg></span>
     </a>
 
+    <h2 class="tgroup">カフェ</h2>
+
     <a class="tcard" href="cafe/" data-cat="カフェ" data-group="カフェ">
       <img class="ticon" src="img/ui_cafe_icon_comfort.webp" alt="" width="66" height="66" loading="lazy">
       <div class="cat">カフェ</div>
@@ -263,6 +294,8 @@
       <p>快適度から 1 時間のクレジットと AP。家具を並べた快適度がそのまま入ります。</p>
       <span class="go">つかう <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 5.5 12.1 6.9l4.1 4.1H4v2h12.2l-4.1 4.1 1.4 1.4 6.5-6.5z"/></svg></span>
     </a>
+
+    <h2 class="tgroup">戦う</h2>
 
     <a class="tcard" href="raid/" data-cat="総力戦" data-group="戦う">
       <img class="ticon" src="img/item_icon_raidcoin.webp" alt="" width="66" height="66" loading="lazy">
@@ -273,7 +306,7 @@
     </a>
 
     <a class="tcard" href="cost-timeline/" data-cat="総力戦" data-group="戦う">
-      <img class="ticon" src="img/skill_regencost.webp" alt="" width="66" height="66" loading="lazy">
+      <img class="ticon mono" src="img/skill_regencost.webp" alt="" width="66" height="66" loading="lazy">
       <div class="cat">総力戦</div>
       <h2>TL のコスト計算機</h2>
       <p>この編成なら、その EX は何秒目に撃てるのか。</p>
@@ -289,12 +322,14 @@
     </a>
 
     <a class="tcard" href="matchup/" data-cat="戦闘" data-group="戦う">
-      <img class="ticon" src="img/ui_type_attack.webp" alt="" width="66" height="66" loading="lazy">
+      <img class="ticon mono" src="img/ui_type_attack.webp" alt="" width="66" height="66" loading="lazy">
       <div class="cat">戦闘</div>
       <h2>属性と地形の早見</h2>
       <p>相手の装甲と地形から、有効な属性と生徒を引きます。</p>
       <span class="go">つかう <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 5.5 12.1 6.9l4.1 4.1H4v2h12.2l-4.1 4.1 1.4 1.4 6.5-6.5z"/></svg></span>
     </a>
+
+    <h2 class="tgroup">集める・つくる</h2>
 
     <a class="tcard" href="gacha/" data-cat="募集" data-group="集める・つくる">
       <img class="ticon" src="img/currency_icon_gem.webp" alt="" width="66" height="66" loading="lazy">
@@ -415,7 +450,8 @@
   function fromHash() {
     var h = '';
     try { h = decodeURIComponent((location.hash || '').replace(/^#/, '')); } catch (e) { h = ''; }
-    return seen.indexOf(h) >= 0 ? h : '';
+    // スマホは絞り込みのボタンを出していないので、いつも全部
+    return seen.indexOf(h) >= 0 && getComputedStyle(bar).display !== 'none' ? h : '';
   }
 
   function go(cat, push) {

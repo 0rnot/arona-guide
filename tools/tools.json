@@ -1,5 +1,5 @@
 {
-  "_note": "ツール一覧の正本。増やしたらここに 1 行足して scripts/build-tools-index.py を走らせる。cat は | 区切りで複数可。img は tools/img/ のファイル名（拡張子なし）。",
+  "_note": "ツール一覧の正本。増やしたらここに 1 行足して scripts/build-tools-index.py を走らせる。cat は | 区切りで複数可。img は tools/img/ のファイル名（拡張子なし）。白 1 色の絵は mono: true（下に色を敷く）。top は本編の帯に出す順（よく使われる 6 本。2026-12-24 の計測から）で、一覧の同じ組の中でもこの順に並ぶ。",
   "tools": [
     {
       "slug": "teacher-level",
@@ -7,9 +7,10 @@
       "cat": [
         "育成"
       ],
-      "desc": "目標のレベルまで、あと何 AP・何日か。経験値 2 倍の期間にも対応。",
+      "desc": "目標のレベルまで、あと何日・何 AP か。Lv90 なら熟達証書で何が買えるか。",
       "img": "currency_icon_ap",
-      "group": "育てる"
+      "group": "育てる",
+      "top": 2
     },
     {
       "slug": "report-credit",
@@ -27,9 +28,10 @@
       "cat": [
         "育成"
       ],
-      "desc": "1 人を育てきるクレジットと素材。星上げの神名文字と、潜在解放のオーパーツも。",
+      "desc": "生徒を選ぶだけで、育てきるクレジットと素材。星上げと潜在解放も。",
       "img": "currency_icon_gold",
-      "group": "育てる"
+      "group": "育てる",
+      "top": 3
     },
     {
       "slug": "equipment",
@@ -47,9 +49,10 @@
       "cat": [
         "育成"
       ],
-      "desc": "生徒からは効く贈り物と目標ランクまでの日数、贈り物からは ×4 で効く生徒。",
+      "desc": "効く贈り物と、目標の絆ランクまでの日数。上げると増える能力や青輝石も。",
       "img": "item_icon_favor_0",
-      "group": "育てる"
+      "group": "育てる",
+      "top": 1
     },
     {
       "slug": "pvp-ladder",
@@ -59,7 +62,8 @@
       ],
       "desc": "目標の順位まであと何勝か。コインが 1 日にどれだけ増減するか。",
       "img": "item_icon_arenacoin",
-      "group": "戦う"
+      "group": "戦う",
+      "top": 6
     },
     {
       "slug": "raid",
@@ -79,7 +83,8 @@
       ],
       "desc": "この編成なら、その EX は何秒目に撃てるのか。",
       "img": "skill_regencost",
-      "group": "戦う"
+      "group": "戦う",
+      "mono": true
     },
     {
       "slug": "gacha",
@@ -89,7 +94,8 @@
       ],
       "desc": "今の石でピックアップを引ける確率と、天井までに要る石。",
       "img": "currency_icon_gem",
-      "group": "集める・つくる"
+      "group": "集める・つくる",
+      "top": 5
     },
     {
       "slug": "treasure",
@@ -119,7 +125,8 @@
       ],
       "desc": "相手の装甲と地形から、有効な属性と生徒を引きます。",
       "img": "ui_type_attack",
-      "group": "戦う"
+      "group": "戦う",
+      "mono": true
     },
     {
       "slug": "farm",
@@ -140,7 +147,8 @@
       ],
       "desc": "快適度から 1 時間のクレジットと AP。家具を並べた快適度がそのまま入ります。",
       "img": "ui_cafe_icon_comfort",
-      "group": "カフェ"
+      "group": "カフェ",
+      "top": 4
     }
   ],
   "soon": [
