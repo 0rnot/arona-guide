@@ -39,6 +39,8 @@
   - 値が増えた `.Regions[].CurrentRaid[].type`: TimeAttack
   - 値が消えた `.Regions[].CurrentRaid[].type`: EliminateRaid, Raid
 
+対応（2026-12-24）: 手直しは不要。ba-data `93968e04`（12/23、v1.76）と同じ日の SchaleDB で全 25 本を作り直して、公開中のデータと差 0・落ちた builder 0。`Restrictions` の `Size` / `NotEqual` / `XLarge` / `ElasticArmor` を読むのは TL（`tools/tl/js/target.js` の `fits`）だけで、`NotEqual` も `Size` も前から当てはめている。`RecipeType` は `CafeRankUp` の行しか見ておらず、`EngraveOpen` は混ざらない。`CategoryType` は `MasterCoin`・`SecretStone`・`Arena` だけを見るので `TacticalRelayBeta` が消えても影響なし。`DisplayTag` の `Revival`・`Club.GardeningClub`・`Dummy_CH0061_GearPublic`・`COMMON_SKILLICON_WEAPONDUALEFFECT`・`config` の `CurrentRaid` は表示に使っていないか、文字列のまま通るだけ。この日から `mastery_shop()`（熟達証書のショップ）が `ShopExcelTable` の `MasterCoin` を読む。名前が変わると builder が止まって知らせる。
+
 ## 2026-12-16
 
 - **SchaleDB/localization**
