@@ -46,9 +46,9 @@
   .lad .rg { color: var(--fg-mute); font-size: .76rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .lad.goal { font-weight: 800; }
   .lad.goal .mv { color: var(--accent-tx); }
-  /* 帯の変わり目に印。**11 位で挑戦範囲の規則が変わる。** */
+  /* 帯の変わり目に線。**11 位で挑戦範囲の規則が変わる。**
+     （2026-12-24 まで番号の後ろに ▸ も付けていたが、2 桁の番号だと印だけ次の行へ落ちた） */
   .lad.brk { border-top: 2px solid var(--accent); }
-  .lad.brk .n::after { content: " ▸"; color: var(--accent); }
   /* 狭い画面では範囲を下の行へ落とす。3 列のままだと矢印が折り返す */
   /* **範囲は見出しに 1 回だけ書いて、行は 1 行に収める**（2026-09-26 UI 見直し）。
      前は 1 段ごとに「挑戦できる範囲 …」を 2 行目に落としていて、23 段で 1,150px あった */
@@ -269,9 +269,9 @@
 
       <!-- 数字は data.js（ba-data の DB/ArenaRewardExcelTable の SeasonRecord・OverallRecord）から入れる -->
       <div class="note-box">
-        <p><b>日別報酬とは別に、最高記録でもらえる分が 2 つあります（<code>SeasonRecord</code> と <code>OverallRecord</code>）。</b>
-          15000 位から 1〜10 位まで登ると合わせて <span id="rec-1">2,251</span> 個、11〜100 位でも <span id="rec-11">2,181</span> 個です。
-          <button type="button" class="qm" id="rec-hint" data-hint="シーズンごとにリセットされる分（SeasonRecord）と、アカウントで1回きりの分（OverallRecord）の合計。値はDB/ArenaRewardExcelTable.jsonの帯を届いた順位から下へ全部足したもの。日別報酬はここに含めていないので、実際にはこれより多くもらえます。"></button></p>
+        <p><b>最高記録を更新したときの青輝石は、日別報酬とは別にもらえます。</b>
+          15,000 位から 1〜10 位まで登ると合わせて <b id="rec-1">2,251</b> 個、11〜100 位でも <b id="rec-11">2,181</b> 個です。
+          <button type="button" class="qm" id="rec-hint" data-hint="シーズンごとにもらい直せる分と、アカウントで1回きりの分の合計です。"></button></p>
       </div>
     </div>
 
@@ -515,9 +515,8 @@ window.pvpSegOf = function (key) {
     var r1 = D.record['1'], r11 = D.record['11'];
     el('rec-1').textContent = fmt(r1[0] + r1[1]);
     el('rec-11').textContent = fmt(r11[0] + r11[1]);
-    el('rec-hint').setAttribute('data-hint', 'シーズンごとにリセットされる分（SeasonRecord）と、アカウントで1回きりの分（OverallRecord）の合計。1〜10位はシーズン分' +
-      fmt(r1[0]) + '個＋通算分' + fmt(r1[1]) + '個。11〜100位は' + fmt(r11[0]) + '＋' + fmt(r11[1]) +
-      '個。値はDB/ArenaRewardExcelTable.jsonの帯を届いた順位から下へ全部足したもの。日別報酬はここに含めていないので、実際にはこれより多くもらえます。');
+    el('rec-hint').setAttribute('data-hint', 'シーズンごとにもらい直せる分と、アカウントで1回きりの分の合計です。1〜10位は' +
+      fmt(r1[0]) + '個＋' + fmt(r1[1]) + '個、11〜100位は' + fmt(r11[0]) + '個＋' + fmt(r11[1]) + '個。');
   })();
 
   function noteGoal() {
