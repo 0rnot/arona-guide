@@ -574,6 +574,86 @@ def build_bond():
 
 # ------------------------------------------------------------ 先生レベル
 
+def teacher_missions():
+    """デイリーとウィークリーのミッションで入る AP（Currency 5）と熟達証書（Currency 18）。
+
+    `{"day": [AP, 熟達証書], "week": [AP, 熟達証書]}`。いま有効な行だけを足す。
+    `DailySudden` は日替わりで 1 つだけ出るので、足さずに 1 つぶんを数える。"""
+    now = datetime.datetime.now(JST).strftime("%Y-%m-%d %H:%M:%S")
+    total = {"Daily": [0, 0], "Weekly": [0, 0]}
+    sudden = set()
+    for r in as_list(get_json(BADB.format("MissionExcelTable"))):
+        cat = r.get("Category")
+        if cat not in total and cat != "DailySudden":
+            continue
+        if (r.get("StartDate") or "") > now or (r.get("EndDate") and r["EndDate"] <= now):
+            continue
+        got = [sum(n for t, i, n in zip(r["MissionRewardParcelType"], r["MissionRewardParcelId"],
+                                        r["MissionRewardAmount"]) if t == "Currency" and i == want)
+               for want in (5, 18)]
+        if cat == "DailySudden":
+            sudden.add(tuple(got))
+        else:
+            total[cat] = [a + b for a, b in zip(total[cat], got)]
+    if len(sudden) == 1:
+        total["Daily"] = [a + b for a, b in zip(total["Daily"], sudden.pop())]
+    elif sudden:
+        print(f"  日替わりミッションの報酬が揃っていない（足さない）: {sudden}")
+    if not total["Daily"][0] or not total["Weekly"][0]:
+        raise SystemExit(f"ミッションの AP が取れない: {total}")
+    return {"day": total["Daily"], "week": total["Weekly"]}
+
+
+def teacher_monthly(accdb, coin1, coin2, exp1, exp2):
+    """先生経験値と熟達証書の上限が増える月額商品。値段はストアで同じなので 1 つだけ持つ。"""
+    price = {r["Id"]: r["Price"] for r in as_list(get_json(BADB.format("ProductMonthlyExcelTable")))}
+    first = next(iter(accdb.values()))
+    out = []
+    # 表に商品名は無い。ゲーム内の呼び名（マンスリーパッケージ／同ハーフ）を値段の順に付ける
+    for name, key, coin, exp in (("マンスリー", "PlusExpProductMonthlyId1", coin1, exp1),
+                                 ("ハーフ", "PlusExpProductMonthlyId2", coin2, exp2)):
+        yen = {price[i] for i in first.get(key) or [] if i in price}
+        if len(yen) != 1:
+            raise SystemExit(f"{name}の値段がストアで揃っていない: {yen}")
+        out.append({"n": name, "yen": yen.pop(), "exp": exp, "coin": coin})
+    return out
+
+
+def mastery_shop():
+    """熟達証書のショップの、毎月変わらない品。`[名前, 絵, 個数, 枚数, 月の上限]` を買う順に。
+
+    神名文字は月ごとに顔ぶれが変わるので、枚数と個数だけを最後にまとめる。
+    設計図の箱は月 100 回まで買えて「買い切る」ものではないので入れない。"""
+    goods = {r["Id"]: r for r in as_list(get_json(BADB.format("GoodsExcelTable")))}
+    items = {i["Id"]: i for i in as_list(get_json(SD.format("items")))}
+    equip = {i["Id"]: i for i in as_list(get_json(SD.format("equipment")))}
+    seen, eleph = {}, set()
+    for r in as_list(get_json(BADB.format("ShopExcelTable"))):
+        # 期限の無い行が今の品ぞろえ（3 組を月替わりで回す）。中身が同じものは 1 つに
+        if r.get("CategoryType") != "MasterCoin" or r.get("SalePeriodTo"):
+            continue
+        g = goods[r["GoodsId"][0]]
+        kind, pid, n = g["ParcelType"][0], g["ParcelId"][0], g["ParcelAmount"][0]
+        cost = g["ConsumeParcelAmount"][0]
+        if kind == "Item" and 10000 <= pid < 40000:
+            eleph.add((cost, n))
+        elif r["PurchaseCountLimit"] < 100:
+            seen[(kind, pid)] = (n, cost, r["PurchaseCountLimit"])
+    out = []
+    for (kind, pid), (n, cost, limit) in seen.items():
+        it = {"n": "クレジット", "Icon": "currency_icon_gold"} if kind == "Currency" else \
+            (equip if kind == "Equipment" else items)[pid]
+        out.append([it.get("Name") or it["n"], it["Icon"], n, cost, limit])
+        if kind != "Currency":
+            fetch_icon(it["Icon"], f"https://schaledb.com/images/{'equipment' if kind == 'Equipment' else 'item'}/icon/{it['Icon']}.webp")
+    if not out or not eleph:
+        raise SystemExit("熟達証書のショップの品が取れない。CategoryType の名前が変わった疑い")
+    # 攻略サイトがそろって先に勧める神名のカケラを頭に、あとは安い順・よく要る順
+    order = ["神名のカケラ", "最上級レポート", "クレジット"]
+    out.sort(key=lambda x: (order.index(x[0]) if x[0] in order else len(order), x[3]))
+    return {"items": out, "eleph": sorted([list(x) for x in eleph])}
+
+
 def build_teacher_level():
     print("先生レベル計算機")
     acc = as_list(get_json(BADB.format("AccountLevelExcelTable")))
@@ -618,12 +698,17 @@ def build_teacher_level():
 
     p1, p2 = one("PlusExpRatio1"), one("PlusExpRatio2")
 
+    missions = teacher_missions()
+    monthly = teacher_monthly(accdb, plus1, plus2, p1, p2)
+    shop = mastery_shop()
+
     fetch_icon("currency_icon_ap", "https://schaledb.com/images/item/icon/currency_icon_ap.webp")
     return write_js("tools/teacher-level/data.js", "TEACHER_LEVEL", {
         "maxLevel": mx, "accountExpRatio": ratio,
         "expToNext": exp_to_next, "apCap": ap_cap, "newbie": newbie,
         "plusExp": [p1, p2],
         "coinWeek": coin_week, "coinPlus1": plus1, "coinPlus2": plus2,
+        "mission": missions, "monthly": monthly, "shop": shop,
         "source": "electricgoat/ba-data jp",
         "version": "electricgoat/ba-data jp（DB/AccountLevelExcelTable ほか）",
     }, header="/* scripts/build-tool-data.py が吐く。**手で直さない。** */\n")

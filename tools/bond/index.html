@@ -1020,9 +1020,10 @@
       var dn = Math.ceil(rest / perDay), at = new Date();
       at.setDate(at.getDate() + dn);
       el('o-days').innerHTML = fmt(dn) + '<small>日</small>';
-      // 年は半年より先のときだけ
-      el('o-days-sub').textContent = (dn > 180 ? at.getFullYear() + ' 年 ' : '') +
-        (at.getMonth() + 1) + ' 月 ' + at.getDate() + ' 日ごろ';
+      // 半年より先は、日まで言っても意味が無いので年と月だけ
+      el('o-days-sub').textContent = dn > 180
+        ? at.getFullYear() + ' 年 ' + (at.getMonth() + 1) + ' 月ごろ'
+        : (at.getMonth() + 1) + ' 月 ' + at.getDate() + ' 日ごろ';
     } else {
       el('o-days-k').textContent = '残りを埋めるのに';
       el('o-days').textContent = '—';
