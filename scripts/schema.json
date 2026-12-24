@@ -1,4 +1,309 @@
 {
+"DB/AcademyFavorScheduleExcelTable": {
+"": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".DataList": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[]": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".DataList[].CharacterId": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].FavorRank": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].Id": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].LocalizeScenarioId": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].Location": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].OrderInGroup": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].RewardAmount": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].RewardAmount[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].RewardParcelId": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].RewardParcelId[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].RewardParcelType": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].RewardParcelType[]": {
+"e": [
+"Currency",
+"MemoryLobby"
+],
+"t": [
+"str"
+]
+},
+".DataList[].ScenarioSriptGroupId": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].ScheduleGroupId": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].SecretStoneAmount": {
+"e": null,
+"t": [
+"int"
+]
+}
+},
+"DB/AcademyRewardExcelTable": {
+"": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".DataList": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[]": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".DataList[].ExtraFavorExp": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].ExtraFavorExpProb": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].ExtraRewardAmount": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].ExtraRewardAmount[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].ExtraRewardParcelId": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].ExtraRewardParcelId[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].ExtraRewardParcelType": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].ExtraRewardParcelType[]": {
+"e": [
+"Item"
+],
+"t": [
+"str"
+]
+},
+".DataList[].ExtraRewardProb": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].ExtraRewardProb[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].FavorExp": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].Id": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].IsExtraRewardDisplayed": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].IsExtraRewardDisplayed[]": {
+"e": null,
+"t": [
+"bool"
+]
+},
+".DataList[].LocalizeEtcId": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].Location": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].LocationRank": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].OrderInGroup": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].ProgressTexture": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].RewardAmount": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].RewardAmount[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].RewardParcelId": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].RewardParcelId[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].RewardParcelType": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].RewardParcelType[]": {
+"e": [
+"LocationExp"
+],
+"t": [
+"str"
+]
+},
+".DataList[].ScheduleGroupId": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].SecretStoneAmount": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].SecretStoneProb": {
+"e": null,
+"t": [
+"int"
+]
+}
+},
 "DB/AccountLevelExcelTable": {
 "": {
 "e": null,
@@ -1190,6 +1495,154 @@
 ],
 "t": [
 "str"
+]
+}
+},
+"DB/CharacterGearExcelTable": {
+"": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".DataList": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[]": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".DataList[].CharacterId": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].Icon": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].Id": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].LearnSkillSlot": {
+"e": [
+"None",
+"PublicSkill01"
+],
+"t": [
+"str"
+]
+},
+".DataList[].LocalizeEtcId": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].MaxLevel": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].MaxStatValue": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].MaxStatValue[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].MinStatValue": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].MinStatValue[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].NextTierEquipment": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].OpenFavorLevel": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].RecipeId": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].StatLevelUpType": {
+"e": [
+"Standard"
+],
+"t": [
+"str"
+]
+},
+".DataList[].StatType": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].StatType[]": {
+"e": [
+"AccuracyPoint_Base",
+"AttackPower_Base",
+"CriticalDamageRate_Base",
+"CriticalDamageResistRate_Base",
+"CriticalPoint_Base",
+"DefensePenetration_Base",
+"DefensePower_Base",
+"EnhanceExplosionRate_Base",
+"EnhanceMysticRate_Base",
+"HealPower_Base",
+"HealRate_Base",
+"MaxHP_Base",
+"NormalAttackSpeed_Base",
+"OppressionPower_Base"
+],
+"t": [
+"str"
+]
+},
+".DataList[].Tags": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].Tier": {
+"e": null,
+"t": [
+"int"
 ]
 }
 },
@@ -3882,6 +4335,67 @@
 ]
 },
 ".DataList[].Level": {
+"e": null,
+"t": [
+"int"
+]
+}
+},
+"DB/FavorLevelRewardExcelTable": {
+"": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".DataList": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[]": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".DataList[].CharacterId": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].FavorLevel": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].StatType": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].StatType[]": {
+"e": [
+"AttackPower_Base",
+"DefensePower_Base",
+"HealPower_Base",
+"MaxHP_Base"
+],
+"t": [
+"str"
+]
+},
+".DataList[].StatValue": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].StatValue[]": {
 "e": null,
 "t": [
 "int"

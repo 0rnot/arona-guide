@@ -2,6 +2,17 @@
 
 新しいものが上。`scripts/schema-guard.py` が書く。**変化を見たら、その表を読む builder と画面を確かめる。**
 
+## 2026-12-24
+
+- **DB/AcademyFavorScheduleExcelTable**
+  - 新しく読むようになった表（基準なし）
+- **DB/AcademyRewardExcelTable**
+  - 新しく読むようになった表（基準なし）
+- **DB/CharacterGearExcelTable**
+  - 新しく読むようになった表（基準なし）
+- **DB/FavorLevelRewardExcelTable**
+  - 新しく読むようになった表（基準なし）
+
 ## 2026-12-23
 
 - **DB/RecipeExcelTable**
