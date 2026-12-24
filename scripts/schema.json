@@ -6069,6 +6069,447 @@
 ]
 }
 },
+"DB/MissionExcelTable": {
+"": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".DataList": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[]": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".DataList[].AccountLevel": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].Category": {
+"e": [
+"Achievement",
+"Challenge",
+"Daily",
+"DailyFixed",
+"DailySudden",
+"Weekly"
+],
+"t": [
+"str"
+]
+},
+".DataList[].ChallengeStageShortcut": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].CompleteConditionCount": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].CompleteConditionParameter": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].CompleteConditionParameterTag": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].CompleteConditionParameterTag[]": {
+"e": [
+"I",
+"O",
+"bn",
+"cO",
+"i",
+"j",
+"k"
+],
+"t": [
+"str"
+]
+},
+".DataList[].CompleteConditionParameter[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].CompleteConditionType": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].ContentTags": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].ContentTags[]": {
+"e": [
+"OrdinaryState"
+],
+"t": [
+"str"
+]
+},
+".DataList[].DateAutoRefer": {
+"e": [
+"EliminateRaid",
+"MultiFloorRaid",
+"None",
+"Raid",
+"TimeAttackDungeon"
+],
+"t": [
+"str"
+]
+},
+".DataList[].Description": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].DisplayOrder": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].EndDate": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].EndDay": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].Id": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].Limit": {
+"e": null,
+"t": [
+"bool"
+]
+},
+".DataList[].MissionRewardAmount": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].MissionRewardAmount[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].MissionRewardParcelId": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].MissionRewardParcelId[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].MissionRewardParcelType": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].MissionRewardParcelType[]": {
+"e": [
+"Currency",
+"Emblem",
+"Equipment",
+"Furniture",
+"IdCardBackground",
+"Item"
+],
+"t": [
+"str"
+]
+},
+".DataList[].PreMissionId": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].PreMissionId[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].ResetType": {
+"e": [
+"Daily",
+"Limit",
+"None",
+"Weekly"
+],
+"t": [
+"str"
+]
+},
+".DataList[].RewardIcon": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].ShortcutUI": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].ShortcutUI[]": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].StartDate": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].StartableEndDate": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].TargetGroup": {
+"e": [
+"Normal"
+],
+"t": [
+"str"
+]
+},
+".DataList[].ToastDisplayType": {
+"e": [
+"Always",
+"Complete"
+],
+"t": [
+"str"
+]
+},
+".DataList[].ToastImagePath": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].ViewFlag": {
+"e": null,
+"t": [
+"bool"
+]
+}
+},
+"DB/ProductMonthlyExcelTable": {
+"": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".DataList": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[]": {
+"e": null,
+"t": [
+"obj"
+]
+},
+".DataList[].DailyParcelAmount": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].DailyParcelAmount[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].DailyParcelId": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].DailyParcelId[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].DailyParcelType": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].DailyParcelType[]": {
+"e": [
+"Currency"
+],
+"t": [
+"str"
+]
+},
+".DataList[].EnterCostReduceGroupId": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].Id": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].MonthlyDays": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].ParcelAmount": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].ParcelAmount[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].ParcelId": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].ParcelId[]": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].ParcelType": {
+"e": null,
+"t": [
+"list"
+]
+},
+".DataList[].ParcelType[]": {
+"e": [
+"Currency"
+],
+"t": [
+"str"
+]
+},
+".DataList[].Price": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].PriceReference": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].ProductId": {
+"e": null,
+"t": [
+"str"
+]
+},
+".DataList[].ProductTagType": {
+"e": [
+"Biweekly",
+"Monthly",
+"Weekly"
+],
+"t": [
+"str"
+]
+},
+".DataList[].PurchaseCountLimit": {
+"e": null,
+"t": [
+"int"
+]
+},
+".DataList[].StoreType": {
+"e": [
+"AppStore",
+"GooglePlay",
+"PCStore",
+"PaymentCenter"
+],
+"t": [
+"str"
+]
+},
+".DataList[].UseMonthlyProductCheck": {
+"e": null,
+"t": [
+"bool"
+]
+}
+},
 "DB/RaidStageExcelTable": {
 "": {
 "e": null,

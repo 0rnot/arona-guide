@@ -4,6 +4,13 @@
 
 ## 2026-12-24
 
+- **DB/MissionExcelTable**
+  - 新しく読むようになった表（基準なし）
+- **DB/ProductMonthlyExcelTable**
+  - 新しく読むようになった表（基準なし）
+
+## 2026-12-24
+
 - **DB/AcademyFavorScheduleExcelTable**
   - 新しく読むようになった表（基準なし）
 - **DB/AcademyRewardExcelTable**
