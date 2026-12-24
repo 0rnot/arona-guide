@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>絆と贈り物の計算機｜AronaBot</title>
-<meta name="description" content="生徒を選ぶと、その子に効く贈り物と、目標の絆ランクまで贈り物が何個・カフェタッチが何回・何日かかるかを出します。贈り物を選ぶと、それが ×4 で効く生徒が顔つきで並びます。">
+<meta name="description" content="生徒を選ぶと、効く贈り物と、目標の絆ランクまでの個数・カフェタッチの回数・日数、上げると増える能力や愛用品・メモロビ・青輝石を出します。贈り物を選ぶと、それが ×4 で効く生徒が顔つきで並びます。">
 <meta name="theme-color" content="#c8892e">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -34,6 +34,7 @@
      元の bond の `#生徒id|…`（`=` の無い区画）は、下の小さな script が読み込み時に `st=` へ直す。 -->
 <link rel="stylesheet" href="../../style.css?v=26">
 <link rel="stylesheet" href="../tool.css?v=19">
+<link rel="stylesheet" href="../stupick.css?v=1">
 <style>
   .gift { display: grid; grid-template-columns: 50px 1fr 66px 96px; gap: .7em; align-items: center;
           padding: .5em 0; border-bottom: 1px solid var(--line); }
@@ -93,9 +94,57 @@
   .stats.res { margin: 0 0 6px; }   /* 2 列は tool.css の `.duo` */
   .stats.res .stat { padding: 13px 14px; min-width: 0; }
   .stats.res .v { font-size: clamp(1.35rem, 5.6vw, 1.72rem); }
-  /* 1 本だけで埋めたときの目安。**主役（何日）より小さく、灰色で** */
-  .alt { font-size: .78rem; color: var(--fg-mute); margin: 10px 0 0; line-height: 1.7; }
-  .alt b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  /* 1 種類だけで埋めたときの目安。**主役（何日）より小さく、絵と数だけ** */
+  .only { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 6px; }
+  .only .oc { display: grid; grid-template-columns: 34px 1fr; gap: 0 8px; align-items: center;
+              padding: 7px 9px; border-radius: 10px; background: var(--bg-sub); min-width: 0; }
+  .only .oc img { width: 34px; height: 34px; border-radius: 7px; display: block; }
+  .only b { font-size: .98rem; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .only b small { font-weight: 500; font-size: .72rem; color: var(--fg-mute); margin-left: .15em; }
+  .only .ol { grid-column: 1 / 3; font-size: .66rem; line-height: 1.35; color: var(--fg-mute);
+              overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .olead { font-size: .76rem; color: var(--fg-mute); margin: 10px 0 5px; line-height: 1.5; }
+  @media (max-width: 460px) {
+    .only .oc { grid-template-columns: 28px 1fr; padding: 6px 7px; gap: 0 6px; }
+    .only .oc img { width: 28px; height: 28px; }
+  }
+
+  /* 節目のボタン。**数字の下に、そこで何が開くかを添える** */
+  .miles { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 5px; margin-top: 10px; }
+  .miles button { font: inherit; color: inherit; cursor: pointer; min-width: 0; padding: 5px 2px 6px;
+                  border: 1px solid var(--line); border-radius: 10px; background: var(--card); line-height: 1.25; }
+  .miles button b { display: block; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .miles button small { display: block; font-size: .62rem; color: var(--fg-mute); white-space: nowrap; }
+  .miles button:hover { border-color: var(--accent); }
+  .miles button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .miles button[aria-pressed="true"] { background: var(--accent); border-color: transparent; color: var(--accent-in); }
+  .miles button[aria-pressed="true"] small { color: inherit; }
+  .miles button:disabled { opacity: .42; cursor: default; border-color: var(--line); }
+
+  /* 選んだ子の札に出す、よく効く贈り物。押すと一覧へ送る */
+  .topg { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; padding: 0; border: 0; background: none;
+          font: inherit; color: inherit; cursor: pointer; }
+  .topg span { position: relative; width: 38px; height: 38px; }
+  .topg img { width: 38px; height: 38px; border-radius: 8px; background: var(--card); display: block; }
+  .topg i { position: absolute; right: -2px; bottom: -3px; font-style: normal; font-size: .6rem; font-weight: 800;
+            line-height: 1; padding: 2px 4px; border-radius: 999px; background: var(--accent); color: var(--accent-in); }
+  .topg span.m3 i { background: var(--card); color: var(--fg); border: 1px solid var(--line); }
+  @media (max-width: 460px) { .topg span, .topg img { width: 32px; height: 32px; } }
+  .topg:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+  /* 上げると増えるもの */
+  #gain .ledger .row { align-items: center; padding: 8px 0; }
+  #gain .ledger .row > span:last-child { font-weight: 700; }
+  #gain .ledger .row > span:last-child small { font-weight: 400; color: var(--fg-mute); font-size: .76rem; margin-left: .3em; }
+  #gain .ledger .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  #gain .gico { width: 20px; height: 20px; display: inline-block; vertical-align: -.3em; margin-right: .15em; }
+  .alts { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+  .alts button { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 9px; line-height: 0; }
+  .alts img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; border: 1px solid var(--line); }
+  .alts button:hover img { border-color: var(--accent); }
+  .alts button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .capped { font-size: .84rem; margin: 6px 0 0; color: var(--fg-mute); }
+  .capped:empty { display: none; }
   /* 星の絆上限の一言。err と同じ場所に、控えめに */
   .capnote { font-size: .8rem; color: var(--fg-mute); margin: 12px 0 0; }
   .capnote b { color: var(--accent-tx); }
@@ -125,35 +174,35 @@
 
   /* ============================== 贈り物から（元の贈り物の逆引き） */
   /* 贈り物の一覧。**押して選ぶ。**顔の一覧が右に出る */
-  .glist { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
-  .gcard { display: grid; grid-template-columns: 42px 1fr; gap: .55em; align-items: center;
-           padding: .5em .6em; border: 1px solid var(--line); border-radius: 11px;
-           background: var(--card); cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  /* **絵で探す格子**（2026-12-24）。前は名前の札が 2 列で、390px だと 52 種で 3,300px あった。
+     ゲームの持ち物画面と同じで、絵が分かれば名前は 2 行で足りる */
+  .glist { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; }
+  .gcard { display: block; min-width: 0; padding: 6px 3px 5px; border: 1px solid var(--line); border-radius: 11px;
+           background: var(--card); cursor: pointer; text-align: center; font: inherit; color: inherit; }
   .gcard:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+  .gcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .gcard[aria-pressed="true"] { border-color: transparent; background: var(--accent); color: var(--accent-in); }
-  .gcard[aria-pressed="true"] .sub { color: color-mix(in srgb, var(--accent-in) 78%, transparent); }
-  .gcard img { width: 42px; height: 42px; border-radius: 8px; background: var(--bg-sub); display: block; }
-  /* **`1fr` の柱は中身より縮まない。**`min-width: 0` を入れないと、
-     長い贈り物の名前が柱を押し広げて画面からはみ出す
-     （2026-08-30 に 390px で 90px はみ出していた） */
-  .gcard > span { min-width: 0; }
-  .gcard .nm { display: block; font-size: .8rem; font-weight: 700; line-height: 1.35;
-               word-break: auto-phrase; overflow-wrap: anywhere; }
-  .gcard .sub { display: block; font-size: .72rem; color: var(--fg-mute); font-variant-numeric: tabular-nums; margin-top: .15em; }
+  .gcard[aria-pressed="true"] .sub { color: inherit; }
+  .gcard img { width: 44px; height: 44px; border-radius: 8px; display: block; margin: 0 auto; }
+  .gcard .nm { font-size: .6rem; line-height: 1.3; height: 2.6em; margin-top: .3em; overflow: hidden;
+               display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+               word-break: normal; overflow-wrap: anywhere; }
+  .gcard .sub { display: block; font-size: .68rem; font-weight: 700; color: var(--accent-tx);
+                font-variant-numeric: tabular-nums; line-height: 1.3; margin-top: .2em; white-space: nowrap; }
   /* **レア度は色で出す。**札を足すと名前が押し出されるので、字にはしない
      （2026-08-31 の先生の指示——「贈り物レアレティで色変えて」
      「レア度表示は不要、色だけで」）。ゲーム内と同じで SSR が金、SR が紫 */
-  .gcard { border-left-width: 3px; }
-  .gcard[data-r="SSR"] { border-left-color: #c08a1e;
+  .gcard { border-top-width: 3px; }
+  .gcard[data-r="SSR"] { border-top-color: #c08a1e;
                          background: color-mix(in srgb, #c08a1e 7%, var(--card)); }
-  .gcard[data-r="SR"]  { border-left-color: #7b5ea7;
+  .gcard[data-r="SR"]  { border-top-color: #7b5ea7;
                          background: color-mix(in srgb, #7b5ea7 7%, var(--card)); }
   @media (prefers-color-scheme: dark) {
-    .gcard[data-r="SSR"] { border-left-color: #e2c061; }
-    .gcard[data-r="SR"]  { border-left-color: #b79ce0; }
+    .gcard[data-r="SSR"] { border-top-color: #e2c061; }
+    .gcard[data-r="SR"]  { border-top-color: #b79ce0; }
   }
   /* 選ばれている札は、今までどおり地ごと塗る */
-  .gcard[aria-pressed="true"][data-r] { border-left-color: transparent;
+  .gcard[aria-pressed="true"][data-r] { border-top-color: transparent;
                                         background: var(--accent); }
 
   /* 選んだ贈り物 */
@@ -177,11 +226,13 @@
            font-size: .88rem; font-weight: 800; }
   .mhead .n { font-size: .78rem; font-weight: 400; color: var(--fg-mute); }
   .mhead .ex { font-size: .78rem; font-weight: 700; color: var(--accent-tx); }
-  .faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; }
+  .faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; align-items: start; }
   .face { text-align: center; }
   .face img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px;
               border: 1px solid var(--line); background: var(--bg-sub); display: block; }
-  .face span { display: block; font-size: .66rem; line-height: 1.3; margin-top: .2em;
+  .face b { display: block; font-size: .68rem; line-height: 1.3; margin-top: .2em;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .face span { display: block; font-size: .6rem; line-height: 1.3;
                color: var(--fg-mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mgroup.m4 .face img { border-color: color-mix(in srgb, var(--accent) 62%, var(--line)); }
   .empty { font-size: .82rem; color: var(--fg-mute); }
@@ -194,7 +245,7 @@
   /* ============================== UI 見直し（2026-09-26、先生「無駄な余白を無くして、
      入力のしやすさを向上して、必要な情報がひと目でわかるように」） */
   /* **選ぶ前の空の札は出さない。**検索欄の補足に同じことを書いた */
-  .stucard { padding: 10px; margin: 10px 0 0; gap: 12px; grid-template-columns: 64px 1fr; }
+  .stucard { padding: 10px; margin: 10px 0 0; gap: 12px; grid-template-columns: 64px 1fr; align-items: start; }
   .stucard.none { display: none; }
   .stuimg { width: 64px; height: 64px; }
   .stuname { font-size: 1.05rem; margin: 0 0 .2em; }
@@ -210,16 +261,12 @@
   .ranks { margin-top: 12px; }
   /* ランクの幅（1 〜 100）はラベルと同じ行に */
   .fields.fgrid.ranks .field .hint { display: inline; margin: 0 0 0 .45em; }
-  .qlb { font-size: .8rem; font-weight: 700; color: var(--fg-mute); }
-  /* 目標の早押し。**押せる高さは 40px** */
-  #quick button { padding: .55em 1.15em; }
   /* 結果の帳面。補足はラベルの右に続ける（前は行ごとに 2 段） */
   #result .ledger .row { padding: 7px 0; align-items: center; }
   #result .ledger .row .subnote { display: inline; margin-left: .45em; font-size: .74rem; }
   #result .stats.res { margin-bottom: 2px; }
   /* 目標日の欄（date）の見た目とダークの色は tool.css が持つ */
   /* 贈り物の札を詰める */
-  .gcard { padding: .4em .55em; }
   .pick { padding: 10px; margin-bottom: 10px; grid-template-columns: 56px 1fr; gap: 12px; }
   .pick img, .pick .ph { width: 56px; height: 56px; }
   /* 本編の `.note`（金の縦線の箱）を継がないのは tool.css の `.twrap .note` */
@@ -357,8 +404,8 @@
         <!-- **並びは「探す → 選んだ子 → 今と目標」**（2026-09-26 UI 見直し）。前は「まだ誰も選んでいません」の
              空の札が検索欄より上にあり、ランク 2 つも縦に積んでいた。空の札は選ぶまで隠す -->
         <div class="field" id="f-stu">
-          <label for="i-student">生徒<span class="hint">名前を入れると好みで並べ替えます</span></label>
-          <input id="i-student" type="search" list="students" placeholder="名前で探す" autocomplete="off">
+          <label for="i-student">生徒<span class="hint">ひらがな・通称でも探せます</span></label>
+          <input id="i-student" type="search" list="students" data-stupick placeholder="押して選ぶ・名前で探す" autocomplete="off">
           <datalist id="students"></datalist>
         </div>
         <div class="stucard none" id="stucard">
@@ -379,15 +426,8 @@
             <input id="i-to" type="number" inputmode="numeric" min="2" max="100" step="1" value="20">
           </div>
         </div>
-        <div class="btnrow" style="margin-top:10px">
-          <span class="qlb">目標</span>
-          <div class="seg" id="quick" role="group" aria-label="よく使う目標">
-            <button type="button" data-t="10">10</button>
-            <button type="button" data-t="20" aria-pressed="true">20</button>
-            <button type="button" data-t="50">50</button>
-            <button type="button" data-t="100">100</button>
-          </div>
-        </div>
+        <!-- 節目のボタン。**生徒で変わる**（メモロビの開くランク、愛用品の有無）ので JS が組む -->
+        <div class="miles" id="quick" role="group" aria-label="目標にする節目"></div>
         <!-- 星の絆上限。目標が ★1 の上限を越えるときだけ出す（中身は JS が eleph のデータから組む） -->
         <p class="capnote" id="cap" hidden></p>
         <p class="err" id="err" hidden></p>
@@ -407,24 +447,32 @@
             <div class="sub" id="o-days-sub"></div>
           </div>
         </div>
+        <div id="only-box">
+          <p class="olead">1 種類だけで埋めるなら</p>
+          <div class="only" id="only"></div>
+        </div>
         <div class="ledger">
-          <div class="row minus"><span>手持ちの贈り物ぶん<button type="button" class="qm" data-hint="下の「効く贈り物」の一覧に個数を入れると、ここで引きます。"></button></span><span id="l-have">—</span></div>
+          <div class="row minus"><span>手持ちの贈り物ぶん<span class="subnote" id="l-reach"></span><button type="button" class="qm" data-hint="下の「効く贈り物」の一覧に個数を入れると、ここで引きます。"></button></span><span id="l-have">—</span></div>
           <div class="row"><span>残り</span><span id="l-rest">—</span></div>
-          <div class="row"><span>カフェタッチ<span class="subnote">1 日の回数</span><button type="button" class="qm" data-hint="1 回 15 の絆経験値です。同じ生徒は 3 時間に 1 回、12 時間で最大 4 回まで触れます。"></button></span>
-            <span><input id="i-touch" type="number" inputmode="numeric" min="0" max="40" step="1" value="12" style="width:78px;text-align:right;padding:.3em .5em"></span></div>
-          <div class="row"><span>スケジュール・その他<span class="subnote">1 日ぶん</span><button type="button" class="qm" data-hint="スケジュールなど、カフェタッチ以外で 1 日にもらえる絆経験値です。"></button></span>
+          <div class="row"><span>カフェタッチ<span class="subnote">1 日の回数</span><button type="button" class="qm" data-hint="1 回 15 の絆経験値です。同じ生徒に触れるのは 3 時間に 1 回で、4 時と 16 時に入れ替わります。招待券 2 枚をその子に使って、朝 7 時から夜 10 時まで触ると 6 回、1 日じゅうなら 8 回です。"></button></span>
+            <span><input id="i-touch" type="number" inputmode="numeric" min="0" max="11" step="1" value="6" style="width:78px;text-align:right;padding:.3em .5em"></span></div>
+          <div class="row"><span>スケジュール・その他<span class="subnote">1 日ぶん</span><button type="button" class="qm" id="etc-hint" data-hint="スケジュールなど、カフェタッチ以外で 1 日にもらえる絆経験値です。"></button></span>
             <span><input id="i-etc" type="number" inputmode="numeric" min="0" step="10" value="0" style="width:78px;text-align:right;padding:.3em .5em"></span></div>
           <div class="row"><span>目標日<button type="button" class="qm" data-hint="空欄なら判定しません。入れると、その日までに届くかを出します。"></button></span>
             <span><input id="i-target" type="date" style="padding:.3em .5em"></span></div>
           <div class="row total" id="row-target" hidden><span id="l-target-k">—</span><span id="l-target">—</span></div>
+          <p class="capped" id="l-target-s"></p>
         </div>
-        <!-- **1 本だけで埋めたときの目安は脇に。**結果の主役（何日）より目立たせない -->
-        <p class="alt" id="o-alt"></p>
       </div>
     </div>
 
     <div class="tcol">
-      <div class="panel">
+      <div class="panel" id="gain" hidden>
+        <div class="panel-h"><h2 id="gain-h">上げると増えるもの</h2></div>
+        <div class="ledger" id="gain-rows"></div>
+      </div>
+
+      <div class="panel" id="gift-panel">
         <div class="panel-h"><h2 id="gift-h">この子に効く贈り物</h2></div>
         <!-- 説明の段は丸の i へ（2026-09-26 UI 見直し）。見出しは JS が書き換えるので、i は下の帯に置く -->
         <div class="btnrow" style="margin-bottom:10px">
@@ -444,7 +492,7 @@
           <p class="qnote" id="tb-note"></p>
           <div class="tscroll">
             <table class="dt bt">
-              <thead><tr><th>絆</th><th>次まで</th><th>累計</th><th id="tb-best">贈り物</th></tr></thead>
+              <thead><tr><th>絆</th><th>次まで</th><th>累計</th><th id="tb-best">贈り物</th><th id="tb-stat" hidden></th></tr></thead>
               <tbody id="tb"></tbody>
             </table>
           </div>
@@ -459,7 +507,7 @@
 
     <div class="tcol">
       <div class="panel">
-        <div class="panel-h"><h2>どの贈り物ですか<button type="button" class="qm" data-hint="札の数字は ×4 で効く人数です。押すと効く生徒が顔で並びます。"></button></h2></div>
+        <div class="panel-h"><h2>どの贈り物ですか<button type="button" class="qm" data-hint="数字は、その贈り物がいちばん効く倍率と人数です。押すと効く生徒が顔で並びます。"></button></h2></div>
         <div class="fields fgrid">
           <div class="field">
             <label for="i-q">名前で絞る</label>
@@ -536,25 +584,18 @@
 
   <details class="src" data-sec="stu">
         <summary>数字の出どころ</summary>
-        <p><b>贈り物の絆経験値は、ゲームのデータから毎回その場で計算しています。</b>生徒ごとの表を持っているわけではありません。</p>
         <ul>
-          <li>生徒には <code>FavorItemTags</code>（好み）と <code>FavorItemUniqueTags</code>（とくに好き）が付いています</li>
-          <li>贈り物には <code>Tags</code> と <code>ExpValue</code>（基本の絆経験値。紫は 20、橙は 60（初音ミクのフォトカードときらめきの花束の 2 種だけ、橙でも 20））が付いています。<b>この基本値はゲームのデータにあります</b>——<code>DB/ItemExcelTable.json</code> の贈り物 52 種（<code>ItemCategory: "Favor"</code>）の <code>StackableFunction</code> 列で、SR 35 種はすべて <b>20</b>、SSR 15 種は <b>60</b>、SSR なのに 20 なのは <code>Id: 5998</code>（初音ミクのフォトカード）と <code>Id: 5999</code>（きらめきの花束）の 2 つだけ。SchaleDB の <code>ExpValue</code> と 52 種すべて一致します（2026 年 8 月 31 日に突き合わせました）</li>
-          <li>さらに<b>誰にでも効く共通タグ</b>があります（<code>CommonFavorItemTags</code>: <code id="gen">—</code>）</li>
-          <li>絆経験値 ＝ <b><code>ExpValue ×（一致したタグの数 ＋ 1）</code></b>。<b>一致数は 3 で頭打ち</b>なので、倍率は ×4 が上限です</li>
+          <li><b>贈り物の絆経験値</b> ＝ <code>ExpValue ×（一致したタグの数 ＋ 1）</code>。一致は 3 つで頭打ちなので、倍率は ×4 が上限です。数えるタグは生徒の <code>FavorItemTags</code>（好み）と <code>FavorItemUniqueTags</code>（とくに好き）、誰にでも効く <code>CommonFavorItemTags</code>（<code id="gen">—</code>）の 3 本です</li>
+          <li><b>基本の絆経験値</b>は紫が 20、橙が 60。橙でも初音ミクのフォトカードときらめきの花束は 20 です</li>
+          <li><b>絆ランクの必要経験値</b>は <code>FavorLevelExcelTable</code>。絆 20 までで 1,845、50 までで 29,175、100 までで 240,225 です</li>
+          <li><b>増える能力</b>は <code>FavorLevelRewardExcelTable</code>。絆 50 までの合計が、別衣装の同じ生徒にもそのまま乗ります（<a href="https://appmedia.jp/?p=79723472" target="_blank" rel="noopener">AppMedia</a>）</li>
+          <li><b>愛用品</b>の開くランクは <code>CharacterGearExcelTable</code>、<b>絆ストーリーの青輝石</b>は <code>AcademyFavorScheduleExcelTable</code>、<b>メモロビ</b>は SchaleDB の <code>MemoryLobby</code> です</li>
+          <li><b>カフェタッチ</b>は 1 回 15（<code>CafeInteractionExcelTable</code>）。3 時間で回復し、訪問する生徒は 4 時と 16 時に入れ替わります（<a href="https://game8.jp/blue-archive/639224" target="_blank" rel="noopener">ゲームエイト</a>・<a href="https://bluearchive.wikiru.jp/?%E3%82%AB%E3%83%95%E3%82%A7" target="_blank" rel="noopener">ブルアカ Wiki</a>）。1 日の最大は 8 回、もう片方の店に招待し直すと 11 回です</li>
+          <li><b>スケジュール</b>は 1 回 <span id="src-sched">15</span>（<code>AcademyRewardExcelTable</code>）。どの場所でも同じで、ときどき 2 倍になります</li>
         </ul>
-        <p><b>2026 年 8 月 30 日まで、この式のうち <code>FavorItemUniqueTags</code> を数えていませんでした。</b>文章にはこう書いてあったのに、実際の計算は <code>FavorItemTags</code> だけを見ていて、<b>237 人ぶん・411 組の倍率が本来より低く出ていました。</b>直したあと、SchaleDB の <code>common.js</code> と同じ式を組み直して <b><span id="src-n2">—</span> 人 × <span id="src-g">—</span> 種＝<span id="src-pairs">—</span> 組</b>を 1 組ずつ突き合わせ、食い違いが 0 であることを確かめています。上限を入れないと ×5 が 106 組出ますが、<b>ゲームに ×5 はありません</b>（SchaleDB も <code>Math.min(commonTags.length, 3)</code> としています）。</p>
-        <p>この式だと「美しい花束」は<b><span id="src-n">—</span> 人ぜんぶに対して ×4</b>になります（ゲーム内で誰に渡しても最大効果になるのと同じです）。<b>どの生徒にも ×4 の贈り物が最低 1 つあります。</b></p>
-        <p><b>絆ランクの必要経験値は <code>DB/FavorLevelExcelTable.json</code> そのままです。</b>
-          Lv1 から Lv100 までの合計は <b>240,225</b>、Lv1 から Lv20 までは <b>1,845</b>、Lv1 から Lv50 までは <b>29,175</b> です。</p>
-        <p><b>カフェタッチは 1 回 15 の絆経験値。</b>これはゲームのデータにあります——<code>DB/CafeInteractionExcelTable.json</code> の <code>FavorEmoticonRewardParcelType: "FavorExp"</code> / <code>FavorEmoticonRewardAmount: 15</code> で、<b>どの行も 15</b>（生徒ごとの差はありません）。橙の贈り物の基本値 60 とちょうど合って、4 回タッチで 1 個ぶんです。<b>回数の制限のほうはデータに見つかりません</b>——<code>CafeInteractionExcelTable</code> の列は 10 個すべて確かめましたが（<code>CharacterId</code> / <code>IgnoreIfUnobtained</code> / <code>IgnoreIfUnobtainedStartDate</code> / <code>IgnoreIfUnobtainedEndDate</code> / <code>BubbleType</code> / <code>BubbleDuration</code> / <code>FavorEmoticonRewardParcelType</code> / <code>FavorEmoticonRewardId</code> / <code>FavorEmoticonRewardAmount</code> / <code>CafeCharacterState</code>）、回数・回復間隔・リセット時刻の列はありません（2026 年 8 月 31 日に確認）。タッチできる回数は 3 時間ごとに回復し、カフェの訪問者は毎日 4 時と 16 時にリセットされます。これは攻略サイト複数で一致します——<a href="https://game8.jp/blue-archive/639224" target="_blank" rel="noopener">ゲームエイト</a>に「生徒のタッチは3時間で回復します」「生徒は4時と16時の2回で入れ替わります」、<a href="https://kamigame.jp/bluearchive/page/143084388039553700.html" target="_blank" rel="noopener">神ゲー攻略「カフェ」</a>に「カフェに訪れるキャラはランダムで、毎日4時と16時に入れ替わる」とタップ可能な時間「3時間に1回」。同じ生徒は 12 時間で最大 4 回までです——4 時・7 時・10 時・13 時でタッチすると、次の 16 時で入れ替わるので 5 回目はできません（3 時間回復と 4 時／16 時リセットからの計算で、<a href="https://bluearchive.wikiru.jp/?%E3%82%AB%E3%83%95%E3%82%A7" target="_blank" rel="noopener">ブルアカ Wiki「カフェ」</a>の記載とも合います）。
-          1 号店と 2 号店があるので、招待券を使えば 1 人の生徒を 1 日じゅうカフェに置いておくこともできます。
-          1 日に何回タッチできるかは環境で変わるので、入力にしてあります。</p>
-        <p><b>スケジュールの絆経験値は入れていません。</b>場所と生徒の組み合わせで変わり、このツールの手持ちのデータからは決められないためです。分かるぶんは「その他」に入れてください。</p>
         <p>出典 —
-          <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（式そのもの。
-          <code>ExpValue * (matchingTags + 1)</code> と共通タグ）、
-          <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（絆ランクの必要経験値・贈り物の基本値・カフェタッチの経験値）、<a href="https://game8.jp/blue-archive/639224" target="_blank" rel="noopener">ゲームエイト「絆ランク（好感度）の上げ方とメリット」</a>と<a href="https://kamigame.jp/bluearchive/page/143084388039553700.html" target="_blank" rel="noopener">神ゲー攻略「カフェ」</a>（カフェタッチの回数制限とリセット時刻）。取得は <span id="ver">—</span>。</p>
+          <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（贈り物の式、生徒、メモロビ）、
+          <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（上の表の名前がついたもの）。取得は <span id="ver">—</span>。</p>
       </details>
 
   <details class="src" data-sec="gift">
@@ -579,7 +620,7 @@
 
 </div>
 
-<script>window.TOUR = {"key": "bond-2", "steps": [{"sel": "#sec-tabs", "t": "入口は 2 つです", "d": "生徒から: その子に効く贈り物と、目標ランクまでの日数。贈り物から: その贈り物が効く生徒。入力は入口ごとにこの端末に残ります。"}, {"sel": "#f-stu", "pre": ["#tb-sec-stu"], "t": "まず生徒を選びます", "d": "名前を入れると、好みに合わせて贈り物が並び替わります。"}, {"sel": "#result", "pre": ["#tb-sec-stu"], "t": "目標までの日数がすぐ下に出ます", "d": "1 日のタッチ回数を入れると、何日かかるかが出ます。"}, {"sel": "#gifts", "pre": ["#tb-sec-stu"], "t": "手持ちの贈り物を入れます", "d": "効く贈り物から順に並びます。入れた個数は上の結果から引きます。"}, {"sel": "#glist", "pre": ["#tb-sec-gift"], "t": "贈り物から: 贈り物を押します", "d": "×4 で効く人数が多い順です。名前やレア度で絞れます。"}, {"sel": "#o-m4", "pre": ["#tb-sec-gift"], "t": "効く人数がここに出ます", "d": "×4・×3・×2 の人数です。"}, {"sel": "#groups", "pre": ["#tb-sec-gift"], "t": "顔で並びます", "d": "学校で絞れます。顔を押すと「生徒から」がその生徒で開きます。"}, {"sel": "#sharebar", "t": "開いている入口ごと URL になります", "d": "リンクを送ると、相手の画面にも同じ結果が出ます。案内を閉じると、開く前の入口に戻ります。"}]};</script>
+<script>window.TOUR = {"key": "bond-2", "steps": [{"sel": "#sec-tabs", "t": "入口は 2 つです", "d": "生徒から: その子に効く贈り物と、目標ランクまでの日数。贈り物から: その贈り物が効く生徒。入力は入口ごとにこの端末に残ります。"}, {"sel": "#f-stu", "pre": ["#tb-sec-stu"], "t": "まず生徒を選びます", "d": "押すと顔が並びます。ひらがなや通称でも探せます。選ぶと、贈り物が効く順に並び替わります。"}, {"sel": "#result", "pre": ["#tb-sec-stu"], "t": "目標までの日数がすぐ下に出ます", "d": "1 日のタッチ回数を入れると、何日かかるかが出ます。"}, {"sel": "#gifts", "pre": ["#tb-sec-stu"], "t": "手持ちの贈り物を入れます", "d": "効く贈り物から順に並びます。入れた個数は上の結果から引きます。"}, {"sel": "#glist", "pre": ["#tb-sec-gift"], "t": "贈り物から: 贈り物を押します", "d": "よく効く順に並びます。名前やレア度で絞れます。"}, {"sel": "#o-m4", "pre": ["#tb-sec-gift"], "t": "効く人数がここに出ます", "d": "×4・×3・×2 の人数です。"}, {"sel": "#groups", "pre": ["#tb-sec-gift"], "t": "顔で並びます", "d": "学校で絞れます。顔を押すと「生徒から」がその生徒で開きます。"}, {"sel": "#sharebar", "t": "開いている入口ごと URL になります", "d": "リンクを送ると、相手の画面にも同じ結果が出ます。案内を閉じると、開く前の入口に戻ります。"}]};</script>
 <script>
 /* **元の絆ランク計算機のハッシュ `#生徒id|今|目標|…` は、いまは「生徒から」の区画 `st=`。**
    区画を `&` でつなぐようにしたので、`=` の無い区画を `st=` に読み替える。
@@ -639,7 +680,10 @@
 
 <!-- 星ごとの絆上限は 星上げのデータ（生徒の育成計算機の data-eleph.js）から借りる（gzip で 7KB。手書きしない。2026-09-26） -->
 <script src="../student-cost/data-eleph.js"></script>
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
+<!-- 生徒を選ぶ欄。**ツールの JS より先に読む** -->
+<script src="../stu-index.js?v=1"></script>
+<script src="../stupick.js?v=1"></script>
 <!-- 「贈り物から」のデータ（元の贈り物の逆引きの data.js。scripts/build-tool-data.py の build_gift_search） -->
 <script src="data-gift.js"></script>
 <script>
@@ -656,6 +700,8 @@
      「まず何を配ればいいか」は生徒を決める前から分かる */
   var NONE = { id: 0, n: '', t: [] };
   var student = NONE;
+  var byId = {};
+  B.students.forEach(function (s) { byId[s.id] = s; });
   // **既定は「効くものだけ」。** 贈り物は 50 種以上あって、ぜんぶ出すと
   // 左の柱が縦に伸びきってしまう。×1 のものは実質どれも同じなので畳む
   var filter = 'good';
@@ -663,6 +709,11 @@
      判断、Q9-1）。「効くものだけ」でも ×2 が 12 種あって、スマホでは結果より
      一覧のほうが長くなっていた。畳んだ箱の開け閉めは描き直しても保つ */
   var SHOW_MULT = 3;
+  /* カフェタッチの既定と上限。**同じ生徒に 1 日 12 回は触れない**——3 時間に 1 回で、
+     4 時と 16 時に入れ替わるので最大 8 回、店をまたいで招待し直しても 11 回
+     （2026-12-24 まで既定が 12 で、日数が実際の半分近くに出ていた）。
+     招待券 2 枚をその子に使って 7 時〜22 時に触ると 6 回 */
+  var TOUCH_DEF = 6, TOUCH_MAX = 11;
   var moreOpen = false;
   var lastGifts = null;                 // 前に描いた一覧（同じなら描き直さない）
 
@@ -735,22 +786,101 @@
       student.n + '" width="96" height="96" loading="lazy">';
     el('stu-name').textContent = student.n;
 
-    /* **タグそのものは出さない。**データ上の中身は "aV" のような符号で、
-       見えても何も分からない。代わりに、その子に効く贈り物の数を出す */
-    var by = { 4: 0, 3: 0, 2: 0 };
-    B.gifts.forEach(function (g) {
-      var m = expOf(g, student).mult;
-      if (m >= 4) by[4]++; else if (m === 3) by[3]++; else if (m === 2) by[2]++;
-    });
-    var chips = [];
-    if (by[4]) chips.push('<span class="tag on">×4 が ' + by[4] + ' 種類</span>');
-    if (by[3]) chips.push('<span class="tag">×3 が ' + by[3] + ' 種類</span>');
-    if (by[2]) chips.push('<span class="tag">×2 が ' + by[2] + ' 種類</span>');
-    el('stu-tags').innerHTML = chips.join('');
+    /* **よく効く贈り物を絵で出す**（2026-12-24）。前は「×4 が 4 種類」という数の札で、
+       何を渡せばいいかは下の一覧まで送らないと分からなかった */
+    var top = giftList().filter(function (x) { return x.mult >= 3; }).slice(0, 6);
+    el('stu-tags').innerHTML = top.length
+      ? '<button type="button" class="topg" id="topg" aria-label="よく効く贈り物の一覧へ">' + top.map(function (x) {
+          return '<span class="m' + x.mult + '"><img src="../img/' + x.g.i + '.webp" alt="' + x.g.n +
+            '" title="' + x.g.n + '" width="38" height="38"><i>×' + x.mult + '</i></span>';
+        }).join('') + '</button>'
+      : '';
     /* **説明は丸の i だけ**（2026-09-26 UI 見直し。札を 1〜2 行に収める） */
-    el('stu-note').innerHTML =
-      '<button type="button" class="qm" data-hint="タグの一致数で倍率が決まります（上限 ×4）。好みのタグ ' + (student.t || []).length + ' 個ととくに好きなタグ ' +
-      (student.u || []).length + ' 個に、誰にでも効く ' + GEN.length + ' 個を足して数えます。一致は 3 つまでです。"></button>';
+    el('stu-note').textContent = '';
+  }
+
+  /* ---- 節目のボタン。**その子に何が開くランクか**で並べる。
+     メモロビは生徒で違い、愛用品がある子だけ 15 と 20 が意味を持つ */
+  var STAT_TOP = B.students.reduce(function (m, s) {
+    var r = s.f && s.f[1]; return r && r.length ? Math.max(m, r[r.length - 1][0]) : m;
+  }, 0);
+  function miles() {
+    var m = {}, gear = B.gear || [];
+    (CAPS || []).forEach(function (c) { if (c.cap > 10 && c.cap < STAT_TOP && c.star === 3) m[c.cap] = '★' + c.star + ' の上限'; });
+    if (!student.id) m[10] = '★2 の上限';
+    if (student.m) m[student.m] = 'メモロビ';
+    if (student.g) gear.forEach(function (r, i) { m[r] = i ? '愛用品 T' + (i + 1) : '愛用品'; });
+    if (STAT_TOP) m[STAT_TOP] = '能力の上限';
+    m[MAXR] = '最大';
+    return Object.keys(m).map(Number).sort(function (a, b) { return a - b; })
+      .map(function (t) { return { t: t, l: m[t] }; });
+  }
+  var lastMiles = null;
+  function drawMiles(from, to) {
+    var html = miles().map(function (x) {
+      return '<button type="button" data-t="' + x.t + '" aria-pressed="' + (x.t === to) + '"' +
+        (x.t <= from ? ' disabled' : '') + '><b>' + x.t + '</b><small>' + x.l + '</small></button>';
+    }).join('');
+    if (html !== lastMiles) { el('quick').innerHTML = html; lastMiles = html; }
+  }
+
+  /** 絆 a から b までに増える能力。`[[名前, 量], …]` */
+  function statGain(s, a, b) {
+    if (!s.f) return [];
+    var from = 2, sum = s.f[0].map(function () { return 0; });
+    s.f[1].forEach(function (r) {
+      var n = Math.min(r[0], b) - Math.max(from, a + 1) + 1;
+      if (n > 0) sum.forEach(function (_, i) { sum[i] += r[i + 1] * n; });
+      from = r[0] + 1;
+    });
+    return s.f[0].map(function (k, i) { return [(B.stat || {})[k] || k, sum[i]]; });
+  }
+
+  /* ---- 上げると増えるもの。**その区間で手に入るものだけを並べる** */
+  function drawGain(from, to) {
+    var box = el('gain');
+    if (!student.id || !student.f) { box.hidden = true; return; }
+    box.hidden = false;
+    el('gain-h').textContent = '絆 ' + from + ' → ' + to + ' で増えるもの';
+    function inside(r) { return r > from && r <= to; }
+    var rows = [];
+    function row(k, v) { rows.push('<div class="row"><span>' + k + '</span><span>' + v + '</span></div>'); }
+    var gain = statGain(student, from, to).filter(function (x) { return x[1]; });
+    gain.forEach(function (x) { row(x[0], '+' + fmt(x[1])); });
+    if (gain.length && (student.a || []).length) {
+      var alts = student.a.map(function (id) { return byId[id]; }).filter(Boolean);
+      if (alts.length) {
+        row('同じだけ上がる別衣装<button type="button" class="qm" data-hint="絆ランクで増えた能力は、同じ生徒の別衣装にもそのまま足されます。それぞれの衣装の絆ぶんが全部重なります。"></button>',
+          '<span class="alts">' + alts.map(function (s) {
+            return '<button type="button" data-alt="' + s.id + '" aria-label="' + s.n + 'に切り替える" title="' + s.n +
+              '"><img src="../img/student_' + s.id + '.webp" alt="" width="38" height="38" loading="lazy"></button>';
+          }).join('') + '</span>');
+      }
+    }
+    if (inside(student.m)) row('メモリアルロビー', '<small>絆</small> ' + student.m);
+    if (student.g) (B.gear || []).forEach(function (r, i) {
+      if (inside(r)) row(i ? '愛用品を T' + (i + 1) + ' に上げられる' : '愛用品を付けられる', '<small>絆</small> ' + r);
+    });
+    var gems = 0, eps = 0, y = student.y || [];
+    for (var i = 0; i < y.length; i += 2) if (inside(y[i])) { gems += y[i + 1]; eps++; }
+    if (gems) row('絆ストーリー ' + eps + ' 話', '<img class="gico" src="../img/currency_icon_gem.webp" alt="青輝石" width="20" height="20" loading="lazy">' + fmt(gems));
+    el('gain-rows').innerHTML = rows.join('') + (!gain.length
+      ? '<p class="capped">能力は絆 ' + STAT_TOP + ' で上がりきっています。</p>'
+      : (to > STAT_TOP ? '<p class="capped">能力が増えるのは絆 ' + STAT_TOP + ' までです。</p>' : ''));
+  }
+
+  /** 1 種類だけで埋めたときの数。**橙と紫で 1 つずつ**（手に入りやすさがまるで違う）とカフェタッチ */
+  function drawOnly(list, rest) {
+    var cells = ['SSR', 'SR'].map(function (r) {
+      return list.filter(function (x) { return x.g.r === r; })[0];
+    }).filter(Boolean).map(function (x) {
+      return '<div class="oc"><img src="../img/' + x.g.i + '.webp" alt="" width="34" height="34" loading="lazy"><b>' +
+        fmt(Math.ceil(rest / x.exp)) + '<small>個</small></b><span class="ol" title="' + x.g.n + '">' + x.g.n + '</span></div>';
+    });
+    cells.push('<div class="oc"><img src="../img/ui_cafe_icon_interaction.webp" alt="" width="34" height="34" loading="lazy"><b>' +
+      fmt(Math.ceil(rest / TOUCH)) + '<small>回</small></b><span class="ol">カフェタッチ</span></div>');
+    el('only').innerHTML = cells.join('');
+    el('only-box').hidden = rest === 0;
   }
 
   function giftList() {
@@ -822,20 +952,18 @@
     drawMoreHeld();
   });
 
+  var drawn = false;
   function calc(skipGifts) {
     var name = el('i-student').value.trim();
     var found = null;
     for (var i = 0; i < B.students.length; i++) if (B.students[i].n === name) { found = B.students[i]; break; }
-    student = found || NONE;
-    drawStudent();
+    if (found !== student || !drawn) { student = found || NONE; drawStudent(); drawn = true; }
 
     var from = parseInt(el('i-from').value, 10);
     var to = parseInt(el('i-to').value, 10);
-    /* **目標ボタンの押下表示は目標の値から引く。**ボタンを押したときだけ
+    /* **ボタンの押下表示は目標の値から引く。**ボタンを押したときだけ
        付け替える作りだと、数字を手で変えたあとも古いボタンが光ったまま残る */
-    [].forEach.call(el('quick').querySelectorAll('button'), function (x) {
-      x.setAttribute('aria-pressed', String(+x.dataset.t === to));
-    });
+    drawMiles(from, to);
     var list = giftList();
     if (!skipGifts) drawGifts(list);
 
@@ -844,6 +972,7 @@
     if (!(to >= 1 && to <= MAXR)) { e.textContent = '目標の絆ランクは 1 〜 ' + MAXR + ' で入れてください。'; e.hidden = false; cap.hidden = true; return; }
     if (to <= from) { e.textContent = '目標は今のランクより上にしてください。'; e.hidden = false; cap.hidden = true; return; }
     e.hidden = true;
+    drawGain(from, to);
 
     /* **星の絆上限を越える目標には一言。**★1 の上限（10）以下なら黙る。
        要る★は「上限が目標以上になる最初の★」 */
@@ -851,6 +980,7 @@
     if (CAPS && to > CAPS[0].cap) {
       for (var ci = 0; ci < CAPS.length; ci++) if (CAPS[ci].cap >= to) { needStar = CAPS[ci].star; break; }
     }
+    if (needStar && needStar <= (student.r || 0)) needStar = null;   // はじめからその星の子
     if (needStar) {
       cap.innerHTML = '絆 ' + to + ' には <b>★' + needStar + '</b> が要ります。' +
         '<button type="button" class="qm" data-hint="絆ランクの上限は星で決まります——' +
@@ -866,16 +996,18 @@
     el('o-need-sub').textContent = '絆 ' + from + ' → ' + to;
 
     var best = list[0];
-    el('o-alt').innerHTML = 'いちばん効く' + best.g.n + '（1 個 ' + best.exp + '）だけなら <b>' +
-      fmt(Math.ceil(need / best.exp)) + ' 個</b>、カフェタッチだけなら <b>' +
-      fmt(Math.ceil(need / TOUCH)) + ' 回</b>';
 
     var haveExp = 0;
     list.forEach(function (x) { haveExp += (have[x.g.id] || 0) * x.exp; });   // **畳んだ行も数える**
     el('l-have').textContent = '− ' + fmt(haveExp);
+    /* **手持ちだけでどこまで上がるか。**目標に届かなくても、次の節目に届くなら使いどき */
+    var reach = from, sumTo = cumAt(from) + haveExp;
+    while (reach < MAXR && cumAt(reach + 1) <= sumTo) reach++;
+    el('l-reach').textContent = haveExp ? '絆 ' + reach + ' まで' : '';
 
     var rest = Math.max(0, need - haveExp);
     el('l-rest').textContent = fmt(rest);
+    drawOnly(list, rest);
     var touches = Math.max(0, parseInt(el('i-touch').value, 10) || 0);
     var etc = Math.max(0, parseInt(el('i-etc').value, 10) || 0);
     var perDay = touches * TOUCH + etc;
@@ -884,9 +1016,13 @@
       el('o-days').textContent = '届きます';
       el('o-days-sub').textContent = '余り ' + fmt(haveExp - need);
     } else if (perDay > 0) {
-      el('o-days-k').textContent = '残りを埋めるのに';
-      el('o-days').innerHTML = Math.ceil(rest / perDay).toLocaleString('ja-JP') + '<small>日</small>';
-      el('o-days-sub').textContent = '1 日 ' + fmt(perDay) + ' ずつ';
+      el('o-days-k').textContent = '1 日 ' + fmt(perDay) + ' ずつで';
+      var dn = Math.ceil(rest / perDay), at = new Date();
+      at.setDate(at.getDate() + dn);
+      el('o-days').innerHTML = fmt(dn) + '<small>日</small>';
+      // 年は半年より先のときだけ
+      el('o-days-sub').textContent = (dn > 180 ? at.getFullYear() + ' 年 ' : '') +
+        (at.getMonth() + 1) + ' 月 ' + at.getDate() + ' 日ごろ';
     } else {
       el('o-days-k').textContent = '残りを埋めるのに';
       el('o-days').textContent = '—';
@@ -899,6 +1035,7 @@
     var rowTarget = el('row-target');
     if (!tval) {
       rowTarget.hidden = true;
+      el('l-target-s').textContent = '';
     } else {
       rowTarget.hidden = false;
       var todayMid = new Date(); todayMid.setHours(0, 0, 0, 0);
@@ -908,21 +1045,28 @@
       el('l-target-k').textContent = '目標日に';
       if (daysNeeded === null) {
         el('l-target').textContent = '1 日の獲得量が 0 では届きません';
+        el('l-target-s').textContent = '';
       } else {
         var diff = daysUntil - daysNeeded;
+        var more = Math.ceil((rest - perDay * Math.max(0, daysUntil)) / best.exp);
         el('l-target').textContent = diff >= 0
-          ? '間に合います（あと ' + fmt(diff) + ' 日余ります）'
-          : 'あと ' + fmt(-diff) + ' 日足りません';
+          ? '間に合います（' + fmt(diff) + ' 日の余り）'
+          : fmt(-diff) + ' 日足りません';
+        el('l-target-s').textContent = diff >= 0 ? '' : best.g.n + 'をあと ' + fmt(more) + ' 個で間に合います';
       }
     }
 
     el('tb-note').textContent = '「贈り物」は' + best.g.n + '（1 個 ' + best.exp + '）で埋めたときの個数です。';
+    var th = el('tb-stat'), SHORT = { '攻撃力': '攻撃', '最大HP': 'HP', '防御力': '防御', '治癒力': '治癒' };
+    th.hidden = !student.f;
+    if (student.f) th.textContent = statGain(student, 1, 1).map(function (x) { return SHORT[x[0]] || x[0]; }).join('・');
     var rows = '', a = Math.max(1, from - 1), b = Math.min(MAXR, Math.max(to, from + 8));
     for (var L = a; L <= b && L - a < 14; L++) {
       rows += '<tr' + (L === from ? ' class="here"' : '') + '><td>絆 ' + L + '</td>' +
         '<td>' + (L >= MAXR ? '—' : fmt(needAt(L))) + '</td>' +
         '<td>' + fmt(cumAt(L)) + '</td>' +
-        '<td>' + (L >= MAXR ? '—' : Math.ceil(needAt(L) / best.exp) + ' 個') + '</td></tr>';
+        '<td>' + (L >= MAXR ? '—' : Math.ceil(needAt(L) / best.exp) + ' 個') + '</td>' +
+        (student.f ? '<td>' + statGain(student, 1, L).map(function (x) { return '+' + fmt(x[1]); }).join('・') + '</td>' : '') + '</tr>';
     }
     el('tb').innerHTML = rows;
   }
@@ -939,7 +1083,19 @@
   el('quick').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
     el('i-to').value = b.dataset.t;
-    calc();                              // 押下表示は calc() が目標の値から引く
+    calc(true);                          // 押下表示は calc() が目標の値から引く
+  });
+  // 札の贈り物を押したら一覧へ
+  el('stu-tags').addEventListener('click', function (ev) {
+    if (!ev.target.closest('#topg')) return;
+    var bar = document.querySelector('.topbar');
+    window.scrollTo({ top: Math.max(0, el('gift-panel').getBoundingClientRect().top + window.pageYOffset -
+      (bar ? bar.getBoundingClientRect().height : 0) - 14), behavior: 'smooth' });
+  });
+  // 別衣装の顔を押したら、その子に切り替える
+  el('gain-rows').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-alt]');
+    if (b) window.bondOpenStudent(+b.dataset.alt);
   });
   ['i-student', 'i-from', 'i-to', 'i-touch', 'i-etc', 'i-target'].forEach(function (id) {
     // **一覧の中身が変わるのは生徒だけ。**ほかの欄では描き直さない（上の lastGifts と同じ理由）
@@ -975,11 +1131,9 @@
      ここは `st=` の区画だけを返し、つなぐのは下の区画をまたぐ script */
   window.BONDSEG = window.BONDSEG || {};
   window.BONDSEG.stu = function () {
-    var sid = 0, name = el('i-student').value.trim();
-    for (var i = 0; i < B.students.length; i++) if (B.students[i].n === name) { sid = B.students[i].id; break; }
     var g = [];
     Object.keys(have).forEach(function (k) { if (have[k] > 0) g.push(k + '.' + have[k]); });
-    return 'st=' + [sid, el('i-from').value, el('i-to').value,
+    return 'st=' + [student.id, el('i-from').value, el('i-to').value,
       el('i-touch').value, el('i-etc').value || 0, g.join(','), el('i-target').value].join('|');
   };
   /** 「贈り物から」の顔を押したとき。**その生徒を選んだのと同じことをする** */
@@ -1004,7 +1158,8 @@
     }
     if (+p[1] >= 1 && +p[1] <= MAXR) el('i-from').value = Math.floor(+p[1]);
     if (+p[2] >= 1 && +p[2] <= MAXR) el('i-to').value = Math.floor(+p[2]);
-    if (+p[3] >= 0) el('i-touch').value = Math.floor(+p[3]);
+    // 12 は 2026-12-24 までの既定の値（ありえない回数）。覚えた入力も配られた URL も、いまの既定に直す
+    if (p[3] !== '' && +p[3] >= 0) el('i-touch').value = +p[3] === 12 ? TOUCH_DEF : Math.min(TOUCH_MAX, Math.floor(+p[3]));
     if (+p[4] >= 0) el('i-etc').value = Math.floor(+p[4]);
     if (p[5]) {
       p[5].split(',').forEach(function (q) {
@@ -1018,14 +1173,13 @@
   })();
   el('gen').textContent = GEN.join(' / ');
   el('ver').textContent = B.fetched;
-  el('src-n').textContent = B.students.length;   // **人数は増える。**出どころの文章にも埋め込む
-  // 同じ理由で、組数も数えて埋める（2026-09-24。14,248 組の直書きが古くなっていた）
-  (function fillCounts() {
-    var set = function (id, v) { var e = document.getElementById(id); if (e) e.textContent = v; };
-    set('src-n2', B.students.length);
-    set('src-g', B.gifts.length);
-    set('src-pairs', (B.students.length * B.gifts.length).toLocaleString('ja-JP'));
-  })();
+  // スケジュール 1 回の値は場所のランクで変わる。**データから組む**（取れない日は触れない）
+  if (B.sched && B.sched.length) {
+    var sch = B.sched.map(function (x, i) { return i ? 'ランク ' + x[0] + ' で ' + x[1] : String(x[1]); });
+    var schTx = sch[0] + (sch.length > 1 ? '（場所の' + sch.slice(1).join('、') + '）' : '');
+    el('src-sched').textContent = schTx;
+    el('etc-hint').dataset.hint = 'スケジュールは 1 回 ' + schTx + 'です。ときどき 2 倍になります。この子に 1 日で入るぶんを足して入れてください。';
+  }
   calc();
 })();
 </script>
@@ -1053,9 +1207,16 @@
     G.stu.forEach(function (s) { c[mult(g, s)]++; });
     counts[g.id] = c;
   });
+  /* **札に出すのは、その贈り物のいちばん効く倍率と人数。**×4 の人数だけを出していた頃は、
+     紫の 35 種がほとんど「×4 が 0 人」で並んでいた（紫は ×3 が上限の物が多い） */
+  function top(g) { for (var m = 4; m > 1; m--) if (counts[g.id][m]) return m; return 1; }
   var order = G.gifts.slice().sort(function (a, b) {
-    return (counts[b.id][4] - counts[a.id][4]) || (b.e - a.e) || (a.id - b.id);
+    var x = top(a), y = top(b);
+    return (y - x) || (b.e - a.e) || (counts[b.id][y] - counts[a.id][x]) || (a.id - b.id);
   });
+  function kana(t) {
+    return t.toLowerCase().replace(/[ぁ-ゖ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); });
+  }
 
   var picked = null;
 
@@ -1068,22 +1229,20 @@
   })();
 
   function drawList() {
-    var q = (el('i-q').value || '').trim().toLowerCase();
+    var q = kana((el('i-q').value || '').trim());
     var rar = el('i-rar').value;
     var rows = order.filter(function (g) {
       if (rar && g.r !== rar) return false;
-      if (q && g.n.toLowerCase().indexOf(q) < 0) return false;
+      if (q && kana(g.n).indexOf(q) < 0) return false;
       return true;
     });
     el('glist').innerHTML = rows.length ? rows.map(function (g) {
-      return '<button type="button" class="gcard" data-id="' + g.id + '" data-r="' + g.r + '"' +
+      var m = top(g);
+      return '<button type="button" class="gcard" data-id="' + g.id + '" data-r="' + g.r + '" title="' + g.n + '"' +
         ' aria-pressed="' + (picked && picked.id === g.id) + '">' +
-        '<img src="../img/' + g.i + '.webp" alt="" width="42" height="42" loading="lazy">' +
-        '<span><span class="nm">' + g.n + '</span>' +
-        // **札の中は「×4 が何人か」だけ。**基本の経験値は選んだあとの板に出る。
-        // 2 つ並べると 148px の札で必ず 2 行になって、スラッシュが行末に残った
-        // （2026-08-31 の先生の指摘——「中途半端な改行」）
-        '<span class="sub">×4 が ' + counts[g.id][4] + ' 人</span></span></button>';
+        '<img src="../img/' + g.i + '.webp" alt="" width="44" height="44" loading="lazy">' +
+        '<span class="nm">' + g.n + '</span>' +
+        '<span class="sub">×' + m + ' ' + counts[g.id][m] + ' 人</span></button>';
     }).join('') : '<p class="empty">その名前の贈り物は見つかりません。</p>';
   }
 
@@ -1130,9 +1289,11 @@
         '<span class="n">' + list.length + ' 人</span></p><div class="faces">' +
         list.map(function (s) {
           // **顔は押せる。**押すと「生徒から」がその生徒で開く（下の #groups の click）
+          var i = s.n.indexOf('（');         // 衣装は 2 段目へ。1 行だと「ユウカ（…」で切れる
           return '<button type="button" class="face" data-sid="' + s.id + '" title="' + s.n +
             '：「生徒から」で開く"><img src="../img/student_' + s.id +
-            '.webp" alt="" width="58" height="58" loading="lazy"><span>' + s.n + '</span></button>';
+            '.webp" alt="" width="58" height="58" loading="lazy"><b>' + (i < 0 ? s.n : s.n.slice(0, i)) + '</b>' +
+            (i < 0 ? '' : '<span>' + s.n.slice(i).replace(/[（）]/g, '') + '</span>') + '</button>';
         }).join('') + '</div></div>';
     });
     el('groups').innerHTML = html || '<p class="empty">その条件に当てはまる生徒はいません。</p>';

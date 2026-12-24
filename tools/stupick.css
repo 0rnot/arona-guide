@@ -1,0 +1,23 @@
+/* 生徒を選ぶ欄（stupick.js）の一覧。**顔で選べる**ように、顔を主役にして名前は下に添える */
+.sp-pop {
+  position: absolute; z-index: 30;
+  max-height: min(368px, 54vh); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .2); padding: 8px;
+  scrollbar-width: thin;
+}
+.sp-h { font-size: .72rem; font-weight: 700; color: var(--fg-mute); margin: 2px 4px 4px; line-height: 1.6; }
+.sp-g + .sp-h { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.sp-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 4px; }
+.sp-i { padding: 5px 2px 4px; border-radius: 10px; text-align: center; cursor: pointer;
+        line-height: 1.3; min-width: 0; -webkit-tap-highlight-color: transparent; }
+.sp-i img { display: block; width: 50px; height: 50px; margin: 0 auto; border-radius: 10px;
+            object-fit: cover; background: var(--bg-sub); }
+.sp-i b, .sp-i small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-i b { font-size: .72rem; margin-top: 3px; }
+/* 衣装は 2 段目に。**1 行に入れると「シロコ（ライデ…」で切れて見分けがつかない** */
+.sp-i small { font-size: .62rem; color: var(--fg-mute); }
+.sp-i:hover { background: var(--bg-sub); }
+.sp-i[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.sp-i.on img { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sp-none { font-size: .84rem; color: var(--fg-mute); margin: 8px 6px; }

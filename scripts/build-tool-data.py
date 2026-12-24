@@ -415,6 +415,95 @@ def version_stamp():
 
 # ------------------------------------------------------------ 絆ランク
 
+def bond_rewards(students):
+    """絆ランクを上げると手に入るもの。`({生徒id: 欄}, 全員に共通の欄)` を返す。
+
+    生徒ごとの欄（無いものは入れない）:
+      r  はじめの星
+      f  [[能力, 能力], [[ここまで, 1 ランクの上昇, 上昇], …]]   能力の上昇
+      m  メモリアルロビーが開くランク
+      g  1 なら愛用品がある（開くランクは共通の `gear`）
+      y  [ランク, 青輝石, ランク, 青輝石, …]   絆ストーリーの報酬
+      a  能力の上昇を分け合う別衣装の id
+    """
+    level = collections.defaultdict(dict)
+    for r in as_list(get_json(BADB.format("FavorLevelRewardExcelTable"))):
+        # 絆 100 の行は中身が空（称号だけ）なので落とす
+        gain = {k.replace("_Base", ""): v for k, v in zip(r["StatType"], r["StatValue"]) if v}
+        if gain:
+            level[r["CharacterId"]][r["FavorLevel"]] = gain
+
+    # SchaleDB は「絆いくつまで、1 ランクごとに何ずつ」の 7 段で持っている。
+    # ba-data に載っていない生徒（2026-12-24 で 2 人）だけ、こちらで埋める
+    STEPS = [5, 10, 15, 20, 30, 40, 50]
+    story = collections.defaultdict(dict)
+    for r in as_list(get_json(BADB.format("AcademyFavorScheduleExcelTable"))):
+        gem = sum(n for t, i, n in zip(r["RewardParcelType"], r["RewardParcelId"], r["RewardAmount"])
+                  if t == "Currency" and i == 3)
+        if gem:
+            story[r["CharacterId"]][r["FavorRank"]] = story[r["CharacterId"]].get(r["FavorRank"], 0) + gem
+
+    tiers = {}
+    gear = set()
+    for r in as_list(get_json(BADB.format("CharacterGearExcelTable"))):
+        gear.add(r["CharacterId"])
+        tiers.setdefault(r["Tier"], set()).add(r["OpenFavorLevel"])
+    if any(len(v) != 1 for v in tiers.values()):
+        raise SystemExit(f"愛用品の開くランクが生徒で違うようになった: {tiers}")
+
+    out = {}
+    for s in students:
+        sid, row = s["Id"], {"r": s.get("StarGrade") or 1}
+        lv = level.get(sid)
+        if not lv and s.get("FavorStatType"):
+            lv, a = {}, 2
+            for b, vals in zip(STEPS, s["FavorStatValue"]):
+                for x in range(a, b + 1):
+                    lv[x] = {k: v for k, v in zip(s["FavorStatType"], vals) if v}
+                a = b + 1
+        if lv:
+            keys = list(s.get("FavorStatType") or [])
+            keys += [k for x in sorted(lv) for k in lv[x] if k not in keys]
+            keys = list(dict.fromkeys(keys))
+            runs = []
+            for x in range(2, max(lv) + 1):
+                v = [lv.get(x, {}).get(k, 0) for k in keys]
+                if runs and runs[-1][1:] == v:
+                    runs[-1][0] = x
+                else:
+                    runs.append([x] + v)
+            row["f"] = [keys, runs]
+        lobby = (s.get("MemoryLobby") or [0])[0]
+        if lobby:
+            row["m"] = lobby
+        if sid in gear:
+            row["g"] = 1
+        if story.get(sid):
+            row["y"] = [n for k in sorted(story[sid]) for n in (k, story[sid][k])]
+        if s.get("FavorAlts"):
+            row["a"] = s["FavorAlts"]
+        out[sid] = row
+    if sum(1 for r in out.values() if "f" in r) < len(out) * 0.9:
+        raise SystemExit("絆ランクの能力上昇が 1 割以上の生徒で取れない。列名が変わった疑い")
+
+    # スケジュール 1 回の絆経験値。場所のランクで決まり、94 か所すべてで同じ
+    # （2026-12-24 に数えた）。場所で違うようになったら画面に出さない
+    sched = collections.defaultdict(set)
+    for r in as_list(get_json(BADB.format("AcademyRewardExcelTable"))):
+        if r.get("FavorExp"):
+            sched[r["LocationRank"]].add(r["FavorExp"])
+    steps = []
+    if sched and all(len(v) == 1 for v in sched.values()):
+        for rank in sorted(sched):
+            n = min(sched[rank])
+            if not steps or steps[-1][1] != n:
+                steps.append([rank, n])
+
+    loc = get_json(SD.format("localization")).get("Stat", {})
+    names = {k: loc.get(k, k) for r in out.values() if "f" in r for k in r["f"][0]}
+    return out, {"gear": [min(tiers[t]) for t in sorted(tiers)], "stat": names, "sched": steps}
+
+
 def build_bond():
     print("絆ランク計算機")
     items = as_list(get_json(SD.format("items")))
@@ -443,6 +532,7 @@ def build_bond():
                       "i": it["Icon"], "r": it.get("Rarity", "")})
     gifts.sort(key=lambda g: (-g["e"], g["id"]))
 
+    rewards, extra = bond_rewards(students)
     stu = []
     for s in students:
         if not s.get("Name"):
@@ -455,7 +545,8 @@ def build_bond():
         # （2026-08-30 に気づいた。274 人全員が持っている列）
         stu.append({"id": s["Id"], "n": NAMES.get(s["Id"], s["Name"]),
                     "t": s.get("FavorItemTags", []) or [],
-                    "u": s.get("FavorItemUniqueTags", []) or []})
+                    "u": s.get("FavorItemUniqueTags", []) or [],
+                    **rewards.get(s["Id"], {})})
     if not any(x["u"] for x in stu):
         raise SystemExit("FavorItemUniqueTags が 1 人も取れない。列名が変わった疑い")
     stu.sort(key=lambda s: s["n"])
@@ -476,7 +567,7 @@ def build_bond():
     print(f"  アイコン {n} 枚を追加")
 
     return write_js("tools/bond/data.js", "BOND", {
-        "gen": gen, "gifts": gifts, "students": stu, "need": need,
+        "gen": gen, "gifts": gifts, "students": stu, "need": need, **extra,
         "version": "SchaleDB jp ／ electricgoat/ba-data jp",
     }, header="/* scripts/build-tool-data.py が吐く。**手で直さない。** */\n")
 
@@ -8918,7 +9009,45 @@ def build_pvp():
                     header="/* scripts/build-tool-data.py が吐く。**手で直さない。** */\n")
 
 
-BUILDERS = {"bond": build_bond, "teacher-level": build_teacher_level,
+# **衣装の名前の読み。**ひらがなで「みずぎほしの」と打っても引けるようにする。
+# カタカナの衣装はそのまま引けるので、漢字のものだけ並べる
+COSTUME_KANA = {"水着": "ミズギ", "正月": "ショウガツ", "臨戦": "リンセン", "温泉": "オンセン",
+                "体操服": "タイソウフク", "制服": "セイフク", "応援団": "オウエンダン",
+                "私服": "シフク", "幼女": "ヨウジョ"}
+
+
+def build_stu_index():
+    """生徒を選ぶ欄（tools/stupick.js）が引く索引。1 人 1 行。
+
+      [id, 名前, 学校の番号, "通称 名字 名字の読み ローマ字"]
+
+    **新しい子が先。**選ぶ前の一覧はこの順で出す。"""
+    print("生徒を選ぶ欄の索引")
+    students = [s for s in as_list(get_json(SD.format("students"))) if s.get("Name")]
+    school = get_json(SD.format("localization")).get("School", {})
+    schools, rows = [], []
+    for s in sorted(students, key=lambda s: (-(s.get("DefaultOrder") or 0), -s["Id"])):
+        sc = school.get(s.get("School"), s.get("School") or "")
+        if sc not in schools:
+            schools.append(sc)
+        words = list(s.get("SearchTags") or [])
+        words += [s.get(k) for k in ("PersonalName", "PersonalNameRuby", "FamilyName",
+                                     "FamilyNameRuby", "PathName")]
+        name = NAMES.get(s["Id"], s["Name"])
+        words = [w.replace(" ", "") for w in dict.fromkeys(words) if w and w not in name]
+        rows.append([s["Id"], name, schools.index(sc), " ".join(words)])
+    if len(rows) < 200:
+        raise SystemExit(f"生徒が {len(rows)} 人しか取れない")
+    n = sum(fetch_portrait(f"student_{r[0]}",
+                           f"https://schaledb.com/images/student/collection/{r[0]}.webp") for r in rows)
+    print(f"  {len(rows)} 人・顔 {n} 枚を追加")
+    return write_js("tools/stu-index.js", "STU_INDEX", {
+        "s": rows, "sc": schools, "cos": COSTUME_KANA,
+    }, header="/* scripts/build-tool-data.py が吐く。**手で直さない。** */\n")
+
+
+BUILDERS = {"stu-index": build_stu_index,
+            "bond": build_bond, "teacher-level": build_teacher_level,
             "equipment": build_equipment, "tier": build_tier, "raid": build_raid,
             "student-cost": build_student_cost, "report-credit": build_report_credit,
             "treasure": build_treasure,
