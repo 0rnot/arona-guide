@@ -6,11 +6,13 @@
    使い方:
      <input id="i-student" type="search" list="students" data-stupick>
      <script src="../stu-index.js?v=1"></script>   索引（scripts/build-tool-data.py の build_stu_index）
-     <script src="../stupick.js?v=1"></script>     **ツールの JS より先に読む**
+     <script src="../stupick.js?v=2"></script>     **ツールの JS より先に読む**
 
    **ツール側は今までどおり。**選び終わったときだけ、欄に正しい名前が入って
    input と change が飛ぶ。打っている途中の文字はツールに渡さない（途中で別の子に
    飛んだり、選んだ子が消えたりしない）。選ばずに離れたら、元の名前に戻す。
+   **開いているあいだ欄は空にして、元の名前は薄い字で残す。**名前を選択した状態にするだけだと、
+   もう一度さわった拍子に選択が外れて「ホシノある」と続けて打ってしまう（2026-12-24）。
    索引が読めなければ何もしない——もとの datalist のまま動く。 */
 (function () {
   'use strict';
@@ -105,7 +107,8 @@
   }
 
   function attach(input, n) {
-    var uid = 'sp' + n, typing = false, moved = false, kept = '', shown = [], active = -1;
+    var uid = 'sp' + n, moved = false, kept = '', shown = [], active = -1;
+    var hint = input.placeholder;
     var host = input.closest('.panel') || input.parentNode;
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
     var pop = document.createElement('div');
@@ -144,7 +147,7 @@
       }
     }
     function draw() {
-      var q = typing ? input.value.trim() : '', html;
+      var q = input.value.trim(), html;
       shown = []; moved = false;
       if (q) {
         var hit = search(q).map(function (x) { return x.it; });
@@ -164,12 +167,15 @@
       pop.style.top = (a.bottom - h.top - host.clientTop + 6) + 'px';
       pop.style.left = '8px'; pop.style.right = '8px';
     }
-    function open() {
+    /** 開く。text は、閉じたあと欄に残ったまま打ち始めたときの文字（kept はそのまま使う） */
+    function open(text) {
       if (!pop.hidden) return;
-      kept = input.value; typing = false;
+      var typed = typeof text === 'string';
+      if (!typed) kept = input.value;
+      input.value = typed ? text : '';
+      if (kept) input.placeholder = kept;
       pop.hidden = false; input.setAttribute('aria-expanded', 'true');
       place(); draw();
-      try { input.select(); } catch (e) { /* 選べない型の欄では、そのまま */ }
       /* **スマホはキーボードで下半分が隠れる。**欄を上のバーのすぐ下まで送って、
          一覧の場所を空ける */
       if (window.matchMedia && matchMedia('(pointer: coarse)').matches) setTimeout(function () {
@@ -180,7 +186,8 @@
       }, 260);
     }
     function close() {
-      pop.hidden = true; pop.innerHTML = ''; shown = []; active = -1; typing = false;
+      pop.hidden = true; pop.innerHTML = ''; shown = []; active = -1;
+      kept = input.value; input.placeholder = hint;
       input.setAttribute('aria-expanded', 'false');
       input.removeAttribute('aria-activedescendant');
     }
@@ -188,35 +195,35 @@
       ['input', 'change'].forEach(function (t) { input.dispatchEvent(new Event(t, { bubbles: true })); });
     }
     function pick(it) {
-      input.value = it ? it.name : '';
-      if (it) remember(it.id);
+      input.value = it.name;
+      remember(it.id);
       close(); tell();
     }
-    /** 選ばずに離れたとき。空なら「選んでいない」に、1 人に決まるならその子に、あとは元の名前に戻す */
+    function cancel() { input.value = kept; close(); }
+    /** 選ばずに離れたとき。打った文字で 1 人に決まるならその子に、あとは元の名前に戻す */
     function leave() {
       if (pop.hidden) return;
-      if (!typing) { close(); return; }
-      var q = input.value.trim();
-      if (!q) { if (kept) pick(null); else close(); return; }
-      var r = search(q);
-      if (r.length === 1 || (r.length && r[0].r <= 1 && (r.length < 2 || r[1].r > r[0].r))) { pick(r[0].it); return; }
-      input.value = kept; close();
+      var q = input.value.trim(), r = q ? search(q) : [];
+      if (r.length === 1 || (r.length && r[0].r <= 1 && (r.length < 2 || r[1].r > r[0].r))) pick(r[0].it);
+      else cancel();
     }
 
-    input.addEventListener('focus', open);
-    input.addEventListener('click', open);
+    input.addEventListener('focus', function () { open(); });
+    input.addEventListener('click', function () { open(); });
     /* 本人が打ったぶん（isTrusted）はここで止める。ツールへ届くのは tell() のぶんだけ */
     input.addEventListener('input', function (e) {
       if (!e.isTrusted) return;
       e.stopImmediatePropagation();
-      if (pop.hidden) { var v = input.value; open(); input.value = v; try { input.setSelectionRange(v.length, v.length); } catch (x) { /* 同上 */ } }
-      typing = true; draw();
+      if (!pop.hidden) { draw(); return; }
+      // 決めたあと、欄に居るまま打ち始めた。**前の名前の続きに付いた文字だけ**を拾う
+      var v = input.value;
+      open(kept && v.indexOf(kept) === 0 ? v.slice(kept.length) : v);
     });
     input.addEventListener('change', function (e) { if (e.isTrusted) e.stopImmediatePropagation(); });
     input.addEventListener('keydown', function (e) {
       if (e.isComposing || e.keyCode === 229) return;        // 変換中の Enter と矢印は IME のもの
       if (e.key === 'Escape') {
-        if (!pop.hidden) { e.preventDefault(); input.value = kept; close(); }
+        if (!pop.hidden) { e.preventDefault(); cancel(); }
         return;
       }
       if (e.key === 'ArrowDown' && pop.hidden) { e.preventDefault(); open(); return; }

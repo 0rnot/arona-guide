@@ -23,6 +23,7 @@
 <meta name="twitter:image" content="https://arona-bot.com/images/og/matchup.jpg">
 <link rel="stylesheet" href="../../style.css?v=26">
 <link rel="stylesheet" href="../tool.css?v=19">
+<link rel="stylesheet" href="../stupick.css?v=1">
 <style>
   /* 倍率の表。**升に色を付けて、強い・弱いが一目で分かるように。** */
   .mx { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
@@ -305,7 +306,7 @@
         <div class="panel-h"><h2>生徒から引く</h2></div>
         <div class="field">
           <label for="i-student">生徒</label>
-          <input id="i-student" type="search" list="students" placeholder="名前で探す" autocomplete="off">
+          <input id="i-student" type="search" list="students" data-stupick placeholder="名前で探す" autocomplete="off">
           <datalist id="students"></datalist>
         </div>
         <div class="stucard none" id="stucard">
@@ -401,6 +402,8 @@
 
 <!-- **remember.js は data.js とツールの JS より先に。**あとだと、ツールが空のハッシュで組み上がる -->
 <script src="../remember.js?v=2"></script>
+<script src="../stu-index.js?v=1"></script>
+<script src="../stupick.js?v=2"></script>
 <script src="data.js"></script>
 <script>
 (function () {
