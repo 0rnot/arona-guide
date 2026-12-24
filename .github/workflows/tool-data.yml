@@ -31,7 +31,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # **いつも main の先頭から作る**（2026-12-24）。既定だと push された時点のコミットを取るので、
+      # 続けて push して待たされた 2 本目が古い土台から作り、scripts/schema-changes.md の
+      # rebase で衝突して赤くなった（run 51548868914）
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
