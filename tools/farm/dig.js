@@ -84,22 +84,29 @@
     return list.filter(function (r) { return Math.abs(r.r - top) < 1e-9; });
   }
 
+  /** 入場料ごとに 1 行。**目標の個数が入っているときは「全部で何枚か」を右に出す**
+      （2026-12-24。前は効率だけで、上の見出しが AP の 1 本なので、券なら 134 枚で
+      済む素材でも「1,673 周」しか読めなかった） */
   function drawTops(rs) {
-    var h = '';
+    var h = '', need = left(), n = 0;
     UNITS.forEach(function (u) {
       var ts = tied(rs, u.id), best = ts[0];
+      if (!best) return;
+      n++;
       var where = ts.map(function (r) { return stageLabel(r.s) + '｜' + stageSub(r.s); }).join('　／　');
-      h += '<div class="row"><span class="topline">' + esc(u.k) +
-        '<span class="subnote">' + (best ? esc(where) : 'ここでは出ません') + '</span></span>' +
-        '<span>' + (best ? '<b>' + per(best.r * u.n) + '</b> 個' : '—') + '</span></div>';
+      var eff = per(best.r * u.n) + ' 個', runs = Math.ceil(need / best.v);
+      h += '<div class="row"><span class="topline">' + esc(need ? u.nm + 'で' : u.k) +
+        '<span class="subnote">' + esc(where) + (need ? '<br>' + esc(u.k) + ' ' + eff : '') + '</span></span>' +
+        '<span>' + (need ? '<b>' + fmt(runs * best.c) + '</b> ' + u.u : '<b>' + eff + '</b>') + '</span></div>';
     });
     el('tops').innerHTML = h;
+    el('tops').closest('.panel').hidden = n < 2;      // 1 種類だけなら、上の見出しと同じ話
   }
 
   /** 見出しに出す 1 本。**AP と券は混ぜない。**
       `costOf` は券のステージだと常に 1 なので、全部まとめて効率順に並べると
       指名手配・交流会のステージが必ず上に来て、AP で回りたい人にいちばん要る
-      答えが隠れる。下の「入場料ごとの一番」と同じ物差しで、AP → 指名手配券 →
+      答えが隠れる。下の「AP と券、それぞれで掘ると」と同じ物差しで、AP → 指名手配券 →
       交流会チケットの順に、あるものを選ぶ（2026-08-31） */
   function headline(rs) {
     for (var i = 0; i < UNITS.length; i++) {
