@@ -23,6 +23,7 @@
 <meta name="twitter:image" content="https://arona-bot.com/images/og/student-cost.jpg">
 <link rel="stylesheet" href="../../style.css?v=26">
 <link rel="stylesheet" href="../tool.css?v=19">
+<link rel="stylesheet" href="../stupick.css?v=1">
 <style>
   /* ================================================================ 区画の外（生徒）と総額
      **2026-09-26 に student-cost・eleph・potential の 3 本を 1 本にまとめた。**
@@ -80,56 +81,81 @@
   @media (min-width: 900px) { .scbar { display: none !important; } }
   body.tour-on .scbar { display: none !important; }
 
-  /* 今 → 目標 の行。**左が項目、右に 2 つの選択** */
-  .goal { display: grid; grid-template-columns: 1fr 104px 18px 104px; gap: .5em;
-          align-items: center; padding: .42em 0; border-bottom: 1px solid var(--line); }
-  .goal:last-of-type { border-bottom: 0; }
-  .goal .nm { font-size: .9rem; }
-  .goal .nm small { display: block; color: var(--fg-mute); font-size: .72rem; line-height: 1.45; margin-top: .1em; }
-  .goal .ar { text-align: center; color: var(--fg-mute); font-size: .9rem; }
-  .goal input { width: 100%; padding: .4em .5em; font-size: .92rem; text-align: right; }
-  /* **矢印のぶんを空けておく。**padding のショートハンドで書くと
-     tool.css の padding-right: 2.4em を上書きして、値が矢印に重なる */
-  .goal select { width: 100%; padding: .4em 2.2em .4em .5em; font-size: .92rem; text-align: right; }
-  .goal.off { opacity: .45; }
-  .goal.off select { pointer-events: none; }
-  @media (max-width: 480px) {
-    .goal { grid-template-columns: 1fr 94px 14px 94px; gap: .3em; }
-    .goal .nm { font-size: .84rem; }
-  }
-  /* 装備の行は 1 マスに Tier と Lv を縦に 2 つ。**横に並べるとスマホで入らない** */
-  .goal .eqc { display: grid; gap: .25em; }
-  /* 深掘りツールへのリンク。**行ラベルの下に小さく。**主役は右の選択 */
-  .goal .nm .lk { display: flex; flex-wrap: wrap; gap: .1em .8em; margin-top: .2em; font-size: .72rem; }
-  .goal .nm .lk a { color: var(--accent-tx); text-decoration: none; }
-  .goal .nm .lk a::after { content: " →"; }
-  .goal .nm .lk a:hover { text-decoration: underline; }
-  .goal.off .lk { display: none; }
-  /* 固有武器の Lv の行。**1.5 倍になるパーツ 2 系統を 1 行で**（長い説明は丸の i） */
-  .goal .nm .hot { display: flex; flex-wrap: wrap; align-items: center; gap: .2em; margin-top: .2em;
-                   font-size: .72rem; color: var(--accent-tx); }
-  .goal .nm .hot img { width: 18px; height: 18px; }
+  /* 今 → 目標 の表（cost.js の table()）。**列が項目、上の段が今、下の段が目標。**
+     上げるところ（目標 > 今）だけ色が付く */
+  .gm { display: grid; grid-template-columns: 2.5em repeat(var(--n), minmax(0, 1fr)); gap: 5px 6px; align-items: center; }
+  .gm.one { grid-template-columns: 2.5em 8em; }
+  .gm .h { font-size: .74rem; font-weight: 700; color: var(--fg-mute); text-align: center; line-height: 1.35;
+           white-space: nowrap; }
+  .gm .h img { display: block; width: 28px; height: 28px; margin: 0 auto 1px; }
+  .gm .l { font-size: .78rem; font-weight: 700; color: var(--fg-mute); }
+  .gm .no { text-align: center; color: var(--fg-mute); opacity: .6; }
+  /* **矢印は消す。**62px のマスに 2.4em の余白を取ると、数字が入らない */
+  .gm select, .gm input { width: 100%; min-width: 0; padding: .3em 0; text-align: center; text-align-last: center;
+                          background-image: none; font-size: 1rem; -moz-appearance: textfield; }
+  .gm input::-webkit-outer-spin-button, .gm input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .gm .up { border-color: var(--accent); font-weight: 800;
+            background-color: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+  .gm .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .gm .two select, .gm .two input { border-radius: 8px; }
+  .gsec { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+          margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .gsec h3 { margin: 0; font-size: .84rem; font-weight: 800; }
+  .gsec h3 small { font-weight: 500; color: var(--fg-mute); margin-left: .5em; font-size: .74rem; }
+  .gsec a { font-size: .76rem; color: var(--accent-tx); text-decoration: none; white-space: nowrap; }
+  .gsec a::after { content: " →"; }
+  .gsec a:hover { text-decoration: underline; }
+  .gsec.inc { align-items: center; margin-bottom: 0; }
+  .gwait { margin: 12px 0 0; font-size: .82rem; color: var(--fg-mute); }
 
+  /* 答えの札。**0 のもの（装備を上げない、など）は出さない**ので、枚数で並びを変える */
+  #ans[data-n="1"] > .stat:not(.hero) { grid-column: 1 / -1; }
+  #ans[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #ans .k img { width: 20px; height: 20px; }
+  #ans .xp { display: block; white-space: nowrap; }
+  #ans[data-n="1"] .xp { display: inline; margin-left: .8em; }
+  #ans .sub .hot { display: flex; flex-wrap: wrap; align-items: center; gap: .2em; margin-top: .2em; color: var(--accent-tx); }
+  #ans .hot img { width: 18px; height: 18px; }
+  @media (max-width: 480px) { #ans[data-n="3"] .stat { padding: 9px 9px; } #ans[data-n="3"] .stat:not(.hero) .v { font-size: 1.1rem; }
+                              #ans[data-n="3"] .stat:not(.hero) .sub { font-size: .66rem; } }
 
-  /* 素材の一覧 */
-  .mats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-  .mat { display: grid; grid-template-columns: 44px 1fr; gap: .55em; align-items: center;
-         padding: 8px 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg-sub); }
-  .mat img { width: 44px; height: 44px; border-radius: 8px; background: var(--card); }
+  /* 要る素材。**オーパーツ・ノート・BD は 1 系統 1 段**で、枠の色は ../farm/ と同じ段の色 */
+  .rar-N   { --rar: rgb(189, 197, 208); }
+  .rar-R   { --rar: rgb(144, 186, 236); }
+  .rar-SR  { --rar: rgb(214, 173, 129); }
+  .rar-SSR { --rar: rgb(168, 138, 236); }
+  .mrow { padding: 7px 0; border-top: 1px solid var(--line); }
+  .mrow:first-child { border-top: 0; padding-top: 0; }
+  .ml { display: block; font-size: .78rem; font-weight: 700; margin: 0 0 5px; }
+  .m4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .mt { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 4px 6px 4px 4px; border-radius: 10px;
+        border: 1px solid var(--line); border-left: 4px solid var(--rar, var(--line)); background: var(--bg-sub);
+        color: var(--fg); text-decoration: none; }
+  .mt .im { position: relative; flex: none; width: 34px; height: 34px; }
+  .mt img { width: 34px; height: 34px; display: block; }
+  .mt .im i { position: absolute; right: -3px; bottom: -3px; font-style: normal; font-size: .62rem; font-weight: 800;
+              line-height: 1; padding: 2px 3px; border-radius: 5px; background: var(--card); color: var(--fg-mute); }
+  .mt b { font-size: .98rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  /* 設計図は T2〜T10 の 9 段。**5 つずつなら 2 行に収まる** */
+  .m4.eq { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .m4.eq .mt { gap: 3px; padding: 4px 1px 4px 3px; }
+  .m4.eq .im, .m4.eq .im img { width: 28px; height: 28px; }
+  a.mt:hover, a.mat:hover { border-color: var(--accent); }
+  .mats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0 0 10px; }
+  .mat { display: grid; grid-template-columns: 36px 1fr; gap: .55em; align-items: center; padding: 7px 8px;
+         border: 1px solid var(--line); border-radius: 11px; background: var(--bg-sub); color: var(--fg); text-decoration: none; }
+  .mat img { width: 36px; height: 36px; border-radius: 8px; }
   .mat .tx { min-width: 0; }
-  .mat .nm { display: block; font-size: .74rem; line-height: 1.35; color: var(--fg-mute);
-             word-break: auto-phrase; }
-  .mat .ct { display: block; font-weight: 800; font-size: 1.05rem; line-height: 1.2;
-             margin-top: .1em; font-variant-numeric: tabular-nums; }
+  .mat .nm { display: block; font-size: .74rem; line-height: 1.35; color: var(--fg-mute); word-break: auto-phrase; }
+  .mat .ct { display: block; font-weight: 800; font-size: 1.05rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
   .mat.stone { background: color-mix(in srgb, var(--accent) 12%, var(--bg-sub)); }
-  @media (max-width: 460px) { .mats { grid-template-columns: 1fr 1fr; gap: 8px; }
-                              .mat { grid-template-columns: 36px 1fr; padding: 7px 8px; }
-                              .mat img { width: 36px; height: 36px; } }
+  @media (min-width: 1180px) { .mrow { display: grid; grid-template-columns: 7.6em minmax(0, 1fr); gap: 10px; align-items: center; }
+                              .ml { margin: 0; line-height: 1.4; word-break: auto-phrase; } }
 
-  /* 要る素材の見出し（神名文字・オーパーツ…）。**同じ系統は段の順に並ぶ** */
-  .mh { font-size: .86rem; font-weight: 800; margin: 18px 0 8px; display: flex; align-items: baseline; gap: .6em; }
-  .mh:first-child { margin-top: 0; }
-  .mh small { font-size: .74rem; font-weight: 500; color: var(--fg-mute); }
+  /* **答えを、決めたすぐ下へ**（スマホ）。レポートの手持ちは入力なので、いちばん下 */
+  @media (max-width: 899px) {
+    #p-goal { order: 1; } #ans { order: 2; margin: 0; } #p-mat { order: 3; } #p-led { order: 4; } #p-rep { order: 5; }
+  }
 
   /* 手持ちのレポート 4 欄。**2026-09-26 まで「1 種類だけで埋めた枚数」の札だった** */
   /* **1 列。**右の段は 2 列にすると 1200px でも名前が折れる（2026-09-26 に撮って見た） */
@@ -145,10 +171,10 @@
   .repsay.short b { color: var(--accent-tx); }
 
   .stunote b { color: var(--fg); }
-  /* 潜在解放を総額に足す行。**選択 2 つの代わりにチェック 1 つ** */
-  .goal.inc { grid-template-columns: 1fr auto; }
-  .incbox { display: flex; align-items: center; gap: .35em; font-size: .86rem; white-space: nowrap; }
-  .incbox input { width: auto; }
+  /* 潜在解放を総額に足す行 */
+  .incbox { display: flex; flex-wrap: wrap; align-items: center; gap: .1em .4em; font-size: .84rem; font-weight: 700; cursor: pointer; }
+  .incbox small { font-weight: 500; color: var(--fg-mute); font-size: .74rem; }
+  .incbox input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
 
   /* ================================================================ 星上げ（元の tools/eleph/） */
   /* 星の並び。**押した数がそのまま目標。** */
@@ -412,8 +438,8 @@
       <div class="stucard none" id="stucard">
         <div class="stuimg" id="stu-img"><span class="ph"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.3-8 5.2V21h16v-1.8c0-2.9-3.6-5.2-8-5.2z" fill="currentColor"/></svg></span></div>
         <div>
-          <h2 class="stulb"><label for="i-student">だれを育てますか</label><button type="button" class="qm" data-hint="生徒は 1 回選べば、総額・星上げ・潜在解放の 3 つの区画で同じ子を使います。名前の一部を打つと候補が出ます。"></button></h2>
-          <input id="i-student" type="search" list="students" placeholder="生徒の名前で探す" autocomplete="off">
+          <h2 class="stulb"><label for="i-student">だれを育てますか</label><button type="button" class="qm" data-hint="生徒は 1 回選べば、総額・星上げ・潜在解放の 3 つの区画で同じ子を使います。ひらがなや通称、名字でも探せます。"></button></h2>
+          <input id="i-student" type="search" list="students" data-stupick placeholder="生徒の名前で探す" autocomplete="off">
           <datalist id="students"></datalist>
           <p class="stuname vh" id="stu-name" aria-live="polite">まだ誰も選んでいません</p>
           <p class="stunote" id="stu-note">選ぶまではレベルのぶんだけ数えています。</p>
@@ -424,66 +450,57 @@
 
     <!-- ================================================================ 総額 -->
     <div class="tpane" id="sec-total" data-p="total" role="tabpanel" aria-labelledby="tb-sec-total" tabindex="0">
-    <div class="tcols lean" style="margin-top:12px">
+    <div class="tcols unwrap" style="margin-top:12px">
       <div class="tcol">
-        <div class="panel">
-          <div class="panel-h"><h2>どこまで育てますか</h2><button type="button" class="qm" data-hint="左が今、右が目標です。上げないところは同じ数字のままにしてください。スキルの ◎ が付いた Lv は、そこで効果の伸びが大きくなるところです。装備は Tier が上がると Lv1 に戻るので、途中の Tier は上限 Lv まで上げる経験値を足しています（強化珠の計算機と同じ数え方）。T1 の装備そのものは数えていません。"></button></div>
-          <div class="seg" id="preset" role="group" aria-label="よくある目標" style="margin:4px 0 6px">
+        <div class="panel" id="p-goal">
+          <div class="panel-h"><h2>どこまで育てますか</h2><button type="button" class="qm" data-hint="上の段が今、下の段が目標です。スキルの効果が大きく伸びるのは、EX が Lv3 と Lv5、ほかの 3 つは Lv4・Lv7・Lv10。固有武器は★5 で手に入るので、上げると星も★5 になります。装備は Tier が上がると Lv1 に戻るため、途中の Tier を上限 Lv まで上げる経験値も足しています。T1 の装備そのものは数えていません。"></button></div>
+          <div class="seg" id="preset" role="group" aria-label="よくある目標" style="margin:4px 0 12px">
             <button type="button" data-p="all" aria-pressed="false" aria-label="ぜんぶ最大まで">ぜんぶ最大</button>
-            <button type="button" data-p="mid" aria-pressed="false" aria-label="キリのいい Lv まで">キリのいい Lv</button>
-            <button type="button" data-p="none" aria-pressed="false">今のまま</button>
+            <button type="button" data-p="mid" aria-pressed="false" aria-label="レベル 90、EX スキル 5、ほかのスキル 7">スキル 5777</button>
+            <button type="button" data-p="none" aria-pressed="false">クリア</button>
           </div>
           <div id="goals"></div>
         </div>
-      </div>
 
-      <div class="tcol">
-        <div class="stats c4 hero2">
-          <div class="stat hero">
-            <div class="k"><img class="ico" src="../img/currency_icon_gold.webp" alt="" width="18" height="18" loading="lazy"> クレジット</div>
-            <div class="v" id="o-credit">—</div>
-            <div class="sub" id="o-credit-sub"></div>
-          </div>
-          <div class="stat">
-            <div class="k">必要な経験値</div>
-            <div class="v" id="o-exp">—</div>
-            <div class="sub" id="o-exp-sub"></div>
-          </div>
-          <div class="stat">
-            <div class="k">装備の経験値</div>
-            <div class="v" id="o-eqexp">—</div>
-            <div class="sub" id="o-eqexp-sub"></div>
-          </div>
-          <div class="stat">
-            <div class="k">固有武器の経験値</div>
-            <div class="v" id="o-wpexp">—</div>
-            <div class="sub" id="o-wpexp-sub"></div>
-          </div>
-          <div class="stat">
-            <div class="k">要る素材</div>
-            <div class="v" id="o-mat">—</div>
-            <div class="sub" id="o-mat-sub"></div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-h"><h2>クレジットの内訳</h2></div>
-          <div class="ledger" id="ledger"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-h"><h2>レポート</h2></div>
-          <p class="lead">手持ちの枚数を入れると、上の経験値に足りるかが出ます。</p>
+        <div class="panel" id="p-rep">
+          <div class="panel-h"><h2>レポートの手持ち</h2></div>
           <div class="repbox" id="reps"></div>
           <p class="repsay" id="rep-say" role="status"></p>
         </div>
       </div>
 
-      <div class="tfull">
-        <div class="panel">
-          <div class="panel-h"><h2>要る素材</h2></div>
-          <p class="lead" id="mat-lead">生徒と目標を決めると、必要な個数がここに並びます。</p>
+      <div class="tcol">
+        <div class="stats c4 hero2" id="ans">
+          <div class="stat hero">
+            <div class="k"><img class="ico" src="../img/currency_icon_gold.webp" alt="" width="18" height="18" loading="lazy"> クレジット</div>
+            <div class="v" id="o-credit">—</div>
+            <div class="sub" id="o-credit-sub"></div>
+          </div>
+          <div class="stat" id="c-exp">
+            <div class="k"><img class="ico" src="../img/item_icon_expitem_3.webp" alt="" width="20" height="20"> レポート</div>
+            <div class="v" id="o-exp">—</div>
+            <div class="sub" id="o-exp-sub"></div>
+          </div>
+          <div class="stat" id="c-eqexp">
+            <div class="k"><img class="ico" src="../img/equipment_icon_exp_3.webp" alt="" width="20" height="20"> 強化珠</div>
+            <div class="v" id="o-eqexp">—</div>
+            <div class="sub" id="o-eqexp-sub"></div>
+          </div>
+          <div class="stat" id="c-wpexp">
+            <div class="k"><img class="ico" src="../img/equipment_icon_weaponexpgrowthz_3.webp" alt="" width="20" height="20"> 武器パーツ</div>
+            <div class="v" id="o-wpexp">—</div>
+            <div class="sub" id="o-wpexp-sub"></div>
+          </div>
+        </div>
+
+        <div class="panel" id="p-mat">
+          <div class="panel-h"><h2>要る素材</h2><span class="hsub" id="mat-lead"></span></div>
           <div id="mats"></div>
+        </div>
+
+        <div class="panel" id="p-led">
+          <div class="panel-h"><h2>クレジットの内訳</h2></div>
+          <div class="ledger" id="ledger"></div>
         </div>
       </div>
     </div>
@@ -660,7 +677,7 @@
           <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> の <code>data/jp/students.min.json</code></b>
           （<code>SkillExMaterial</code> / <code>SkillMaterial</code> / <code>Gear.TierUpMaterial</code>）から読んでいます。</p>
         <p>ノーマル・パッシブ・サブの 3 つは<b>どれも枠 2 の同じ表を使います</b>。ゲームの中でも、この 3 つは同じ素材と同じクレジットで上がります。</p>
-        <p><b>スキルの ◎ と「キリのいい Lv まで」はデータではなく攻略サイトの記載です。</b><a href="https://bluearchive.wikiru.jp/?%E3%82%B9%E3%82%AD%E3%83%AB" target="_blank" rel="noopener">ブルアカ Wiki「スキル」</a>に「EXスキルはLv3とLv5になった際に数値が大きく伸びる」「EX以外のスキルはLv4、Lv7、Lv10になった際に数値が大きく伸びる」「最大まで育成する余裕がない場合は数値が大きく上がるキリのいいLvを目指すと効率がいい」とあります。<a href="https://game8.jp/blue-archive/641784" target="_blank" rel="noopener">ゲームエイト「スキル上げのおすすめキャラ」</a>にも「EXはレベル3と5、その他のノーマル・パッシブ・サブスキルはレベル4・7・10に到達した際に、スキルの倍率が大きく上がります」とあり、2 サイトで一致します（2026 年 8 月 31 日に確認）。ボタンはこれに沿って <b>Lv90・EX Lv5・ほかのスキル Lv7</b> を入れます。
+        <p><b>「スキル 5777」（EX が Lv5、ほかの 3 つが Lv7）の区切りは、データではなく攻略サイトの記載です。</b><a href="https://bluearchive.wikiru.jp/?%E3%82%B9%E3%82%AD%E3%83%AB" target="_blank" rel="noopener">ブルアカ Wiki「スキル」</a>に「EXスキルはLv3とLv5になった際に数値が大きく伸びる」「EX以外のスキルはLv4、Lv7、Lv10になった際に数値が大きく伸びる」「最大まで育成する余裕がない場合は数値が大きく上がるキリのいいLvを目指すと効率がいい」とあります。<a href="https://game8.jp/blue-archive/641784" target="_blank" rel="noopener">ゲームエイト「スキル上げのおすすめキャラ」</a>にも「EXはレベル3と5、その他のノーマル・パッシブ・サブスキルはレベル4・7・10に到達した際に、スキルの倍率が大きく上がります」とあり、2 サイトで一致します（2026 年 8 月 31 日に確認）。ボタンはこれに沿って <b>Lv90・EX Lv5・ほかのスキル Lv7</b> を入れます。
           Lv10 まで行かないのは、その 1 段だけで<b>秘伝ノート 1 冊と 400 万クレジット</b>が要るからです。<b>どの生徒でもこれが正解、という話ではありません。</b>手で書き換えてください。</p>
         <p><b>固有武器は★4 までです。</b><code>Excel/CharacterWeaponExcelTable.json</code> の <code>Unlock</code> は 224 本すべて
           <code>[true, true, true, false, false]</code> で★3 に見えますが、<b>こちらは止まっている写しです。</b>
@@ -800,9 +817,9 @@
 
 <script>window.TOUR = {"key": "student-cost-2", "steps": [
   {"sel": "#sec-tabs", "t": "3 つの区画に分けています", "d": "総額: 1 人を育てきるクレジットと素材。星上げ: 神名文字とカケラ。潜在解放: オーパーツと応用 WB。入力はこの端末に残ります。"},
-  {"sel": "#i-student", "t": "生徒は 1 回選ぶだけです", "d": "ここで選んだ子を、3 つの区画すべてで使います。"},
-  {"sel": "#goals", "pre": ["#tb-sec-total"], "t": "どこまで育てるかを決めます", "d": "レベル・スキル・星・固有武器・装備・愛用品を別々に決められます。潜在解放のぶんも足せます。"},
-  {"sel": "#mats", "pre": ["#tb-sec-total"], "t": "要る素材が並びます", "d": "オーパーツ・技術ノート・戦術教育 BD が段ごとに出ます。持て余している素材から逆に引きたいときは「素材の逆引き」の「誰が使う」へ。"},
+  {"sel": "#i-student", "t": "生徒は 1 回選ぶだけです", "d": "押すと顔が並びます。ここで選んだ子を、3 つの区画すべてで使います。"},
+  {"sel": "#goals", "pre": ["#tb-sec-total"], "t": "どこまで育てるかを決めます", "d": "上の段が今、下の段が目標です。よくある目標はボタンでまとめて入ります。"},
+  {"sel": "#mats", "pre": ["#tb-sec-total"], "t": "要る素材が並びます", "d": "左から下の段、右ほど上の段です。押すと、その素材が落ちるステージが個数つきで開きます。"},
   {"sel": "#e-from-stars", "pre": ["#tb-sec-star"], "t": "星上げ: 今の段と目標を押します", "d": "上の列が今、下の列が目標です。★5 のあとは固有2・固有3・固有4 と続きます。"},
   {"sel": "#e-i-bought", "pre": ["#tb-sec-star"], "t": "買った数を入れると値段が合います", "d": "カケラの値段は、その子の文字を今までに買った数で上がっていきます。ショップの画面で見られます。"},
   {"sel": "#p-potsteps", "pre": ["#tb-sec-pot"], "t": "潜在解放: 枠ごとに今と目標を入れます", "d": "最大 HP・攻撃力・治癒力の 3 つが別々に上がります。使わない枠には印が付きます。"},
@@ -838,6 +855,14 @@
   try {
     var KEY = 'arona-state-' + location.pathname;
     var mine = localStorage.getItem(KEY) || '';
+    /* 3) 2026-12-24 までの既定（Lv1 → 90 だけ）のまま覚えているなら、その目標を忘れる。
+          **生徒を選んでも「要る素材」が空**だった形で、次からは「スキル 5777」で始まる。
+          Lv だけを選んだ人のものまで消さないよう、読み替えるのは 1 回きり */
+    if (!localStorage.getItem('arona-sc-goal')) {
+      localStorage.setItem('arona-sc-goal', '1');
+      var dull = /(^#|&)t=1\.90\|1\.1\|1\.1\|1\.1\|1\.1\|(\d)\.\2\|1\.1\|1\.1\|1\.1\.1\.1\|1\.1\.1\.1\|1\.1\.1\.1\|0\.0\.0\.0\|1\.1(?=&|$)/;
+      if (dull.test(dec(mine))) { mine = dec(mine).replace(dull, '$1').replace(/&&/, '&').replace(/#&/, '#'); localStorage.setItem(KEY, mine); }
+    }
     if (mine.indexOf('=') >= 0) return;
     var base = location.pathname.replace(/student-cost\/(index\.html)?$/, '');
     var el = localStorage.getItem('arona-state-' + base + 'eleph/') || '';
@@ -889,6 +914,8 @@
 </footer>
 <!-- 数字は data.js（scripts/build-tool-data.py の build_student_cost）・data-eleph.js（build_eleph）・
      data-pot.js（build_potential） -->
+<script src="../stu-index.js?v=1"></script>
+<script src="../stupick.js?v=2"></script>
 <script src="data.js?v=3"></script>
 <script src="data-eleph.js?v=1"></script>
 <script src="data-pot.js?v=1"></script>
@@ -922,7 +949,7 @@
   };
 })();
 </script>
-<script src="cost.js?v=5"></script>
+<script src="cost.js?v=6"></script>
 <script src="star.js?v=1"></script>
 <script src="pot.js?v=2"></script>
 <script>
@@ -1093,7 +1120,7 @@
      押すと札まで送る。数字は札に出ている文字をそのまま写す（計算はしない）。
      潜在解放は札が入力のすぐ下にあるので出さない */
   var BAR = {
-    total: { at: 'o-credit', items: [['クレジット', 'o-credit'], ['経験値', 'o-exp']] },
+    total: { at: 'o-credit', items: [['クレジット', 'o-credit'], ['レポート', 'o-exp']] },
     star: { at: 'e-o-eleph', items: [['要る神名文字', 'e-o-eleph'], ['カケラで買うと', 'e-o-shard']] }
   };
   var scbar = el('scbar'), barTick = 0;

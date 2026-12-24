@@ -26,17 +26,19 @@
   /* ------------------------------------------------------------ 育てるところ
 
      min / max は「その項目が取りうる値」。step は段の配列で、
-     値 v から v+1 へ上がるのに使うのが step[v - min]。 */
+     値 v から v+1 へ上がるのに使うのが step[v - min]。`h` は表の見出し。 */
   var ROWS = [
-    { k: 'lv',  nm: 'レベル',        sub: 'Lv1 〜 Lv' + LVMAX,             min: 1, max: LVMAX },
-    { k: 'ex',  nm: 'EX スキル',      sub: '戦術教育 BD で上げるところ',     min: 1, slot: 'ex' },
-    { k: 'sk1', nm: 'ノーマルスキル', sub: '技術ノート。Lv10 は秘伝ノート',  min: 1, slot: 'sk' },
-    { k: 'sk2', nm: 'パッシブスキル', sub: 'ノーマルと同じ表',               min: 1, slot: 'sk' },
-    { k: 'sk3', nm: 'サブスキル',     sub: 'ノーマルと同じ表',               min: 1, slot: 'sk' },
-    { k: 'tr',  nm: '星（神秘開放）',  sub: 'その子の初期★から★5 まで',      min: 1, slot: 'tr', star: true },
-    { k: 'wp',  nm: '固有武器',       sub: '生徒の★5 で手に入り、★—',       min: 1, slot: 'wp', weapon: true },
-    { k: 'gr',  nm: '愛用品',         sub: 'T1 で手に入り、T—',              min: 1, slot: 'gr', gear: true }
+    { k: 'lv',  nm: 'レベル',         h: 'Lv',       min: 1, max: LVMAX },
+    { k: 'ex',  nm: 'EX スキル',      h: 'EX',       min: 1, slot: 'ex' },
+    { k: 'sk1', nm: 'ノーマルスキル', h: 'ノーマル', min: 1, slot: 'sk' },
+    { k: 'sk2', nm: 'パッシブスキル', h: 'パッシブ', min: 1, slot: 'sk' },
+    { k: 'sk3', nm: 'サブスキル',     h: 'サブ',     min: 1, slot: 'sk' },
+    { k: 'tr',  nm: '星（神秘開放）', h: '星',       min: 1, slot: 'tr', star: true },
+    { k: 'wp',  nm: '固有武器',       h: '固有武器', min: 1, slot: 'wp', weapon: true },
+    { k: 'gr',  nm: '愛用品',         h: '愛用品',   min: 1, slot: 'gr', gear: true }
   ];
+  var ROW = {};
+  ROWS.forEach(function (r) { ROW[r.k] = r; });
 
   var state = {};                  // state[k] = { f: 今, t: 目標 }
   ROWS.forEach(function (r) { state[r.k] = { f: r.min, t: r.min }; });
@@ -107,9 +109,6 @@
   function wHot() {
     return (student && student.wt && WX.bonus[student.wt]) || [];
   }
-  function wHotText() {
-    return wHot().map(function (k) { return WX.ja[k]; }).join('と') + 'が 1.5 倍';
-  }
 
   /* 手持ちのレポート。**初級・中級・上級・最上級の順**（C.rep は経験値の小さい順） */
   var own = [0, 0, 0, 0];
@@ -145,137 +144,120 @@
     return BASE + n;
   }
 
-  /* 効果の伸びが大きくなる Lv。**データではなく攻略サイトの記載**
-     （ブルアカ Wiki「スキル」: EX は Lv3・Lv5、それ以外は Lv4・Lv7・Lv10）。
-     選択肢に ◎ を付けて、どこで止めると得かが見えるようにしている。 */
-  var JUMP = { ex: [3, 5], sk: [4, 7, 10] };
+  /** 表示用の値 */
+  function opt(v, r) { return (r.star || r.weapon ? '★' : r.gear ? 'T' : 'Lv') + v; }
 
-  /** 表示用の値。mark を立てたときだけ ◎ を付ける（選択肢の中でだけ使う）。 */
-  function opt(v, r, mark) {
-    if (r.star || r.weapon) return '★' + v;
-    if (r.gear) return 'T' + v;
-    var j = mark && JUMP[r.slot];
-    return 'Lv' + v + (j && j.indexOf(v) >= 0 ? ' ◎' : '');
-  }
+  /* ------------------------------------------------------------ 目標の表
 
-  /* 行から深掘りツールへ。**同じ生徒・同じ今/目標のまま飛ぶ**（Q1-1）。
-     ハッシュの形は相手の shareUrl() と fromHash() に合わせてある。
-       星上げ       同じページの「星上げ」の区画（`data-star="今.目標"`。段 1〜5 が★1〜★5）。
-                    2026-09-26 まで ../eleph/#生徒id|今|目標 へ飛んでいた。押したときの動きは index.html
-       （固有武器の計算機は 2026-09-26 に廃止。Lv はこのページの「固有武器の Lv」行で数える）
-       装備の強化珠 ../equipment/#pane=level&lv=T.Lv.T.Lv.1   （装備の計算機の「強化珠」の区画。
-                    2026-09-26 に equip-level をまとめた。元の #T.Lv.T.Lv.1 と同じ中身を lv= に入れる）
-       装備の設計図 ../equipment/#pane=farm           （在庫の eq= は渡さない。渡すと向こうに
-                    覚えている在庫を 0 で上書きしてしまう。pane=farm は区画を開くためだけ） */
-  function link(href, text) {
-    return '<a href="' + href + '">' + text + '</a>';
-  }
-  function rowLinks(r) {
-    if (!student) return '';
-    var st = state[r.k];
-    if (r.star) return '<a href="#pane=star" data-star="' + st.f + '.' + st.t + '">星上げの区画</a>';
-    return '';
-  }
+     **列が項目、上の段が今、下の段が目標。**2026-12-24 まで 1 項目 1 行の 14 行で、
+     スマホでは答えまで画面 2 枚ぶん降りていた。
 
-  /** 固有武器の Lv の行。**★の行のすぐ下。**上限は★の行で決まる */
-  function wlRow(ok) {
-    wlNorm();
-    var dis = ok ? '' : ' disabled';
-    var sel = function (w, a, b) {
-      var s = '<select data-wl="' + w + '" aria-label="固有武器の' + (w === 'f' ? '今' : '目標') + 'の Lv"' + dis + '>';
-      for (var v = a; v <= b; v++) s += '<option value="' + v + '"' + (wl[w] === v ? ' selected' : '') + '>Lv' + v + '</option>';
-      return s + '</select>';
-    };
-    var sub = ok ? '★' + state.wp.t + ' なら Lv' + wcap(state.wp.t) + ' まで'
-                 : (student ? 'この子には固有武器がありません' : '先に生徒を選んでください');
-    var hot = '';
-    if (ok && wHot().length) {
-      hot = '<span class="hot">' + wHot().map(function (k) {
-          return '<img src="../img/' + WX.top[k].i + '.webp" alt="" width="18" height="18" loading="lazy">';
-        }).join('') + wHotText() +
-        '<button type="button" class="qm" data-hint="武器パーツは 4 系統（' + WX.order.map(function (k) { return WX.ja[k]; }).join('・') +
-        '）あり、武器種に合う系統だけ経験値が 1.5 倍になります。' + student.n + 'の武器種は ' + student.wt + '。' +
-        WX.ja.Z + 'はどの武器種でも 1.5 倍です。1 個の経験値は 4 系統とも 10／50／200／1,000（1.5 倍の前）。"></button></span>';
+     組み立て（build）は生徒が変わったときだけで、値の書き換えは paint()。
+     **触るたびに組み直すと、次に押そうとしたマスが消える**（数字の欄は、別のマスを
+     押した瞬間に change が来る） */
+
+  /** 1 マス。key は「項目.f（今）/ 項目.t（目標）」。Lv だけは打ち込める欄にする（90 段もある） */
+  function ctl(key, label, num) {
+    return num
+      ? '<input type="number" inputmode="numeric" step="1" data-c="' + key + '" aria-label="' + label + '">'
+      : '<select data-c="' + key + '" aria-label="' + label + '"></select>';
+  }
+  /** そのマスが取れる範囲と、今の値。`up` は「ここを上げる」の色 */
+  function spec(key) {
+    var q = key.split('.'), a = q[0], w = q[1];
+    if (a === 'wl') {
+      return { a: 1, b: wcap(w === 'f' ? state.wp.f : state.wp.t), v: wl[w], pre: '', up: w === 't' && wl.t > wl.f };
     }
-    return '<div class="goal wl' + (ok ? '' : ' off') + '">' +
-      '<span class="nm">固有武器の Lv<small>' + sub + '</small>' + hot + '</span>' +
-      sel('f', 1, wcap(state.wp.f)) + '<span class="ar">→</span>' + sel('t', wl.f, wcap(state.wp.t)) + '</div>';
+    if (a === 'e0' || a === 'e1' || a === 'e2') {
+      var e = eqs[+a.charAt(1)], tier = w.charAt(0) === 't', tgt = w.charAt(1) === '1';
+      var more = e.t1 > e.t0 || (e.t1 === e.t0 && e.l1 > e.l0);
+      return { a: 1, b: tier ? EQMAX : eqMaxLv(tgt ? e.t1 : e.t0), v: e[w], pre: tier ? 'T' : '', up: tgt && more };
+    }
+    var r = ROW[a], st = state[a];
+    return { a: lo(r), b: hi(r), v: st[w], pre: r.star || r.weapon ? '★' : r.gear ? 'T' : '',
+             up: w === 't' && st.t > st.f };
   }
-
-  function drawGoals() {
-    var h = '';
+  /** 今と目標が取れる範囲を外れていたら収める */
+  function clamp() {
     ROWS.forEach(function (r) {
-      var ok = avail(r), a = lo(r), b = hi(r);
-      var st = state[r.k];
+      var a = lo(r), b = hi(r), st = state[r.k];
       st.f = Math.min(Math.max(st.f, a), b);
       st.t = Math.min(Math.max(st.t, st.f), b);
-      var sel = function (which) {
-        var s = '<select data-k="' + r.k + '" data-w="' + which + '"' + (ok ? '' : ' disabled') + '>';
-        for (var v = a; v <= b; v++) {
-          s += '<option value="' + v + '"' + (st[which] === v ? ' selected' : '') + '>' + opt(v, r, true) + '</option>';
-        }
-        return s + '</select>';
-      };
-      /* **上限はデータから書く。**「★3 まで上がる」と手で書いていたころ、
-         日本が★4 になっても文だけ残って気づけなかった（2026-08-31 の先生の
-         指摘）。段の数から出せば、データが増えた日に勝手に追いつく */
-      var sub = r.sub;
-      if (r.weapon || r.gear) {
-        sub = (r.weapon ? '生徒の★5 で手に入り、★' : 'T1 で手に入り、T') + b + ' まで上がる';
-      }
-      if (!ok) {
-        sub = !student ? '先に生徒を選んでください'
-            : (r.weapon ? 'この子には固有武器がありません'
-            : r.gear ? 'この子には愛用品がありません' : 'この子には段がありません');
-      }
-      var lk = ok ? rowLinks(r) : '';
-      h += '<div class="goal' + (ok ? '' : ' off') + '">' +
-        '<span class="nm">' + r.nm + '<small>' + sub + '</small>' +
-        (lk ? '<span class="lk">' + lk + '</span>' : '') + '</span>' +
-        sel('f') + '<span class="ar">→</span>' + sel('t') + '</div>';
-      if (r.weapon) h += wlRow(ok);
     });
-
-    // 装備 3 部位。**1 マスに Tier と Lv を縦に 2 つ**（横に並べるとスマホで入らない）
+    wlNorm();
+    eqs.forEach(eqNorm);
+  }
+  function options(x) {
+    var o = '';
+    for (var v = x.a; v <= x.b; v++) o += '<option value="' + v + '">' + x.pre + v + '</option>';
+    return o;
+  }
+  function paint() {
+    clamp();
+    [].forEach.call(el('goals').querySelectorAll('[data-c]'), function (x) {
+      var c = spec(x.dataset.c), sig = c.pre + c.a + '-' + c.b;
+      if (x.dataset.sig !== sig) {
+        if (x.tagName === 'SELECT') x.innerHTML = options(c); else { x.min = c.a; x.max = c.b; }
+        x.dataset.sig = sig;
+      }
+      if (x !== typing) x.value = c.v;
+      x.classList.toggle('up', !!c.up);
+    });
+    // 装備の絵は**目標の Tier**のもの
     eqs.forEach(function (e, i) {
-      var cat = student ? student.eq[i] : null;
-      eqNorm(e);
-      var dis = cat ? '' : ' disabled';
-      var opts = function (a, b, cur, pre) {
-        var o = '';
-        for (var v = a; v <= b; v++) o += '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + pre + v + '</option>';
-        return o;
-      };
-      var side = function (w) {
-        var t = w === 'f' ? e.t0 : e.t1, l = w === 'f' ? e.l0 : e.l1;
-        var ta = w === 'f' ? 1 : e.t0, la = (w === 't' && e.t1 === e.t0) ? e.l0 : 1;
-        return '<span class="eqc">' +
-          '<select data-e="' + i + '" data-w="' + (w === 'f' ? 't0' : 't1') + '" aria-label="' +
-            (w === 'f' ? '今' : '目標') + 'の Tier"' + dis + '>' + opts(ta, EQMAX, t, 'T') + '</select>' +
-          '<select data-e="' + i + '" data-w="' + (w === 'f' ? 'l0' : 'l1') + '" aria-label="' +
-            (w === 'f' ? '今' : '目標') + 'の Lv"' + dis + '>' + opts(la, eqMaxLv(t), l, 'Lv') + '</select></span>';
-      };
-      var lk = '';
-      if (cat) {
-        lk = link('../equipment/#pane=level&lv=' + [e.t0, e.l0, e.t1, e.l1, 1].join('.'), '強化珠の計算機');
-        if (e.t1 > e.t0) lk += link('../equipment/#pane=farm', '設計図の周回');
-      }
-      h += '<div class="goal eq' + (cat ? '' : ' off') + '">' +
-        '<span class="nm">' + (cat ? EQ.catJa[cat] : '装備 ' + (i + 1)) +
-        '<small>' + (cat ? '装備 ' + (i + 1) + ' 枠目' : '先に生徒を選んでください') + '</small>' +
-        (lk ? '<span class="lk">' + lk + '</span>' : '') + '</span>' +
-        side('f') + '<span class="ar">→</span>' + side('t') + '</div>';
+      var g = el('eq-img-' + i);
+      if (g && student) g.src = '../img/equipment_icon_' + student.eq[i].toLowerCase() + '_tier' + e.t1 + '.webp';
     });
+    var P = potRange(), pn = el('pot-now');
+    if (pn) pn.textContent = P || '';
+    var st = el('lk-star');
+    if (st) st.setAttribute('data-star', starSteps().join('.'));
+  }
+  /** 星上げの区画の段（1〜5 が★、6〜が固有 2〜）で言うと、今と目標はどこか */
+  function starSteps() {
+    var f = function (w) { return state.wp[w] > 1 ? 4 + state.wp[w] : state.tr[w]; };
+    return [f('f'), f('t')];
+  }
 
-    /* 潜在解放。**「潜在」の区画の今 → 目標をそのまま足す**（ここでは段を選ばない）。
-       生徒を選ぶまでは押せない（オーパーツが生徒で決まる） */
-    var P = potRange();
-    h += '<div class="goal inc' + (student ? '' : ' off') + '">' +
-      '<span class="nm">潜在解放<small>' + (student ? (P ? P : '「潜在」の区画で段を決めます') : '先に生徒を選んでください') + '</small>' +
-      '<span class="lk"><a href="#pane=pot" data-go="pot">潜在の区画</a></span></span>' +
-      '<label class="incbox"><input type="checkbox" id="i-incpot"' + (incPot ? ' checked' : '') + (student ? '' : ' disabled') + '> 総額に足す' +
-      '<button type="button" class="qm" data-hint="「潜在」の区画で選んだ今 → 目標のオーパーツ・応用 WB・クレジットを、この区画の合計に足します。星上げの神名文字は、上の「星」と「固有武器」の行で数えています。"></button></label></div>';
-    el('goals').innerHTML = h;
+  /** 表 1 枚。cols は [見出し, 今のマス, 目標のマス] */
+  function table(cls, cols) {
+    return '<div class="gm ' + cls + '" style="--n:' + cols.length + '">' +
+      '<span></span>' + cols.map(function (c) { return '<span class="h">' + c[0] + '</span>'; }).join('') +
+      '<span class="l">今</span>' + cols.map(function (c) { return c[1]; }).join('') +
+      '<span class="l">目標</span>' + cols.map(function (c) { return c[2]; }).join('') + '</div>';
+  }
+  function build() {
+    var col = function (r) {
+      if (!avail(r)) return [r.h, '<span class="no">—</span>', '<span class="no">—</span>'];
+      var num = r.k === 'lv';
+      return [r.h, ctl(r.k + '.f', r.nm + 'の今', num), ctl(r.k + '.t', r.nm + 'の目標', num)];
+    };
+    if (!student) {
+      el('goals').innerHTML = table('one', [col(ROW.lv)]) +
+        '<p class="gwait">生徒を選ぶと、スキル・星・固有武器・装備も決められます。</p>';
+      paint();
+      return;
+    }
+    var wc = avail(ROW.wp)
+      ? ['固有 Lv', ctl('wl.f', '固有武器の今の Lv', true), ctl('wl.t', '固有武器の目標の Lv', true)]
+      : ['固有 Lv', '<span class="no">—</span>', '<span class="no">—</span>'];
+    var two = function (i, w, nm) {
+      return '<span class="two">' + ctl('e' + i + '.t' + w, nm + ' Tier') + ctl('e' + i + '.l' + w, nm + ' Lv', true) + '</span>';
+    };
+    el('goals').innerHTML =
+      table('', ['lv', 'ex', 'sk1', 'sk2', 'sk3'].map(function (k) { return col(ROW[k]); })) +
+      '<div class="gsec"><h3>星・固有武器・愛用品</h3><a href="#pane=star" data-star="" id="lk-star">星上げの区画</a></div>' +
+      table('', [col(ROW.tr), col(ROW.wp), wc, col(ROW.gr)]) +
+      '<div class="gsec"><h3>装備<small>Tier と Lv</small></h3><a href="../equipment/#pane=farm">設計図の周回</a></div>' +
+      table('eq', student.eq.map(function (cat, i) {
+        var nm = EQ.catJa[cat];
+        return ['<img id="eq-img-' + i + '" alt="" width="28" height="28">' + nm,
+                two(i, 0, nm + 'の今の'), two(i, 1, nm + 'の目標の')];
+      })) +
+      /* 潜在解放。**「潜在」の区画の今 → 目標をそのまま足す**（ここでは段を選ばない） */
+      '<div class="gsec inc"><label class="incbox"><input type="checkbox" id="i-incpot"' + (incPot ? ' checked' : '') +
+      '> 潜在解放も足す<small id="pot-now"></small></label><a href="#pane=pot" data-go="pot">段を決める</a></div>';
+    paint();
   }
 
   /* ------------------------------------------------------------ 集計 */
@@ -294,7 +276,7 @@
     return out;
   }
 
-  /** 「潜在」の区画の段（表示用）。区画がまだ無ければ null */
+  /** 「潜在」の区画の段（表示用）。区画がまだ無ければ空 */
   function potRange() {
     var pt = HUB.secs.pot;
     if (!pt || !student) return null;
@@ -306,25 +288,81 @@
     Object.keys(src).forEach(function (k) { dst[k] = (dst[k] || 0) + src[k]; });
   }
 
-  /* 要る素材の見出し。**データの `k`（build の mat_kind）でそのまま割れる区分だけ。**
-     秘伝ノートは技術ノートの最後の 1 冊なので同じ見出しに入れる。
-     愛用品の T1→T2 に使う贈り物などは「その他」 */
-  var MGROUP = [
-    { k: ['stone'], n: '神名文字' },
-    { k: ['oopart'], n: 'オーパーツ' },
-    { k: ['note', 'ult'], n: '技術ノート' },
-    { k: ['bd'], n: '戦術教育BD' },
-    { k: ['eqp'], n: '装備の設計図' },
-    { k: ['wb'], n: '応用WB' },
-    { k: [], n: 'その他' }
-  ];
-  /** 並べる鍵 [系統の順, 系統名]。系統の順は、その系統でいちばん小さい Id */
-  function series(k) {
+  /* 要る素材の並べ方。**オーパーツ・ノート・BD は 1 系統 1 段で、左から下の段 → 上の段。**
+     列を揃えるので、どの段が足りないかが縦にも読める（2026-12-24 まで 1 品 1 枚の札で、
+     14 種類で画面 1 枚ぶんあった）。設計図は部位ごと。残りは名前つきの札 */
+  var SERIES = ['oopart', 'note', 'bd'];
+  function fam(k) { return String((C.mat[k] || {}).i || '').replace(/_\d+$/, ''); }
+  function common(a, b) {
+    for (var n = a.length; n > 0; n--) {
+      for (var i = 0; i + n <= a.length; i++) if (b.indexOf(a.substr(i, n)) >= 0) return a.substr(i, n);
+    }
+    return '';
+  }
+  /* 系統の呼び名は、4 段の名前に共通するところ（「ネブラディスク」「技術ノート（アビドス）」） */
+  var famName = {};
+  (function () {
+    var g = {};
+    Object.keys(C.mat).forEach(function (k) {
+      var m = C.mat[k];
+      if (SERIES.indexOf(m.k) < 0) return;
+      (g[fam(k)] = g[fam(k)] || [])[m.t] = m.n;
+    });
+    Object.keys(g).forEach(function (f) {
+      var a = g[f].filter(Boolean), n = a.reduce(common).replace(/^級/, '').replace(/の$/, '');
+      famName[f] = n.length > 2 ? n : a[a.length - 1];     // 「黄金の糸／黄金の布」は共通が短すぎる
+    });
+  })();
+  /** 押した先。**オーパーツ・ノート・BD は掘り場、文字は星上げの区画、設計図は周回計算機** */
+  function matHref(k, n) {
     var m = C.mat[k] || {};
-    if (m.k === 'eqp') return [student ? student.eq.indexOf(m.c) : 0, m.c];
-    if (m.k === 'ult') return [1e9, 'ult'];       // 技術ノートの最後
-    var base = String(m.i || '').replace(/_\d+$/, '');
-    return [parseInt(k, 10) - (m.t || 0), base];
+    if (SERIES.indexOf(m.k) >= 0) return '../farm/#m=I' + k + '&f=' + n + '|0|1&pane=farm';
+    if (m.k === 'eqp') return '../equipment/#pane=farm';
+    return '';
+  }
+  function matSmall(k, n) {
+    var m = C.mat[k], h = matHref(k, n), t = m.k === 'eqp' ? '<i>T' + m.t + '</i>' : '';
+    return '<a class="mt rar-' + m.r + '"' + (m.k === 'eqp' ? '' : ' style="grid-column:' + (m.t + 1) + '"') +
+      ' href="' + h + '" title="' + m.n + '" aria-label="' + m.n + ' ' + fmt(n) + ' 個">' +
+      '<span class="im"><img src="../img/' + m.i + '.webp" alt="" width="34" height="34" loading="lazy">' + t + '</span>' +
+      '<b>' + fmt(n) + '</b></a>';
+  }
+  function matBig(k, n) {
+    var m = C.mat[k] || { n: '？', i: 'item_icon_expitem_0' };
+    var tag = m.k === 'stone' ? ['<a href="#pane=star" data-star="' + starSteps().join('.') + '" class="mat stone">', '</a>']
+                              : ['<div class="mat">', '</div>'];
+    return tag[0] + '<img src="../img/' + m.i + '.webp" alt="" width="36" height="36" loading="lazy">' +
+      '<span class="tx"><span class="nm">' + m.n + '</span><span class="ct">' + fmt(n) + '</span></span>' + tag[1];
+  }
+  function drawMats(mats, ids) {
+    var big = [], rows = {}, order = [];
+    ids.forEach(function (k) {
+      var m = C.mat[k] || {}, i = SERIES.indexOf(m.k);
+      if (i < 0 && m.k !== 'eqp') { big.push(k); return; }
+      var f = m.k === 'eqp' ? m.c : fam(k);
+      if (!rows[f]) {
+        rows[f] = [];
+        order.push({ f: f, n: m.k === 'eqp' ? EQ.catJa[m.c] + 'の設計図' : famName[f],
+                     s: m.k === 'eqp' ? [9, student ? student.eq.indexOf(m.c) : 0] : [i, +k - m.t] });
+      }
+      rows[f].push(k);
+    });
+    // 神名文字を頭に。あとは Id の順
+    big.sort(function (a, b) {
+      var s = function (k) { return (C.mat[k] || {}).k === 'stone' ? 0 : 1; };
+      return s(a) - s(b) || a - b;
+    });
+    order.sort(function (a, b) { return a.s[0] - b.s[0] || a.s[1] - b.s[1]; });
+    el('mats').innerHTML =
+      (big.length ? '<div class="mats">' + big.map(function (k) { return matBig(k, mats[k]); }).join('') + '</div>' : '') +
+      order.map(function (o) {
+        rows[o.f].sort(function (a, b) { return C.mat[a].t - C.mat[b].t; });
+        return '<div class="mrow"><span class="ml">' + o.n + '</span><div class="m4' + (o.s[0] === 9 ? ' eq' : '') + '">' +
+          rows[o.f].map(function (k) { return matSmall(k, mats[k]); }).join('') + '</div></div>';
+      }).join('');
+    el('mat-lead').textContent = !student ? '生徒を選ぶと、要る素材がここに並びます。'
+      : !ids.length ? '上げるところが無いので、素材は要りません。'
+      : order.length ? '押すと、手に入る場所が出ます。' : '';
   }
 
   /* ---- レポートの手持ち。**欄は 1 度だけ組む。**打つたびに組み直すと焦点が飛ぶ */
@@ -426,28 +464,27 @@
       ? '合計。レベル上げのぶんが ' + fmt(lvCredit) + '（' + Math.round(lvCredit / credit * 100) + '%）'
       : '今と目標が同じです';
 
-    el('o-exp').textContent = fmt(exp);
-    el('o-exp-sub').textContent = exp > 0
-      ? '最上級レポート ' + fmt(Math.ceil(exp / 10000)) + ' 枚ぶん'
-      : 'レベルは上げません';
-
-    var gTop = EQ.gems[EQ.gems.length - 1];
-    el('o-eqexp').textContent = fmt(eqx);
-    el('o-eqexp-sub').textContent = eqx > 0
-      ? gTop.n + ' ' + fmt(Math.ceil(eqx / gTop.e)) + ' 個ぶん'
-      : '装備のレベルは上げません';
-
-    var wTop = WX.top.Z;              // 撃針はどの武器種でも 1.5 倍
-    el('o-wpexp').textContent = fmt(wx);
-    el('o-wpexp-sub').textContent = wx > 0
-      ? 'Lv' + wl.f + ' → Lv' + wl.t + '。' + wTop.n + '（1.5 倍）' + fmt(Math.ceil(wx / (wTop.e * 1.5))) + ' 個ぶん'
-      : '固有武器のレベルは上げません';
+    /* **答えは「何個食べさせるか」で出す。**経験値のままだと、手持ちと比べられない */
+    var top = C.rep[C.rep.length - 1], gTop = EQ.gems[EQ.gems.length - 1], wTop = WX.top.Z;
+    var n = 0;
+    [['exp', exp, top.e, '枚', '最上級で'],
+     ['eqexp', eqx, gTop.e, '個', '最上級で'],
+     ['wpexp', wx, wTop.e * 1.5, '個', '最上級・1.5 倍']].forEach(function (x) {   // 撃針はどの武器種でも 1.5 倍
+      var c = el('c-' + x[0]);
+      c.hidden = !(x[1] > 0);
+      if (x[1] > 0) n++;
+      el('o-' + x[0]).innerHTML = fmt(Math.ceil(x[1] / x[2])) + '<small>' + x[3] + '</small>';
+      el('o-' + x[0] + '-sub').innerHTML = x[4] + '<span class="xp">経験値 ' + fmt(x[1]) + '</span>';
+    });
+    if (wx > 0 && wHot().length) {
+      el('o-wpexp-sub').innerHTML += '<span class="hot">' + wHot().map(function (k) {
+        return '<img src="../img/' + WX.top[k].i + '.webp" alt="" width="18" height="18">';
+      }).join('') + wHot().map(function (k) { return WX.ja[k]; }).join('・') + '</span>';
+    }
+    el('ans').setAttribute('data-n', n);
 
     var ids = Object.keys(mats).filter(function (k) { return mats[k] > 0; });
-    var total = 0;
-    ids.forEach(function (k) { total += mats[k]; });
-    el('o-mat').textContent = fmt(total);
-    el('o-mat-sub').textContent = ids.length > 0 ? ids.length + ' 種類' : '素材は要りません';
+    drawMats(mats, ids);
 
     // 内訳
     el('ledger').innerHTML = lines.length === 0
@@ -460,43 +497,6 @@
     // レポート。**手持ちと比べて 1 行**（Q2-2。1 種類だけで埋めた枚数の 4 枚札はやめた）
     lastExp = exp;
     drawRep();
-
-    /* 素材。**種類ごとの見出しで割り、同じ系統は段の順**（Q2-3。2026-09-26 まで
-       多い順に 1 列で並べていて、欠片と完全なが離れていた）。
-       系統はアイコンの名前から末尾の段を落としたもの（nebra_0〜_3 が 1 系統）。
-       設計図は部位が系統で、装備欄の順に並べる */
-    var groups = MGROUP.map(function (g) { return { g: g, ids: [] }; });
-    ids.forEach(function (k) {
-      var kind = (C.mat[k] || {}).k;
-      var gi = 0;
-      for (var i = 0; i < MGROUP.length; i++) {
-        if (MGROUP[i].k.indexOf(kind) >= 0) { gi = i; break; }
-        if (!MGROUP[i].k.length) gi = i;          // 最後の「その他」が受け皿
-      }
-      groups[gi].ids.push(k);
-    });
-    el('mats').innerHTML = groups.filter(function (x) { return x.ids.length; }).map(function (x) {
-      x.ids.sort(function (a, b) {
-        var ka = series(a), kb = series(b);
-        if (ka[0] !== kb[0]) return ka[0] - kb[0];
-        if (ka[1] !== kb[1]) return ka[1] < kb[1] ? -1 : 1;
-        return ((C.mat[a] || {}).t || 0) - ((C.mat[b] || {}).t || 0);
-      });
-      var n = 0;
-      x.ids.forEach(function (k) { n += mats[k]; });
-      return '<h3 class="mh">' + x.g.n + '<small>' + x.ids.length + ' 種・' + fmt(n) + ' 個</small></h3>' +
-        '<div class="mats">' + x.ids.map(function (k) {
-          var m = C.mat[k] || { n: '？', i: 'item_icon_expitem_0', s: 0 };
-          return '<div class="mat' + (m.s ? ' stone' : '') + '">' +
-            '<img src="../img/' + m.i + '.webp" alt="" width="44" height="44" loading="lazy">' +
-            '<span class="tx"><span class="nm">' + m.n + '</span>' +
-            '<span class="ct">' + fmt(mats[k]) + '</span></span></div>';
-        }).join('') + '</div>';
-    }).join('');
-    el('mat-lead').textContent = ids.length === 0
-      ? '今と目標が同じなので、要る素材はありません。'
-      : (student ? student.n : 'この目標') + 'を今の状態から目標まで上げるのに、' +
-        ids.length + ' 種類・' + fmt(total) + ' 個です。';
   }
 
   /* ------------------------------------------------------------ 入力 */
@@ -504,14 +504,20 @@
   var byId = {};
   C.stu.forEach(function (s) { byId[s.id] = s; });
 
+  /* 目標に手を付けたか。**付けないまま生徒を選んだら「スキル 5777」を入れる。**
+     2026-12-24 まで Lv1 → 90 だけの状態で始まり、生徒を選んでも「要る素材」が空だった */
+  var touched = false;
+
   /** 生徒を選ぶ。**名前の欄は区画の外（index.html の SCHUB）**で、ここには Id で来る */
   function pickStudent(id) {
     var found = byId[id] || NONE;
     if (found === student) return;
     student = found;
     // 星の下限は生徒で変わる。**選び直したら今の値も持ち上げる**
-    if (student && state.tr.f < student.r) state.tr = { f: student.r, t: student.r };
-    drawGoals();
+    if (student && state.tr.f < student.r) state.tr = { f: student.r, t: Math.max(student.r, state.tr.t) };
+    if (!student) touched = false;               // 選び直しなので、次の子にはまた目標を入れる
+    else if (!touched) preset('mid');
+    build();
     calc();
   }
   /** カードの一言（この区画を開いているとき） */
@@ -527,7 +533,7 @@
   var PRESET = {
     all:  function (r) { return { f: lo(r), t: hi(r) }; },
     mid:  function (r) {
-      // 「キリのいい Lv まで」。**根拠はブルアカ Wiki「スキル」**の
+      // 「スキル 5777」。**根拠はブルアカ Wiki「スキル」**の
       // 「最大まで育成する余裕がない場合は数値が大きく上がるキリのいいLvを目指すと効率がいい」。
       // EX は最後の伸びが Lv5 なので上限まで、ほかは Lv7 で止める
       // （Lv10 はその 1 段だけで秘伝ノート 1 冊と 400 万クレジットが要る）
@@ -538,75 +544,108 @@
     },
     none: function (r) { return { f: lo(r), t: lo(r) }; }
   };
+  function pressed(name) {
+    [].forEach.call(el('preset').querySelectorAll('button'), function (x) {
+      x.setAttribute('aria-pressed', String(x.dataset.p === name));
+    });
+  }
+  function preset(name) {
+    ROWS.forEach(function (r) { if (avail(r)) state[r.k] = PRESET[name](r); });
+    /* 固有武器の Lv と装備は「ぜんぶ最大」だけ上げる。「スキル 5777」の根拠（Wiki のスキルの話）は
+       装備に言っていないので、星・固有武器・愛用品と同じく上げない */
+    wl = name === 'all' ? { f: 1, t: wcap(state.wp.t) } : { f: 1, t: 1 };
+    if (student) {
+      eqs = eqs.map(function () {
+        return name === 'all' ? { t0: 1, l0: 1, t1: EQMAX, l1: eqMaxLv(EQMAX) } : eqBlank();
+      });
+    }
+    pressed(name);
+  }
 
   el('preset').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
-    var fn = PRESET[b.dataset.p];
-    ROWS.forEach(function (r) { if (avail(r)) state[r.k] = fn(r); });
-    /* 固有武器の Lv。**★と同じ扱い**: 「ぜんぶ最大まで」だけ Lv1 → 目標の★の上限、
-       ほかは★と同じく上げない（Lv1 のまま） */
-    wl = b.dataset.p === 'all' ? { f: 1, t: wcap(state.wp.t) } : { f: 1, t: 1 };
-    /* 装備。**「ぜんぶ最大まで」だけ T1 Lv1 → 最上 Tier の上限 Lv。**
-       「キリのいい Lv まで」の根拠（Wiki のスキルの話）は装備に言っていないので、
-       星・固有武器・愛用品と同じく上げない */
-    if (student) {
-      eqs = eqs.map(function () {
-        return b.dataset.p === 'all' ? { t0: 1, l0: 1, t1: EQMAX, l1: eqMaxLv(EQMAX) } : eqBlank();
-      });
-    }
-    [].forEach.call(el('preset').querySelectorAll('button'), function (x) {
-      x.setAttribute('aria-pressed', String(x.dataset.p === b.dataset.p));
-    });
-    drawGoals();
+    preset(b.dataset.p);
+    touched = true;
+    paint();
     calc();
     HUB.changed('total');
   });
 
   el('goals').addEventListener('click', function (ev) {
-    // 潜在の欄のチェック。**change ではなくここで拾う**と select の change と混ざらない
+    // 潜在の欄のチェック。**change ではなくここで拾う**と、表の change と混ざらない
     var c = ev.target.closest('#i-incpot'); if (!c) return;
     incPot = c.checked;
     calc();
     HUB.changed('total');
   });
 
-  el('goals').addEventListener('change', function (ev) {
-    var s = ev.target.closest('select'); if (!s) return;
-    if (s.dataset.e !== undefined) {
-      var e = eqs[+s.dataset.e], w = s.dataset.w, n = parseInt(s.value, 10);
-      e[w] = n;
+  /** マスの値を入れる。**今と目標が逆転したら、触っていないほうを引っぱる** */
+  function put(key, v) {
+    var q = key.split('.'), a = q[0], w = q[1];
+    if (a === 'wl') {
+      wl[w] = v;
+      if (wl.t < wl.f) wl[w === 'f' ? 't' : 'f'] = v;
+    } else if (/^e\d$/.test(a)) {
+      var e = eqs[+a.charAt(1)];
+      e[w] = v;
       // **目標の Tier を上げたら Lv もその上限へ。**T を上げて Lv1 のままだと数え損ねる
-      if (w === 't1') e.l1 = eqMaxLv(n);
-      // 今を目標より上げたら、目標も持ち上げる
-      if (w === 't0' || w === 'l0') {
-        if (e.t0 > e.t1 || (e.t0 === e.t1 && e.l0 > e.l1)) { e.t1 = e.t0; e.l1 = e.l0; }
+      if (w === 't1') e.l1 = eqMaxLv(v);
+      if (w === 't0') e.l0 = Math.min(e.l0, eqMaxLv(v));
+      if (e.t0 > e.t1 || (e.t0 === e.t1 && e.l0 > e.l1)) {
+        if (w === 't0' || w === 'l0') { e.t1 = e.t0; e.l1 = e.l0; } else { e.t0 = e.t1; e.l0 = Math.min(e.l0, e.l1); }
       }
-      [].forEach.call(el('preset').querySelectorAll('button'), function (x) {
-        x.setAttribute('aria-pressed', 'false');
-      });
-      drawGoals();
-      calc();
-      HUB.changed('total');
-      return;
-    }
-    if (s.dataset.wl !== undefined) {
-      wl[s.dataset.wl] = parseInt(s.value, 10);
-      if (wl.t < wl.f) wl.t = wl.f;
     } else {
-      var st = state[s.dataset.k], v = parseInt(s.value, 10);
-      st[s.dataset.w] = v;
-      if (st.t < st.f) st[s.dataset.w === 'f' ? 't' : 'f'] = v;
+      var st = state[a];
+      st[w] = v;
+      if (st.t < st.f) st[w === 'f' ? 't' : 'f'] = v;
       // **固有武器の目標★を変えたら、目標 Lv もその上限へ**（weapon と同じ作法）。
       // ★を上げて Lv が 30 のままだと、何のために★を上げたのか分からなくなる
-      if (s.dataset.k === 'wp' && s.dataset.w === 't') wl.t = wcap(v);
+      if (a === 'wp' && w === 't') wl.t = v > state.wp.f ? wcap(v) : wl.f;
     }
-    // **手で変えたらプリセットの押下表示を消す。**もうその組み合わせではない
-    [].forEach.call(el('preset').querySelectorAll('button'), function (x) {
-      x.setAttribute('aria-pressed', 'false');
-    });
-    drawGoals();
+    // **固有武器は★5 で手に入る。**固有武器を上げるなら星も★5 に、星を下げたら固有武器は戻す
+    var full = hi(ROW.tr);
+    if (a === 'wp' || a === 'wl') {
+      if (state.wp.f > 1 || wl.f > 1) state.tr.f = full;
+      if (state.wp.t > 1 || wl.t > 1) state.tr.t = full;
+    } else if (a === 'tr' && state.tr.t < full) {
+      state.wp = { f: 1, t: 1 };
+      wl = { f: 1, t: 1 };
+    }
+  }
+  function moved() {
+    touched = true;
+    pressed('');                         // 手で変えたら、もうプリセットの組み合わせではない
+    paint();
     calc();
     HUB.changed('total');
+  }
+  var typing = null;                     // 打っている途中の数字の欄。**値を書き戻さない**
+  el('goals').addEventListener('focusin', function (ev) {
+    if (ev.target.type === 'number') ev.target.select();
+  });
+  el('goals').addEventListener('input', function (ev) {
+    var x = ev.target; if (x.type !== 'number' || !x.dataset.c) return;
+    var c = spec(x.dataset.c), v = Math.floor(+x.value);
+    if (!(v >= c.a && v <= c.b)) return;
+    // 「90」と打つ途中の「9」で今の側を引っぱらないよう、逆転する値は確定するまで待つ
+    var q = x.dataset.c.split('.'), w = q[1], up = w === 't' || w === 'l1', o;
+    o = q[0] === 'wl' ? wl[up ? 'f' : 't'] : q[0] === 'lv' ? state.lv[up ? 'f' : 't'] : null;
+    if (o === null) {
+      var e = eqs[+q[0].charAt(1)];
+      if (e.t0 === e.t1) o = up ? e.l0 : e.l1;
+    }
+    if (o !== null && (up ? v < o : v > o)) return;
+    typing = x;
+    put(x.dataset.c, v);
+    moved();
+    typing = null;
+  });
+  el('goals').addEventListener('change', function (ev) {
+    var x = ev.target; if (!x.dataset.c) return;
+    var c = spec(x.dataset.c), v = Math.floor(+x.value);
+    if (!(v >= 1)) v = c.v;                       // 空にして離れたら元の値
+    put(x.dataset.c, Math.min(Math.max(v, c.a), c.b));
+    moved();
   });
 
   /* ---- 状態を URL に残す。**区画の中身は `t=` の 1 区画**で、生徒は区画の外の `s=`。
@@ -628,24 +667,36 @@
     if (incPot) p.push('1');
     return p.join('|');
   }
+  /** 今の目標が、そのプリセットと同じか（開き直したときにボタンを光らせるため） */
+  function same(name) {
+    if (!student) return false;
+    var all = name === 'all';
+    return ROWS.every(function (r) {
+      if (!avail(r)) return true;
+      var x = PRESET[name](r), st = state[r.k];
+      return st.f === x.f && st.t === x.t;
+    }) && wl.f === 1 && wl.t === (all && avail(ROW.wp) ? wcap(state.wp.t) : 1) && eqs.every(function (e) {
+      return e.t0 === 1 && e.l0 === 1 && e.t1 === (all ? EQMAX : 1) && e.l1 === (all ? eqMaxLv(EQMAX) : 1);
+    });
+  }
   (function fromHash() {
     // 生徒は区画の外（`s=`）。`t=` が無くても、生徒だけは選んでおく
+    // **古い形のまま読む。**先頭に生徒 id の欄を戻して、添字をまとめる前と揃える
+    var p = HUB.seg.t ? ['0'].concat(HUB.seg.t.split('|')) : [];
+    var has = p.length >= 1 + ROWS.length;
+    touched = has;                               // 目標は下で URL から入れるので、ここでは決めない
     var sid = HUB.sid;
     if (sid > 0 && byId[sid]) {
       el('i-student').value = byId[sid].n;
       pickStudent(sid);
     }
-    var h = HUB.seg.t;
-    if (!h) return;
-    // **古い形のまま読む。**先頭に生徒 id の欄を戻して、添字をまとめる前と揃える
-    var p = [String(sid || 0)].concat(h.split('|'));
-    if (p.length < 1 + ROWS.length) return;
+    if (!has) return;
     ROWS.forEach(function (r, i) {
       var q = String(p[i + 1]).split('.');
       if (+q[0] >= 1) state[r.k].f = Math.floor(+q[0]);
       if (+q[1] >= 1) state[r.k].t = Math.floor(+q[1]);
     });
-    // 範囲を超えたぶんは drawGoals() が lo()/hi() に収める（装備は eqNorm()）
+    // 範囲を超えたぶんは clamp() が収める（装備は eqNorm()）
     var at = 1 + ROWS.length;
     eqs.forEach(function (e, i) {
       var q = String(p[at + i] || '').split('.').map(Number);
@@ -659,6 +710,11 @@
     var q = String(p[at + 4] || '').split('.').map(Number);
     if (q.length === 2 && q[0] >= 1 && q[1] >= 1) wl = { f: q[0], t: q[1] };   // 範囲は wlNorm() が収める
     incPot = p[at + 5] === '1';
+    // Lv のほかに上げるところがあれば「手を付けた」。**無ければ、次に生徒を選んだときに目標を入れる**
+    touched = ROWS.some(function (r) { return r.k !== 'lv' && state[r.k].t > state[r.k].f; }) ||
+      wl.t > wl.f || state.lv.f > 1 || state.lv.t < LVMAX ||
+      eqs.some(function (e) { return e.t1 > e.t0 || e.l1 > e.l0; });
+    pressed(Object.keys(PRESET).filter(same)[0] || '');
   })();
 
   var lvTotal = 0;
@@ -676,11 +732,11 @@
     /** 潜在解放を足しているか（共有 URL に `p=` も載せるかどうか） */
     inc: function () { return incPot && !!student; },
     /** 潜在の区画が変わったとき。**足しているときだけ**数え直す（欄の一言は常に直す） */
-    refresh: function () { drawGoals(); calc(); },
+    refresh: function () { paint(); calc(); },
     /** 生徒が選べなかったことにする（名前の欄を空にしたとき） */
     none: function () { pickStudent(0); }
   });
 
-  drawGoals();
+  build();
   calc();
 })();
