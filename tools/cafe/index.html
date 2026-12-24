@@ -128,6 +128,7 @@
   .pick .mi { font-size: .74rem; color: var(--fg-mute); white-space: nowrap; }
   .pick button[aria-pressed="true"] .mi { color: var(--accent-in); opacity: .85; }
 
+  #p-tpl { scroll-margin-top: 76px; }     /* 上のバーに隠れないところで止める */
   /* テンプレートの札 */
   .tpls { display: grid; gap: 8px; grid-template-columns: 1fr; }
   @media (min-width: 560px) { .tpls { grid-template-columns: 1fr 1fr; } }
@@ -538,7 +539,7 @@
       </div>
 
       <div class="panel" id="p-room">
-        <div class="panel-h"><h2>部屋そのものの化粧<button type="button" class="qm" data-hint="床材・壁紙・背景はそれぞれ 1 つだけです。マス目は使いません。公式のテンプレート26個すべてが1つずつ持っていたので、この形にしています。"></button></h2></div>
+        <div class="panel-h"><h2>部屋そのものの化粧<button type="button" class="qm" data-hint="床材・壁紙・背景はそれぞれ 1 つだけです。マス目は使いません。公式のテンプレートもすべて 1 つずつ持っています。"></button></h2></div>
         <div class="fields fgrid">
           <div class="field">
             <label for="r-fm">床材</label>
@@ -598,7 +599,7 @@
     <div class="tfull">
       <div class="panel" id="p-tpl">
         <div class="panel-h"><h2>公式のテンプレートを読み込む</h2></div>
-        <p class="lead">ゲームが持っている<b>家具テンプレート <span id="n-tpl">26</span> 個</b>です。押すと、<b>今の並びをすべて置き換えて</b>盤に載せます。<button type="button" class="qm" data-hint="この26個は1マスもはみ出さず、重なりもありません。それが床20×20・壁20×7という広さの裏取りになっています。"></button></p>
+        <p class="lead">ゲームが持っている<b>家具テンプレート <span id="n-tpl">26</span> 個</b>です。押すと、<b>今の並びをすべて置き換えて</b>盤に載せます。<button type="button" class="qm" data-hint="どれも床と壁にぴったり収まります。快適度の右の「うちセット」は、同じセットをそろえて付くボーナスです。"></button></p>
         <div class="tpls" id="tpls"></div>
       </div>
 
@@ -949,7 +950,7 @@ window.cafePut = function (key, val) {
   C.rank.forEach(function (r) { capOf[r.c + ':' + r.r] = r.cm; });
 
   var S = window.CAFE_SHARED = {
-    cafe: 1, rank: 1, MAXR: MAXR,
+    cafe: 1, rank: MAXR, MAXR: MAXR,      // はじめは最大ランク（2026-12-24 まで 1 で、最初に出る数字が誰の役にも立たなかった）
     cap: function (c, r) { return capOf[c + ':' + r]; },
     /** 店かランクを変える。**両方の区画へ `cafe:shared` で知らせる** */
     set: function (o) {
@@ -1128,16 +1129,15 @@ window.cafePut = function (key, val) {
     // 快適度の出どころ。**どちらが効いているかを必ず言う**
     var L = layout();
     if (manual !== null) {
-      el('srcnote').innerHTML = '<b>手で入れた値</b>で出しています。' +
+      el('srcnote').innerHTML = !L ? '' : '<b>手で入れた値</b>で出しています。' +
         '<br><button type="button" class="btn" id="b-follow">家具配置に合わせる（' +
-        (L ? num(Math.min(L.total, hard)) : '空なので上限の ' + num(cap)) + '）</button>';
+        num(Math.min(L.total, hard)) + '）</button>';
     } else if (L) {
       el('srcnote').innerHTML = '<b>家具配置の合計</b>（家具 ' + num(L.base) + ' ＋ セット ' + num(L.set) +
         '）をそのまま使っています。' + (L.total > hard ? '最大ランクの上限 ' + num(hard) + ' で止めています。' : '') +
         '手で打つと、そちらが優先されます。';
     } else {
-      el('srcnote').innerHTML = '<a href="#pane=layout" data-go="layout">家具配置</a>がまだ空なので、' +
-        '<b>ランクの上限</b>で出しています。並べると、その合計に変わります。手で打つこともできます。';
+      el('srcnote').innerHTML = '<b>ランクの上限</b>で出しています。<a href="#pane=layout" data-go="layout">家具を並べる</a>と、その合計に変わります。';
     }
 
     // **単位を .v に入れない。**幅が足りないと「クレジ／ット」で割れる（実測）
@@ -1151,11 +1151,12 @@ window.cafePut = function (key, val) {
     el('o-fill-sub').innerHTML = '倉庫 ' + num(cs) + ' クレジット' +
       (as !== null ? '／AP は ' + num(as) + '（' + hm(as / ah) + '）' : '');
 
-    // ランクを 1 つ上げると
-    if (rank >= MAXR) {
-      el('up').innerHTML = '';
-      el('upnote').innerHTML = '<b>もう最大ランクです。</b>';
-    } else {
+    // ランクを 1 つ上げると。**最大ランクなら、上げる話の板 2 枚は出さない**
+    el('p-up').hidden = el('p-cost').hidden = rank >= MAXR;
+    // そのとき左の柱が空くので、「どう作るか」を左へ（スマホの並びは order で決まるので変わらない）
+    var home = el(rank >= MAXR ? 'p-in' : 'inc-sum').parentNode;
+    if (el('p-comfort').parentNode !== home) home.appendChild(el('p-comfort'));
+    if (rank < MAXR) {
       var up = C.up[String(cafe)][rank - 1];
       var ch2 = hour(cafe, CRED, rank + 1, eff), ah2 = hour(cafe, AP, rank + 1, eff);
       var dg = (ch2 - ch) * 24;
@@ -1195,9 +1196,7 @@ window.cafePut = function (key, val) {
       });
     }
     var cl = [];
-    if (rank >= MAXR) {
-      cl.push('<div class="row total"><span>もう最大です</span><span>—</span></div>');
-    } else {
+    if (rank < MAXR) {
       cl.push('<div class="row"><span>クレジット<span class="subnote">ランク ' + rank +
         ' → ' + MAXR + '</span></span><span>' + num(tot) + '</span></div>');
       Object.keys(mats).forEach(function (k) {
@@ -1750,7 +1749,14 @@ window.cafePut = function (key, val) {
       items.filter(function (t) { return t.p === plane; }).length +
       '</b> 個。' + (mode === 'del' ? '<b>押したマスの家具を消します。</b>'
                                     : '押すと、そのマスを左上にして置きます。') +
-      '<b>R キー</b>でも回せます。';
+      // R キーの案内は、キーボードのある端末にだけ
+      (window.matchMedia && matchMedia('(pointer: coarse)').matches ? '' : '<b>R キー</b>でも回せます。') +
+      // まだ何も無いときは、782 個から選ぶより公式の並びから始めるほうが早い
+      (items.length ? '' : '<br><a href="#p-tpl" id="to-tpl">公式のテンプレートから始める ↓</a>');
+
+    var tt = el('to-tpl');
+    // `#` はこのページの状態が入っているので、普通のページ内リンクにはしない
+    if (tt) tt.onclick = function (e) { e.preventDefault(); el('p-tpl').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
     // 残す。**キーは元の cafe-layout のまま**（変えると今までの並びが消える）
     try { localStorage.setItem(LSKEY, snap()); } catch (e) { /* 使えなくても止めない */ }
