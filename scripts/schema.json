@@ -10274,16 +10274,32 @@
 "int"
 ]
 },
+".Regions[].CurrentRaid[].season": {
+"e": null,
+"t": [
+"int"
+]
+},
 ".Regions[].CurrentRaid[].start": {
 "e": null,
 "t": [
 "int"
 ]
 },
+".Regions[].CurrentRaid[].terrain": {
+"e": [
+"Indoor",
+"Street"
+],
+"t": [
+"str"
+]
+},
 ".Regions[].CurrentRaid[].type": {
 "e": [
+"EliminateRaid",
 "MultiFloorRaid",
-"TimeAttack"
+"Raid"
 ],
 "t": [
 "str"

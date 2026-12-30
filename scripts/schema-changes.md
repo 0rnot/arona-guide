@@ -2,6 +2,14 @@
 
 新しいものが上。`scripts/schema-guard.py` が書く。**変化を見たら、その表を読む builder と画面を確かめる。**
 
+## 2026-12-30
+
+- **SchaleDB/config**
+  - 欄が増えた `.Regions[].CurrentRaid[].season`（int）
+  - 欄が増えた `.Regions[].CurrentRaid[].terrain`（str）
+  - 値が増えた `.Regions[].CurrentRaid[].type`: EliminateRaid, Raid
+  - 値が消えた `.Regions[].CurrentRaid[].type`: TimeAttack
+
 ## 2026-12-24
 
 - **DB/MissionExcelTable**
