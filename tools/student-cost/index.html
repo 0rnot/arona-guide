@@ -671,7 +671,7 @@
 
       <details class="src" data-sec="total">
         <summary>数字の出どころ</summary>
-        <p><b>素材とクレジットは、ゲームのレシピをそのまま読んでいます。</b>レシピの Id は <code>生徒 Id × 1000 ＋ 枠 × 100 ＋ 段</code>で並んでいて、枠 0 が星上げ、枠 1 が EX スキル、枠 2 がそれ以外のスキル、枠 3 が固有武器、枠 4 が愛用品です。<code>DB/RecipeIngredientExcelTable.json</code> から読んでいるのは
+        <p><b>素材とクレジットは、ゲームのレシピをそのまま読んでいます。</b>レシピの Id は <code>生徒 Id × 1000 ＋ 枠 × 100 ＋ 段</code>で並んでいて、枠 0 が星上げ、枠 1 が EX スキル、枠 2 がそれ以外のスキル、枠 3 が固有武器、枠 4 が愛用品です。ゲーム内データ から読んでいるのは
           <code>CostAmount</code>（クレジット）と、星上げ・固有武器の神名文字、Lv9 → Lv10 の秘伝ノートの
           <code>IngredientId</code> / <code>IngredientAmount</code> です。<b>EX・スキル・愛用品の素材は
           <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> の <code>data/jp/students.min.json</code></b>
@@ -679,57 +679,57 @@
         <p>ノーマル・パッシブ・サブの 3 つは<b>どれも枠 2 の同じ表を使います</b>。ゲームの中でも、この 3 つは同じ素材と同じクレジットで上がります。</p>
         <p><b>「スキル 5777」（EX が Lv5、ほかの 3 つが Lv7）の区切りは、データではなく攻略サイトの記載です。</b><a href="https://bluearchive.wikiru.jp/?%E3%82%B9%E3%82%AD%E3%83%AB" target="_blank" rel="noopener">ブルアカ Wiki「スキル」</a>に「EXスキルはLv3とLv5になった際に数値が大きく伸びる」「EX以外のスキルはLv4、Lv7、Lv10になった際に数値が大きく伸びる」「最大まで育成する余裕がない場合は数値が大きく上がるキリのいいLvを目指すと効率がいい」とあります。<a href="https://game8.jp/blue-archive/641784" target="_blank" rel="noopener">ゲームエイト「スキル上げのおすすめキャラ」</a>にも「EXはレベル3と5、その他のノーマル・パッシブ・サブスキルはレベル4・7・10に到達した際に、スキルの倍率が大きく上がります」とあり、2 サイトで一致します（2026 年 8 月 31 日に確認）。ボタンはこれに沿って <b>Lv90・EX Lv5・ほかのスキル Lv7</b> を入れます。
           Lv10 まで行かないのは、その 1 段だけで<b>秘伝ノート 1 冊と 400 万クレジット</b>が要るからです。<b>どの生徒でもこれが正解、という話ではありません。</b>手で書き換えてください。</p>
-        <p><b>固有武器は★4 までです。</b><code>Excel/CharacterWeaponExcelTable.json</code> の <code>Unlock</code> は 224 本すべて
+        <p><b>固有武器は★4 までです。</b>ゲーム内データ の <code>Unlock</code> は 224 本すべて
           <code>[true, true, true, false, false]</code> で★3 に見えますが、<b>こちらは止まっている写しです。</b>
-          <code>DB/CharacterWeaponExcelTable.json</code> は 275 本あって、どれも
+          ゲーム内データ は 275 本あって、どれも
           <code>[true, true, true, true, false]</code> です。日本で開いている段は
           <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> の <code>config.json</code> の
           <code>Regions[Jp].WeaponMaxLevel</code>（60 ＝★4）から取っています。<b>★3→★4 の神名文字だけ、レシピの値が「1 個」の仮置きのままです</b>——
           クレジットは <code>2000000</code> と実数が入っているので、個数だけ
           <a href="https://game8.jp/blue-archive/706922" target="_blank" rel="noopener">ゲームエイト</a>の<b>200 個</b>で補っています（<a href="#pane=star" data-go="star">星上げの区画</a>と同じ値）。
           <b>2026-08-31 まで★3 で止めていました。</b><button type="button" class="qm" data-hint="★1→★2 が 120 個・100万クレジット、★2→★3 が 180 個・150万、★3→★4 が 200 個・200万です。累計は 500 個・450万。"></button></p>
-        <p><b>レベルの必要経験値は <code>DB/CharacterLevelExcelTable.json</code> そのままです。</b>
+        <p><b>レベルの必要経験値は ゲーム内データ そのままです。</b>
           Lv1 から Lv90 までの合計は <b id="src-total">—</b>。レポートの経験値は<b>初級 50 ／ 中級 500 ／ 上級 2,000 ／ 最上級 10,000</b> で、これもデータの値です。</p>
-        <p><b>レベル上げのクレジットは 1 経験値につき 7 で計算しています。この 7 は <code>Excel/ConstCommonExcelTable.json</code> の <code>CharacterLvUpCoefficient</code> です。</b><a href="https://bluearchive.wikiru.jp/?%E7%B5%8C%E9%A8%93%E5%80%A4%E8%A1%A8" target="_blank" rel="noopener">ブルアカ Wiki「経験値表」</a>の「育成にはレポートとクレジットが必要で、1EXPあたり7クレジットのコストが掛かる」という記載によります。
+        <p><b>レベル上げのクレジットは 1 経験値につき 7 で計算しています。この 7 は ゲーム内データ の <code>CharacterLvUpCoefficient</code> です。</b><a href="https://bluearchive.wikiru.jp/?%E7%B5%8C%E9%A8%93%E5%80%A4%E8%A1%A8" target="_blank" rel="noopener">ブルアカ Wiki「経験値表」</a>の「育成にはレポートとクレジットが必要で、1EXPあたり7クレジットのコストが掛かる」という記載によります。
           Lv1 から Lv90 まででちょうど <b id="src-lvcost">—</b> になり、同ページの「約875万」と合います。</p>
         <p><b>愛用品を持っている生徒は <b id="src-gear">—</b> 人です。</b>持っていない生徒では、その行を選べません。固有武器も同じで、持っていない生徒では選べません。</p>
         <p><b>装備は 3 部位とも、深掘り側の 2 本と同じ数え方です。</b>Tier 上げの設計図とクレジットは SchaleDB の装備の <code>Recipe</code> と <code>RecipeCost</code>（<a href="../equipment/#pane=farm">装備の計算機の「設計図を集める」</a>と同じ）。
-          レベル上げは <code>DB/EquipmentLevelExcelTable.json</code> の <code>TotalExp</code> を Tier ごとに Lv1 から数え、1 EXP につき
+          レベル上げは ゲーム内データ の <code>TotalExp</code> を Tier ごとに Lv1 から数え、1 EXP につき
           <code>EquipmentLvUpCoefficient</code>（4）クレジット（<a href="../equipment/#pane=level">装備の計算機の「強化珠」</a>と同じ）。
           <b>強化珠の経験値は、レポートの経験値とは別に出しています。</b>食べさせるものが違うからです。
           <b>2026-09-26 まで装備は数えていませんでした。</b></p>
         <p><b>固有武器の Lv は、2026-09-26 に廃止した固有武器の強化計算機から移しました。</b>経験値は
-          <code>DB/CharacterWeaponLevelExcelTable.json</code> の <code>TotalExp</code>。この列は「次のレベルまで」の累計で、行
+          ゲーム内データ の <code>TotalExp</code>。この列は「次のレベルまで」の累計で、行
           <code>Level: 49</code> の <code>26280</code> が Lv1 → Lv50 のぶんです（<a href="https://game8.jp/blue-archive/687342" target="_blank" rel="noopener">ゲームエイト「経験値テーブル一覧」</a>の 26,280 と一致）。
-          ★ごとの Lv 上限は <code>DB/CharacterWeaponExcelTable.json</code> の <code>MaxLevel</code>（<code>30 / 40 / 50 / 60 / 70</code>）を日本の上限で押さえたもの。
-          1.5 倍になる系統は <code>DB/CharacterWeaponExpBonusExcelTable.json</code>（武器種 11 種、値は <code>15000</code> か <code>10000</code>）、武器パーツの経験値は SchaleDB の <code>equipment</code> の <code>LevelUpFeedExp</code> です。
+          ★ごとの Lv 上限は ゲーム内データ の <code>MaxLevel</code>（<code>30 / 40 / 50 / 60 / 70</code>）を日本の上限で押さえたもの。
+          1.5 倍になる系統は ゲーム内データ（武器種 11 種、値は <code>15000</code> か <code>10000</code>）、武器パーツの経験値は SchaleDB の <code>equipment</code> の <code>LevelUpFeedExp</code> です。
           <b>レベル上げのクレジットは数えていません。</b><code>WeaponLvUpCoefficient</code> という値はありますが、実機で突き合わせていないためです。</p>
         <p>絆ランクの贈り物はこのツールでは数えていません。<a href="../bond/">絆ランク計算機</a>にあります。</p>
         <p>出典 —
           <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（生徒・素材の名前とアイコン）、
-          <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（レシピ・経験値表・装備と固有武器の経験値表・パーツの倍率）、<a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB config.json</a>（日本で開いている固有武器の段）、<a href="https://game8.jp/blue-archive/706922" target="_blank" rel="noopener">ゲームエイト</a>（★3→★4 の神名文字 200 個）。取得は <span id="ver">—</span>。</p>
+          ゲーム内データ（レシピ・経験値表・装備と固有武器の経験値表・パーツの倍率）、<a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB config.json</a>（日本で開いている固有武器の段）、<a href="https://game8.jp/blue-archive/706922" target="_blank" rel="noopener">ゲームエイト</a>（★3→★4 の神名文字 200 個）。取得は <span id="ver">—</span>。</p>
       </details>
 
       <details class="src" data-sec="star">
         <summary>数字の出どころ</summary>
         <p><b>要る神名文字とクレジットは、ゲームのレシピをそのまま読んでいます。</b>推測はありません。</p>
         <ul>
-          <li><code>DB/CharacterTranscendenceExcelTable.json</code> — 生徒ごとに <code>RecipeId</code> が 4 つ（★1→2、2→3、3→4、4→5）並んでいます</li>
-          <li>その Id を <code>DB/RecipeExcelTable.json</code> → <code>DB/RecipeIngredientExcelTable.json</code> と辿ると、
+          <li>ゲーム内データ — 生徒ごとに <code>RecipeId</code> が 4 つ（★1→2、2→3、3→4、4→5）並んでいます</li>
+          <li>その Id を ゲーム内データ → ゲーム内データ と辿ると、
             <code>CostAmount</code>（クレジット）と <code>IngredientId</code>（その子の神名文字）と <code>IngredientAmount</code>（個数）が出ます</li>
           <li><b><span id="e-src-n">—</span> 人ぶんを 1 人ずつ数えて、4 段とも全員同じ値であることを確かめています。</b>
             神名文字は <code>30 / 80 / 100 / 120</code> で合計 <b>330 個</b>、クレジットは
             <code>10,000 / 40,000 / 200,000 / 1,000,000</code> で合計 <b>1,250,000</b> です。
             <b>1 人でも違う値が出たら、データを作る側で止まるようにしてあります。</b></li>
-          <li>絆ランクの上限は同じ表の <code>MaxFavorLevel</code>。★1 から順に <code>10 / 10 / 20 / 30 / 100</code> で、★3 で 20、★4 で 30、★5 で 100 まで開きます。<b>★4 のぶんは 20 から 30 に上がりました</b>（<code>DB/</code> の 817 行のうち 810 行がこの並び。止まっている <code>Excel/</code> 側はまだ 20 です）</li>
+          <li>絆ランクの上限は同じ表の <code>MaxFavorLevel</code>。★1 から順に <code>10 / 10 / 20 / 30 / 100</code> で、★3 で 20、★4 で 30、★5 で 100 まで開きます。<b>★4 のぶんは 20 から 30 に上がりました</b>（ゲーム内データ の 817 行のうち 810 行がこの並び。止まっている <code>Excel/</code> 側はまだ 20 です）</li>
         </ul>
 
         <p><b>★5 のあとは「限界解放」です。</b>★の上げ方を<b>神秘解放</b>、固有武器の上げ方を<b>限界解放</b>と呼び分けます
           （<a href="https://bluearchive.wikiru.jp/?SandBox/%E7%A5%9E%E7%A7%98%E8%A7%A3%E6%94%BE%EF%BC%88%E9%99%90%E7%95%8C%E8%A7%A3%E6%94%BE%EF%BC%89" target="_blank" rel="noopener">ブルアカ攻略 Wiki の「神秘解放/限界解放」</a>）。
           <b>★5 になると固有武器が使えるようになり、その状態が固有1</b>です。そこから固有2・固有3・固有4 と続きます。</p>
         <ul>
-          <li><code>DB/CharacterWeaponExcelTable.json</code> の <code>RecipeId</code> が段の並びです。
-            ★のときと同じように <code>RecipeExcelTable</code> → <code>RecipeIngredientExcelTable</code> と辿ります。
+          <li>ゲーム内データ の <code>RecipeId</code> が段の並びです。
+            ★のときと同じように ゲーム内データ → ゲーム内データ と辿ります。
             神名文字は <code>120 / 180 / 200</code>、クレジットは <code>1,000,000 / 1,500,000 / 2,000,000</code> です</li>
           <li>固有武器のレベル上限は同じ表の <code>MaxLevel</code>。<code>30 / 40 / 50 / 60 / 70</code> で、
             <b>固有1 で Lv30、固有4 で Lv60</b> です（<code>70</code> の段＝固有5 は日本ではまだ出ていません）</li>
@@ -740,13 +740,13 @@
             <code>StatValue</code> をその子ぶん読んでいます</li>
         </ul>
         <p><b>固有3→固有4 の神名文字 200 個も、いまはゲームのデータに入っています。</b>
-          <code>DB/RecipeIngredientExcelTable.json</code> の <code>IngredientAmount</code> が
+          ゲーム内データ の <code>IngredientAmount</code> が
           <code>200</code>、<code>CostAmount</code> が <code>2,000,000</code> です。
           <b>止まっている <code>Excel/</code> 側では <code>1</code> の仮置きのままで、</b>
           2026-08-31 まではここだけ
           <a href="https://game8.jp/blue-archive/706922" target="_blank" rel="noopener">game8 の「固有武器★4の解放必要素材」</a>の
           200 個で補っていました。<b>データ側の値と、外から取っていた値は同じでした。</b></p>
-        <p><b>固有4 で増えるものもデータに入っています</b>（<code>DB/CharacterWeaponExcelTable.json</code> の
+        <p><b>固有4 で増えるものもデータに入っています</b>（ゲーム内データ の
           <code>StatType</code> / <code>StatValue</code> の 4 番目。<code>Excel/</code> 側は <code>None</code> のままです）。
           ストライカーは <code>Enhance〇〇Rate_Base</code> が <code>1000</code>＝<b>自分の攻撃属性の特効 ＋10%</b>で <span id="e-src-main">—</span> 人、
           スペシャルは <code>MaxCostIncrease_Base</code> が <code>5000</code>＝<b>コスト上限 ＋0.5</b>で <span id="e-src-sup">—</span> 人。
@@ -759,17 +759,17 @@
           このツールは<b>読めた <span id="e-src-n2">—</span> 人ぶんだけ</b>を出しています。</p>
         <p><b>カケラの値段もゲームのデータから読んでいます。</b></p>
         <ul>
-          <li><code>DB/GoodsExcelTable.json</code> の、<code>ConsumeParcelId</code> が <code>[23]</code>（神名のカケラ）で
+          <li>ゲーム内データ の、<code>ConsumeParcelId</code> が <code>[23]</code>（神名のカケラ）で
             <code>ParcelId</code> がその子の神名文字の行。<code>ConsumeExtraStep</code> が <code id="e-src-step">—</code>、
             <code>ConsumeExtraAmount</code> が <code id="e-src-amt">—</code> で、<b>その子の文字を今までに買った数</b>で
             1〜20 個目は 1 個、21〜40 個目は 2 個……と上がり、並びの最後（81 個目から 5 個）がそのあとも続きます</li>
-          <li>1 人ぶんの上限は <code>DB/ShopExcelTable.json</code> の <code>CategoryType</code> <code>SecretStone</code> の
+          <li>1 人ぶんの上限は ゲーム内データ の <code>CategoryType</code> <code>SecretStone</code> の
             <code>PurchaseCountLimit</code>（<b id="e-src-lim">—</b> 個）。<b>値段と上限が 1 人でも違ったら、データを作る側で止まります</b></li>
           <li>ブルアカ攻略 Wiki の早見表（★1→★5 が 330 文字・1,450 カケラ、★1→固有4 が 830 文字・3,950 カケラ、
             ★3→★5 が 220 文字・900 カケラ、固有2→固有4 が 380 文字・1,700 カケラ）と一致します</li>
         </ul>
         <p>出典 —
-          <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（レシピ・覚えるもの・カケラの値段）、
+          ゲーム内データ（レシピ・覚えるもの・カケラの値段）、
           <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（生徒と道具の名前、顔の絵、日本の上限）、
           <a href="https://bluearchive.wikiru.jp/?SandBox/%E7%A5%9E%E7%A7%98%E8%A7%A3%E6%94%BE%EF%BC%88%E9%99%90%E7%95%8C%E8%A7%A3%E6%94%BE%EF%BC%89" target="_blank" rel="noopener">ブルアカ攻略 Wiki</a>（呼び名と早見表の答え合わせ）、
           <a href="https://game8.jp/blue-archive/706922" target="_blank" rel="noopener">game8</a>（固有3→4 の神名文字。いまはデータ側にも入っていて、値が一致しています）。取得は <span id="e-ver">—</span>。</p>
@@ -782,18 +782,18 @@
           <li>段ごとの中身は SchaleDB の <code>config.json</code> の <code>PotentialMaterial</code>（25 要素）。
             <b>この配列の <code>[i]</code> は「i 段目に到達するぶん」ではなく「i 段目から i+1 段目へ上げるぶん」です。</b>
             到達段で引くと 5・10・15・20 段目の境目が全部 1 段ずれます</li>
-          <li>裏取りとして、<code>DB/CharacterPotentialStatExcelTable.json</code> の <code>RecipeId</code> を
-            <code>DB/RecipeExcelTable.json</code> → <code>DB/RecipeIngredientExcelTable.json</code> と辿り、
+          <li>裏取りとして、ゲーム内データ の <code>RecipeId</code> を
+            ゲーム内データ → ゲーム内データ と辿り、
             <b><span id="p-src-n">—</span> 手順すべてを 1 つずつ突き合わせています。</b>
             クレジット・オーパーツの個数・WB の冊数が 1 か所でも食い違ったら、データを作る側で止まります</li>
-          <li>どのオーパーツを使うかは <code>DB/CharacterPotentialExcelTable.json</code> の
+          <li>どのオーパーツを使うかは ゲーム内データ の
             <code>PotentialStatGroupId</code> を 100 で割った値。
             <b>SchaleDB 側の <code>PotentialMaterial</code> と <span id="p-src-s">—</span> 人全員で一致</b>しました</li>
           <li>枠は <code>PotentialStatGroupId</code> の下 2 桁で決まります。<code>10</code> が最大 HP、
             <code>20</code> が攻撃力、<code>30</code> が治癒力。WB もそれぞれ 応用体育 / 応用射撃 / 応用衛生 に固定です</li>
           <li>「この枠は使わない」の印は同じ表の <code>IsUnnecessaryStat</code>。ゲームのデータが持っている印で、
             こちらで判断したものではありません（治癒力に立っている生徒が <span id="p-src-un">—</span> 人います）</li>
-          <li>段の上限 25 と、開放に <b>Lv90</b> が要ることは <code>Excel/ConstCommonExcelTable.json</code> の
+          <li>段の上限 25 と、開放に <b>Lv90</b> が要ることは ゲーム内データ の
             <code>PotentialBonusStatMaxLevelMaxHP</code> ほかと <code>PotentialOpenConditionCharacterLevel</code></li>
           <li>伸び幅は <code>StatBonusRate</code>。<b>1 段あたり 20 で、10000 分率</b>なので 0.2%、25 段で 5% です。
             <b>25 段ぶん全部を数えて、段 × 20 になっていることを確かめています。</b>
@@ -810,7 +810,7 @@
           「◯◯の欠片」も応用 WB も 1 本も落ちてきませんでした。<b>裏が取れないので書かない</b>ことにしています。
           手持ちの数は自分で入れる形にしました。</p>
         <p>出典 —
-          <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（レシピ・枠・上限）、
+          ゲーム内データ（レシピ・枠・上限）、
           <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（段ごとの中身、生徒と道具の名前、顔の絵、伸びの掛け方）。取得は <span id="p-ver">—</span>。</p>
       </details>
 </div>
@@ -906,8 +906,7 @@
       <b>このサイトはファンが作った非公式のものです。</b>運営とは関係ありません。
       <small>掲載しているゲーム内の画像・アイコン・名称・数値は、Nexon Games / Yostar の
       「ブルーアーカイブ」から引用したもので、著作権はすべて権利者に帰属します。
-      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> と
-      <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">ba-data</a> から取得しています。
+      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> 等から取得しています。
       権利者の方でご指摘があれば <b>@0r.not</b> までご連絡ください。</small>
     </p>
   </div>

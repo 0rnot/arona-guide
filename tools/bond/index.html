@@ -587,15 +587,15 @@
         <ul>
           <li><b>贈り物の絆経験値</b> ＝ <code>ExpValue ×（一致したタグの数 ＋ 1）</code>。一致は 3 つで頭打ちなので、倍率は ×4 が上限です。数えるタグは生徒の <code>FavorItemTags</code>（好み）と <code>FavorItemUniqueTags</code>（とくに好き）、誰にでも効く <code>CommonFavorItemTags</code>（<code id="gen">—</code>）の 3 本です</li>
           <li><b>基本の絆経験値</b>は紫が 20、橙が 60。橙でも初音ミクのフォトカードときらめきの花束は 20 です</li>
-          <li><b>絆ランクの必要経験値</b>は <code>FavorLevelExcelTable</code>。絆 20 までで 1,845、50 までで 29,175、100 までで 240,225 です</li>
-          <li><b>増える能力</b>は <code>FavorLevelRewardExcelTable</code>。絆 50 までの合計が、別衣装の同じ生徒にもそのまま乗ります（<a href="https://appmedia.jp/?p=79723472" target="_blank" rel="noopener">AppMedia</a>）</li>
-          <li><b>愛用品</b>の開くランクは <code>CharacterGearExcelTable</code>、<b>絆ストーリーの青輝石</b>は <code>AcademyFavorScheduleExcelTable</code>、<b>メモロビ</b>は SchaleDB の <code>MemoryLobby</code> です</li>
-          <li><b>カフェタッチ</b>は 1 回 15（<code>CafeInteractionExcelTable</code>）。3 時間で回復し、訪問する生徒は 4 時と 16 時に入れ替わります（<a href="https://game8.jp/blue-archive/639224" target="_blank" rel="noopener">ゲームエイト</a>・<a href="https://bluearchive.wikiru.jp/?%E3%82%AB%E3%83%95%E3%82%A7" target="_blank" rel="noopener">ブルアカ Wiki</a>）。1 日の最大は 8 回、もう片方の店に招待し直すと 11 回です</li>
-          <li><b>スケジュール</b>は 1 回 <span id="src-sched">15</span>（<code>AcademyRewardExcelTable</code>）。どの場所でも同じで、ときどき 2 倍になります</li>
+          <li><b>絆ランクの必要経験値</b>は ゲーム内データ。絆 20 までで 1,845、50 までで 29,175、100 までで 240,225 です</li>
+          <li><b>増える能力</b>は ゲーム内データ。絆 50 までの合計が、別衣装の同じ生徒にもそのまま乗ります（<a href="https://appmedia.jp/?p=79723472" target="_blank" rel="noopener">AppMedia</a>）</li>
+          <li><b>愛用品</b>の開くランクは ゲーム内データ、<b>絆ストーリーの青輝石</b>は ゲーム内データ、<b>メモロビ</b>は SchaleDB の <code>MemoryLobby</code> です</li>
+          <li><b>カフェタッチ</b>は 1 回 15（ゲーム内データ）。3 時間で回復し、訪問する生徒は 4 時と 16 時に入れ替わります（<a href="https://game8.jp/blue-archive/639224" target="_blank" rel="noopener">ゲームエイト</a>・<a href="https://bluearchive.wikiru.jp/?%E3%82%AB%E3%83%95%E3%82%A7" target="_blank" rel="noopener">ブルアカ Wiki</a>）。1 日の最大は 8 回、もう片方の店に招待し直すと 11 回です</li>
+          <li><b>スケジュール</b>は 1 回 <span id="src-sched">15</span>（ゲーム内データ）。どの場所でも同じで、ときどき 2 倍になります</li>
         </ul>
         <p>出典 —
           <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（贈り物の式、生徒、メモロビ）、
-          <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（上の表の名前がついたもの）。取得は <span id="ver">—</span>。</p>
+          ゲーム内データ（上の表の名前がついたもの）。取得は <span id="ver">—</span>。</p>
       </details>
 
   <details class="src" data-sec="gift">
@@ -604,7 +604,7 @@
         <ul>
           <li>生徒には <code>FavorItemTags</code>（好み）と <code>FavorItemUniqueTags</code>（とくに好き）が付いています</li>
           <li>贈り物には <code>Tags</code> と <code>ExpValue</code>（基本の絆経験値。橙は 60、紫は 20）が付いています</li>
-          <li>さらに<b>誰にでも効く共通タグ</b>があります（<code>Excel/ConstCommonExcelTable.json</code> の <code>CommonFavorItemTags</code>: <code id="g-gen">—</code>）</li>
+          <li>さらに<b>誰にでも効く共通タグ</b>があります（ゲーム内データ の <code>CommonFavorItemTags</code>: <code id="g-gen">—</code>）</li>
           <li>絆経験値 ＝ <b><code>ExpValue ×（一致したタグの数 ＋ 1）</code></b>。<b>一致数は 3 で頭打ち</b>なので倍率の上限は ×4 です</li>
         </ul>
         <p><b>×4 が全員に効く贈り物は 2 つだけです。</b><b>美しい花束</b>と<b>さわやかな花束</b>が <span id="g-src-n">—</span> 人ぜんぶに ×4 で、
@@ -614,7 +614,7 @@
         <p><b>「きらめきの花束」と初音ミクのフォトカードだけは、橙でも基本値が 20 です。</b>名前が似ていても中身が違うので、上の一覧では基本値も出しています。</p>
         <p>出典 —
           <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（式そのもの、贈り物と生徒、学校名）、
-          <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（共通タグ）。取得は <span id="g-ver">—</span>。</p>
+          ゲーム内データ（共通タグ）。取得は <span id="g-ver">—</span>。</p>
       </details>
   </div>
 
@@ -671,8 +671,7 @@
       <b>このサイトはファンが作った非公式のものです。</b>運営とは関係ありません。
       <small>掲載しているゲーム内の画像・アイコン・名称・数値は、Nexon Games / Yostar の
       「ブルーアーカイブ」から引用したもので、著作権はすべて権利者に帰属します。
-      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> と
-      <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">ba-data</a> から取得しています。
+      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> 等から取得しています。
       権利者の方でご指摘があれば <b>@0r.not</b> までご連絡ください。</small>
     </p>
   </div>
@@ -692,7 +691,7 @@
   'use strict';
   var B = window.BOND;
   var el = function (id) { return document.getElementById(id); };
-  var TOUCH = 15;                       // カフェタッチ 1 回（CafeInteractionExcelTable の FavorEmoticonRewardAmount）
+  var TOUCH = 15;                       // カフェタッチ 1 回（ゲーム内データ の FavorEmoticonRewardAmount）
   var GEN = B.gen;                      // 誰にでも効く共通タグ
   var have = {};                        // have[giftId] = 個数
   /* **最初は誰も選んでいない。**顔の枠は none のまま置いておく。
@@ -718,7 +717,7 @@
   var lastGifts = null;                 // 前に描いた一覧（同じなら描き直さない）
 
   /* 星ごとの絆ランクの上限。**eleph のデータ（`fav1` と `steps[].fav`）をそのまま使う。**
-     元は `DB/CharacterTranscendenceExcelTable` の `MaxFavorLevel`（★1 から順に
+     元は `DB/ゲーム内データ` の `MaxFavorLevel`（★1 から順に
      10 / 10 / 20 / 30 / 100。2026-09-26 時点）。手で書くと、上限が変わった日に
      ここだけ古いまま残る。eleph のデータが読めなければ一言を出さないだけ */
   var CAPS = (function () {
@@ -730,7 +729,7 @@
   })();
 
   // 絆ランク L から L+1 へ上がるのに要る量。need[L-1]
-  /* 絆ランクの上限。**`FavorLevelExcelTable` の行数がそのまま上限**（いまは 100）。
+  /* 絆ランクの上限。**`ゲーム内データ` の行数がそのまま上限**（いまは 100）。
      100 と手で書いていると、上限が上がった日に入力欄と検査だけ古いまま残る
      （2026-08-31 の先生の指摘で、固有武器と同じ壊れ方だと分かった） */
   var MAXR = B.need.length;
@@ -985,7 +984,7 @@
       cap.innerHTML = '絆 ' + to + ' には <b>★' + needStar + '</b> が要ります。' +
         '<button type="button" class="qm" data-hint="絆ランクの上限は星で決まります——' +
         CAPS.map(function (c) { return '★' + c.star + ' は ' + c.cap; }).join('、') +
-        '。ゲームのデータ（CharacterTranscendenceExcelTable の MaxFavorLevel）の値です。"></button>';
+        '。ゲームのデータ（ゲーム内データ の MaxFavorLevel）の値です。"></button>';
       cap.hidden = false;
     } else {
       cap.hidden = true;

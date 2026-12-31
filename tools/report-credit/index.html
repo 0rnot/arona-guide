@@ -205,10 +205,10 @@
         <summary>数字の出どころ</summary>
         <p><b>どれもゲームのデータそのままです。</b><a href="../student-cost/">生徒の育成計算機</a>の「総額」と同じデータ・同じ数え方です。</p>
         <ul>
-          <li><code>DB/ItemExcelTable.json</code> の <code>StackableFunction</code>（SchaleDB の <code>items</code> では <code>ExpValue</code>）— レポート 1 枚の経験値 <code>50 / 500 / 2000 / 10000</code></li>
-          <li><code>DB/CharacterLevelExcelTable.json</code> — Lv1→Lv90 の経験値 <b id="s-exp">—</b>。1 経験値 <code id="s-cpe">—</code> クレジット（<code>ConstCommonExcelTable</code> の <code>CharacterLvUpCoefficient</code>）</li>
-          <li><code>DB/RecipeIngredientExcelTable.json</code> の <code>CostAmount</code> — スキルのクレジット</li>
-          <li>SchaleDB <code>equipment</code> の <code>RecipeCost</code> と <code>DB/EquipmentLevelExcelTable.json</code> の <code>TotalExp</code>（× <code>4</code>）— 装備の Tier 上げと強化</li>
+          <li>ゲーム内データ の <code>StackableFunction</code>（SchaleDB の <code>items</code> では <code>ExpValue</code>）— レポート 1 枚の経験値 <code>50 / 500 / 2000 / 10000</code></li>
+          <li>ゲーム内データ — Lv1→Lv90 の経験値 <b id="s-exp">—</b>。1 経験値 <code id="s-cpe">—</code> クレジット（ゲーム内データ の <code>CharacterLvUpCoefficient</code>）</li>
+          <li>ゲーム内データ の <code>CostAmount</code> — スキルのクレジット</li>
+          <li>SchaleDB <code>equipment</code> の <code>RecipeCost</code> と ゲーム内データ の <code>TotalExp</code>（× <code>4</code>）— 装備の Tier 上げと強化</li>
         </ul>
         <p><b>1 人を仕上げるクレジット <span id="s-per">—</span></b> ＝ レベル Lv1→Lv90 <span id="s-lv">—</span>
           ＋ EX スキル Lv1→Lv5 <span id="s-ex">—</span>
@@ -216,7 +216,7 @@
           ＋ 装備 3 部位 T1 Lv1→T10 Lv70 <span id="s-eq">—</span>（Tier 上げ <span id="s-eqt">—</span>・強化 <span id="s-eql">—</span>）。
           <b>星上げ・固有武器・愛用品は入れていません。</b></p>
         <p>出典 —
-          <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（jp ブランチ）、
+          ゲーム内データ、
           <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>。</p>
       </details>
     </div>
@@ -248,8 +248,7 @@
       <b>このサイトはファンが作った非公式のものです。</b>運営とは関係ありません。
       <small>掲載しているゲーム内の画像・アイコン・名称・数値は、Nexon Games / Yostar の
       「ブルーアーカイブ」から引用したもので、著作権はすべて権利者に帰属します。
-      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> と
-      <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">ba-data</a> から取得しています。
+      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> 等から取得しています。
       権利者の方でご指摘があれば <b>@0r.not</b> までご連絡ください。</small>
     </p>
   </div>

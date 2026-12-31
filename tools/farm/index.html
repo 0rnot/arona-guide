@@ -441,15 +441,15 @@
         <summary>数字の出どころ</summary>
         <p><b>落ちる個数はゲームのデータをそのまま読んでいます。</b>周回してドロップを数えた値ではありません。</p>
         <ul>
-          <!-- 指名手配は ba-data（9/23 から SchaleDB の遅れのため）。SchaleDB は 9/15 版のまま、
+          <!-- 指名手配は ゲーム内データ（9/23 から SchaleDB の遅れのため）。SchaleDB は 9/15 版のまま、
                9/23（v1.73）の指名手配の改修が入っていない。build_farm の chaser_stages_from_badb -->
           <li>ステージと報酬は <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> の
             <code>data/jp/stages.min.json</code>。任務・指名手配・拠点防衛・学園交流会のうち、
             素材が落ちる <b><span id="src-stage">—</span> 本</b>を載せています</li>
-          <li><b>指名手配だけは <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">ba-data</a> から直接読んでいます。</b>
+          <li><b>指名手配だけは ゲーム内データを参照しています。</b>
             9/23 の改修（エリアが 5 つに・ドロップ率の上昇・どのエリアもステージ07 から挑戦可能）が
-            SchaleDB にまだ入っていないためです。<code>WeekDungeonExcelTable</code> と
-            <code>WeekDungeonRewardExcelTable</code> で、確率は 1/10000 単位、<b>確率 0 の行は画面に出すだけで落ちません</b>。
+            SchaleDB にまだ入っていないためです。ゲーム内データ と
+            ゲーム内データ で、確率は 1/10000 単位、<b>確率 0 の行は画面に出すだけで落ちません</b>。
             「使うとすぐ開く箱」のアイテム（例 <code>30022</code> → 箱 <code>10322</code>、初級戦術教育BD のゲヘナかハイランダー）は
             箱に開いて数えています。9/9 版のデータで同じ組み方をすると、SchaleDB の 30 本と行ごとに一致しました。
             <b>神名文字 20 種の箱（<code>10600</code>）も 1 周 10% で落ちる</b>ので、1 種あたり 0.005 個として載せています</li>
@@ -463,7 +463,7 @@
           <li>箱（<code>GachaGroup</code>）の中身は SchaleDB の
             <code>data/groups.min.json</code>。中身ごとに <code>Chance</code> が入っているので、
             期待個数は <code>箱の期待個数 × 中身の Chance × 中身の個数</code>です。
-            <b>ba-data の <code>GachaElementExcelTable</code> は、SchaleDB にまだ無い 9/23 の指名手配の箱にだけ使っています</b>
+            <b>ゲーム内データ は、SchaleDB にまだ無い 9/23 の指名手配の箱にだけ使っています</b>
             （そのときは画面に出る素材の顔ぶれと突き合わせ、食い違えばデータを作る側で止まります）。
             あちらは古い箱で学校が欠けていて、たとえば箱 <code>10314</code> が
             「百鬼夜行・トリニティ・アリウスの 3 種で各 1/3」になっています。
@@ -496,7 +496,7 @@
           倍率が報酬のどの行に掛かるかまではデータに書かれていないので、そこは確かめられていません。</p>
         <p>出典 —
           <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>、指名手配は
-          <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">ba-data</a>。
+          ゲーム内データ。
           期待個数の出し方も、あちらの <code>assets/ItemView-*.js</code> に合わせています。
           取得は <span id="ver">—</span>。</p>
       </details>
@@ -519,7 +519,7 @@
           <code>item_icon_material_exskill_*</code> が戦術教育 BD、<code>item_icon_skillbook_*</code> が技術ノート、それ以外の <code>item_icon_material_*</code> がオーパーツです（<code>Category</code> はどれも <code>Material</code> で区別が付きません）。</p>
         <p><b>Lv9 → Lv10 の秘伝ノートは、ここには出していません。</b>誰でも 1 冊で同じで、素材から生徒を絞る役に立たないためです。</p>
         <p><b>愛用品で使うぶんは数えていません。</b>個数はスキルを上げるぶんだけです。愛用品で使うオーパーツも合わせて見たいときは<a href="../student-cost/">生徒の育成計算機</a>で出せます。</p>
-        <p>出典 — <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（生徒・素材と必要数）、<a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（レシピ）。取得は <span id="u-ver">—</span>。</p>
+        <p>出典 — <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（生徒・素材と必要数）、ゲーム内データ（レシピ）。取得は <span id="u-ver">—</span>。</p>
       </details>
 </div>
 
@@ -600,8 +600,7 @@
       <b>このサイトはファンが作った非公式のものです。</b>運営とは関係ありません。
       <small>掲載しているゲーム内の画像・アイコン・名称・数値は、Nexon Games / Yostar の
       「ブルーアーカイブ」から引用したもので、著作権はすべて権利者に帰属します。
-      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> と
-      <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">ba-data</a> から取得しています。
+      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> 等から取得しています。
       権利者の方でご指摘があれば <b>@0r.not</b> までご連絡ください。</small>
     </p>
   </div>

@@ -9,7 +9,7 @@
   たぶんありません。黙って持っていかれるのが困るだけです。
 
   ゲーム内の画像・名称・数値の著作権は Nexon Games / Yostar に帰属します。
-  それらの引用元は SchaleDB と electricgoat/ba-data です（ページ下部に明記）。
+  それらの引用元は SchaleDB 等です（ページ下部に明記）。
 
   wm: arona-guide/tl/2026-09-01/0rnot
 -->
@@ -1500,15 +1500,15 @@ body.rz.row, body.rz.row * { cursor:row-resize !important; }
         （2026-09-03。ナギサ（水着）の EX は会心ダメージとオーバーコストを同じ「味方1人」に
         配るのに、選ぶ欄が 2 つに分かれていて、片方だけ選ぶとオーバーコストが立ちませんでした。
         1 人に決まらないときは渡しません）</li>
-      <li><b>ボスがいつ EX を撃つか</b> — ba-data の <code>DB/BossExternalBTExcelTable.json</code>（ビヘイビアツリー）。
+      <li><b>ボスがいつ EX を撃つか</b> — ゲーム内データ（ビヘイビアツリー）。
         <code>UseNormalSkill N → UseSelectExSkill i</code> は「通常スキル N 発目のあとに EX の i 番」、
         <code>CheckPeriod ms → AddActiveGauge v</code> と <code>CheckActiveGaugeOver t</code> はゲージで撃つぶん、
         <code>HPUnder hp → ChangePhase p</code> はフェーズの切り替わりです</li>
       <li><b>通常スキル 1 発の長さ</b> — <code>LevelSkill/&lt;スキル名&gt;.json</code>。
         通常攻撃の型は <code>AnimationFrames</code> の <code>AttackIngDuration</code>、
         Timeline の型はトップレベルの <code>Duration</code>。30fps で秒に直しています</li>
-      <li><b>EX の並び</b> — <code>DB/CharacterSkillListExcelTable.json</code> の <code>ExSkillGroupId</code></li>
-      <li><b>ボスの HP と通常攻撃の速さ</b> — <code>DB/CharacterStatExcelTable.json</code> の
+      <li><b>EX の並び</b> — ゲーム内データ の <code>ExSkillGroupId</code></li>
+      <li><b>ボスの HP と通常攻撃の速さ</b> — ゲーム内データ の
         <code>MaxHP1</code> と <code>NormalAttackSpeed</code></li>
       <li><b>14 体 × TL 4 本の答え合わせ</b>（2026-09-01）
         <button type="button" class="qm" data-hint="ボスごとに TL を 4 本ずつ（合計 56 本）。数字は 240 秒ぶん撃ち切ったときの与ダメージが
@@ -1608,9 +1608,9 @@ body.rz.row, body.rz.row * { cursor:row-resize !important; }
             <b>敵が 1 体なのは 14 体のうちビナーだけ</b>で、ホドは 2、ヒエロニムスとクロカゲと
             グレゴリオとペロロジラは 3、ゴズは 4、KAITEN FX Mk.0 とケセドとホバークラフトは 6〜7、
             イェソドは 8、ドラム缶ガニは 9 です。部位の一覧は
-            <code>DB/CharacterStatExcelTable.json</code> の、そのボスと同じ Ground 番号の行から
+            ゲーム内データ の、そのボスと同じ Ground 番号の行から
             作っています（名前は <code>schaledb.com/data/jp/enemies.min.json</code> の
-            <code>Name</code>、無いものは <code>LocalizeEtcExcelTable</code> の
+            <code>Name</code>、無いものは ゲーム内データ の
             <code>NameJp</code>、それも無ければ <code>DevName</code> をそのまま出します）。
             <b>ただし通常攻撃はいつもボス本体に当たる前提のままです</b></li>
           <li><b>ボス側の被ダメージ率は「ボスの状態」で置きます。</b>
@@ -1636,7 +1636,7 @@ body.rz.row, body.rz.row * { cursor:row-resize !important; }
             入りますが、60% のほうは演出が無く HP バーも出たままなので、
             見ただけでは移行に気づきません</li>
         </ul></li>
-      <li><b>スコア</b> — <code>DB/RaidStageExcelTable.json</code> の
+      <li><b>スコア</b> — ゲーム内データ の
         <code>DefaultClearScore ＋ HPPercentScore ＋ max(0, MaximumScore − 経過秒 × PerSecondMinusScore÷10)</code>。
         <a href="../raid/#pane=score">総力戦のスコア計算</a>と同じ値です（総力戦 109 段ぜんぶで一致）。
         <b>1 部隊で倒しきったときの数字</b>で、実際は全部隊の合計秒ぶん減ります</li>
@@ -1683,7 +1683,7 @@ body.rz.row, body.rz.row * { cursor:row-resize !important; }
           <li><b>防御無視</b>（<code>IgnoreDef</code>、28 件）は
             <code>getDefenseDamageReductionMod</code> の第 2 引数として渡します</li>
           <li><b>コスト回復が動き出すのは戦闘開始から 2.0 秒後</b>
-            （<code>Excel/ConstCombatExcelTable.json</code> の
+            （ゲーム内データ の
             <code>PlayerRegenCostDelay: 2000</code>）。
             2026-08-30 は kur-3dcg の TL 作成支援ツールの
             <code>RECOVERY_DELAY_MS = 2033</code> に合わせていましたが、
@@ -1722,7 +1722,7 @@ body.rz.row, body.rz.row * { cursor:row-resize !important; }
             「イブキも手伝う！」の側にあります。目印で結んで人数を借りています。
             <b>「味方1人」は選ぶまで誰にも乗らず、2 人以上は選ばなければ全員に乗ります</b></li>
           <li><b>フェーズの切り替わり</b>は、削った量が
-            <code>DB/BossExternalBTExcelTable.json</code> の <code>HPUnder</code> を
+            ゲーム内データ の <code>HPUnder</code> を
             下回った時刻で移します（移り先は <code>ChangePhase</code> の引数）。
             <b>各フェーズの行動は、そのフェーズの頭からの時刻として描いています。</b>
             元データの引き金は <code>UseNormalSkill</code> の「N 発目」で、どのフェーズも
@@ -1759,15 +1759,15 @@ body.rz.row, body.rz.row * { cursor:row-resize !important; }
         </ul>
         <b>通常攻撃側の <code>EnhanceBasicsDamageRate</code> だけは、本に章がありません。</b>
         EX 枠と同じ形として通常攻撃に掛けています。ここだけこちらの当てはめです</li>
-      <li><b>特効（弾種 × 装甲）</b> — <code>DB/BulletArmorDamageFactorExcelTable.json</code>。
+      <li><b>特効（弾種 × 装甲）</b> — ゲーム内データ。
         貫通 → 重装甲が 20000（＝200%）、貫通 → 軽装甲が 5000（＝50%）</li>
-      <li><b>地形</b> — <code>DB/TerrainAdaptationFactorExcelTable.json</code> の
+      <li><b>地形</b> — ゲーム内データ の
         <code>AttackPowerFactor</code>。D 8000 ／ C 9000 ／ B 10000 ／ A 11000 ／ S 12000 ／ SS 13000。
         市街・屋外・屋内で値は同じでした。ステージの地形は
-        <code>DB/GroundExcelTable.json</code> の <code>StageTopography</code></li>
-      <li><b>敵のレベル</b> — <code>DB/RaidStageExcelTable.json</code> の <code>GroundId</code> →
-        <code>DB/GroundExcelTable.json</code> の <code>LevelBoss</code>（ビナー Torment は 90）</li>
-      <li><b>支援値</b> — <code>DB/CharacterStatsTransExcelTable.json</code>。
+        ゲーム内データ の <code>StageTopography</code></li>
+      <li><b>敵のレベル</b> — ゲーム内データ の <code>GroundId</code> →
+        ゲーム内データ の <code>LevelBoss</code>（ビナー Torment は 90）</li>
+      <li><b>支援値</b> — ゲーム内データ。
         SPECIAL の HP・攻撃 10%、防御・治癒 5% を切り捨てて STRIKER に足します。
         <b>元になるのはスキルのパッシブを乗せる前の値</b>（実物の TL の見出しと
         4 つとも一致。2026-09-01）</li>
@@ -1779,7 +1779,7 @@ body.rz.row, body.rz.row * { cursor:row-resize !important; }
         <b>★3 で地形適性 +1</b>（SchaleDB <code>common.js</code> 7812 行の
         <code>if (statPreviewWeaponGrade &gt;= 3)</code>。星を見ずに足していて、
         固有2 の子まで 1 段上がっていました）と、<b>★4 の追加ステータス</b>
-        （<code>DB/CharacterWeaponExcelTable.json</code> の <code>StatType</code>／
+        （ゲーム内データ の <code>StatType</code>／
         <code>StatValue</code> の 4 番目。ネル（制服）は貫通特効 +1000、
         リオとイブキ（水着）はコスト上限 +5000。SchaleDB のデータには入っていません）。
         <b>固有武器のレベル上限も星で決まります</b>——★1 が Lv30、★2 が 40、★3 が 50、★4 が 60
@@ -1853,7 +1853,7 @@ body.rz.row, body.rz.row * { cursor:row-resize !important; }
         移動・通常攻撃・接敵でもずれます（素の実測が 25.0 でなく 25.2 秒でした）</li>
       <li><b>通常攻撃（オートアタック）</b> — 周期は SchaleDB の
         <code>students.min.json</code> の <code>Skills.Normal.Frames</code>
-        （＝ ba-data の <code>LevelSkill/&lt;NormalSkillGroupId&gt;.json</code> の
+        （＝ ゲーム内データ の <code>LevelSkill/&lt;NormalSkillGroupId&gt;.json</code> の
         <code>AnimationFrames</code>）。<b>1 回の攻撃 ＝ <code>AttackIngDuration</code></b> で、
         その中で <code>Hits</code>（分割率。合計 10000）のぶんが飛びます
         （読み方は上の「1 回のスキルで何発出るか」と同じ）。
@@ -1861,7 +1861,7 @@ body.rz.row, body.rz.row * { cursor:row-resize !important; }
         （ネル（制服）は 60 ÷ 12 ＝ 5 回）で、撃ち切ると
         <code>AttackBurstRoundOverDelay ＋ AttackReloadDuration</code> だけ空きます。
         戦闘開始と、EX の演出が明けたあとは <code>AttackEnterDuration</code> ぶん構え直します。
-        速さは <code>NormalAttackSpeed</code>（<code>DB/CharacterStatExcelTable</code>。
+        速さは <code>NormalAttackSpeed</code>（ゲーム内データ。
         10000 が等倍）と、バフで動く <code>AttackSpeed</code> で割ります。
         <b><code>AttackStartDuration</code> と <code>AttackEndDuration</code> は入れていません</b> —
         1 回ごとに入るのか弾倉ごとに 1 回なのかがデータから決められないためです
@@ -1926,7 +1926,7 @@ body.rz.row, body.rz.row * { cursor:row-resize !important; }
         <a href="https://kamigame.jp/bluearchive/page/291958223466948853.html" target="_blank" rel="noopener">kamigame のクロカゲ</a>が
         「グロッキー状態中は全ての敵の会心率が最大となる。」、gamerch の同じ記事が
         「グロッキー中はこちらの攻撃すべてが確定会心となる」と書いています。
-        <b>ゲームの表には入っていません</b>（<code>ConstCombatExcelTable</code> の
+        <b>ゲームの表には入っていません</b>（ゲーム内データ の
         <code>CriticalConstA〜D</code> にも SchaleDB にもグロッキーの分岐はありません）。
         ゲージはダメージで貯まり、そのダメージが会心で変わるので、
         グロッキー無しで 1 度引いてから区間を入れて引き直す、を繰り返して決めています</li>
@@ -1969,8 +1969,7 @@ body.rz.row, body.rz.row * { cursor:row-resize !important; }
       <b>このサイトはファンが作った非公式のものです。</b>運営とは関係ありません。
       <small>掲載しているゲーム内の画像・アイコン・名称・数値は、Nexon Games / Yostar の
       「ブルーアーカイブ」から引用したもので、著作権はすべて権利者に帰属します。
-      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> と
-      <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">ba-data</a> から取得しています。
+      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> 等から取得しています。
       権利者の方でご指摘があれば <b>@0r.not</b> までご連絡ください。</small>
     </p>
   </div>

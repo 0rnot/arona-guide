@@ -668,7 +668,7 @@
     <div class="tpane" id="sec-cal" data-p="cal" role="tabpanel" aria-labelledby="tb-sec-cal" tabindex="0">
   <div class="stats c3 row3 strip" style="margin-top:12px">
     <div class="stat hero">
-      <div class="k" id="o-next-k">次の総力戦<button type="button" class="qm" id="o-next-q" data-hint="ゲームのデータ（ba-data の RaidSeasonManageExcelTable）に入っている、これからの開催です。運営の都合でずれることはあります。"></button></div>
+      <div class="k" id="o-next-k">次の総力戦<button type="button" class="qm" id="o-next-q" data-hint="ゲームのデータ（ゲーム内データ）に入っている、これからの開催です。運営の都合でずれることはあります。"></button></div>
       <div class="v" id="o-next">—</div>
       <div class="sub" id="o-next-sub"></div>
     </div>
@@ -776,14 +776,14 @@
       10000 が等倍なので、20000 なら ×2.0、5000 なら ×0.5 です。<b>ここは推測していません。</b></p>
     <p><b>ボスの地形・装甲・攻撃属性は <code>data/jp/raids.min.json</code> から。</b>
       <code>BulletTypeInsane</code> という別の攻撃属性が入っているので、Insane 以上ではそちらに切り替えています。大決戦の装甲の組み合わせは <code>RaidSeasons[].EliminateSeasons</code> の実績から拾っています。</p>
-    <p><b>生徒の地形適性は 0〜5 の数値です（ゲーム内の D / C / B / A / S / SS）。</b>固有武器の <code>AdaptationType</code> と <code>AdaptationValue</code> を足したものが、武器ありの値で、並び順にはこちらを使っています。<b>上がるのは ★3（3 凸）からで、上がり幅は 1 段が 248 人、2 段が 27 人です</b>（<code>CharacterWeaponExcelTable</code> の <code>StatType[2]</code> を数えました）。</p>
+    <p><b>生徒の地形適性は 0〜5 の数値です（ゲーム内の D / C / B / A / S / SS）。</b>固有武器の <code>AdaptationType</code> と <code>AdaptationValue</code> を足したものが、武器ありの値で、並び順にはこちらを使っています。<b>上がるのは ★3（3 凸）からで、上がり幅は 1 段が 248 人、2 段が 27 人です</b>（ゲーム内データ の <code>StatType[2]</code> を数えました）。</p>
     <p><b>順位は付けていません。</b>実際の火力はレベル・装備・スキル・編成で変わるもので、ここが出せるのは「属性が通るか」「その地形で当たるか」までです。</p>
     <p>出典 — <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>。取得は <span id="info-ver">—</span>。</p>
   </details>
 
   <details class="src" data-sec="score">
         <summary>数字の出どころ</summary>
-        <p><b>スコアの式は、ゲームのデータの列そのものです。</b><a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">ba-data</a> の <code>DB/RaidStageExcelTable.json</code>（総力戦 168 行）と <code>DB/EliminateRaidStageExcelTable.json</code>（大決戦 532 行）に、ボスと難易度ごとに 4 つの数が入っています。</p>
+        <p><b>スコアの式は、ゲームのデータの列そのものです。</b>ゲーム内データ（総力戦 168 行）と ゲーム内データ（大決戦 532 行）に、ボスと難易度ごとに 4 つの数が入っています。</p>
         <ul>
           <li><code>DefaultClearScore</code> — <b>倒したときに必ずもらえるぶん</b></li>
           <li><code>HPPercentScore</code> — <b>HP をぜんぶ削ったときのぶん</b>。削りきれなければその割合ぶん</li>
@@ -811,7 +811,7 @@
         <p><b>地形と装甲はスコアに関係しません。</b>大決戦の行は「ボス_地形_装甲」という名前で 532 行ありますが、<b>同じボス・同じ難易度なら中身が 1 種類しかありませんでした。</b>総力戦にも <code>Binah_Street</code> のような地形つきの行がありますが、そちらも値は同じです。なので 194 行に畳んで持っています。</p>
         <p><b>ボスの日本語名は <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> から引いています。</b>ゲームのデータ側は <code>Binah</code> のような開発名しか持っていません。<b>表によって大文字小文字が揃っていない</b>（<code>ShiroKuro</code> と <code>Shirokuro</code>）ので小文字にして引き、大決戦だけ別名になっている 2 つ（<code>Kaitenger</code> ＝ KAITEN FX Mk.0、<code>HoverCraft</code> ＝ ホバークラフト）は対応表を持っています。</p>
         <p><b>倒しきれなかったときは、クリアぶんと時間ぶんが入りません。</b>HP を削った割合ぶんだけになります。この扱いはデータに明記されていないので、<code>MinimumAcquisitionScore</code> が「クリアしたときの最低」であることからの読み取りです。</p>
-        <p>出典 — <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（スコアの列）、<a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（ボスの名前と絵）、<a href="https://kina-ko-m-ochi.net/score/" target="_blank" rel="noopener">きなこもち「総力戦・大決戦スコア計算機」</a>（1 秒あたりの減点と 3,600 秒）、<a href="https://w.atwiki.jp/aniwotawiki/pages/52198.html" target="_blank" rel="noopener">アニヲタ Wiki</a>（順位差の実例）。取得は <span id="rs-ver">—</span>。</p>
+        <p>出典 — ゲーム内データ（スコアの列）、<a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（ボスの名前と絵）、<a href="https://kina-ko-m-ochi.net/score/" target="_blank" rel="noopener">きなこもち「総力戦・大決戦スコア計算機」</a>（1 秒あたりの減点と 3,600 秒）、<a href="https://w.atwiki.jp/aniwotawiki/pages/52198.html" target="_blank" rel="noopener">アニヲタ Wiki</a>（順位差の実例）。取得は <span id="rs-ver">—</span>。</p>
   </details>
 
   <details class="src" data-sec="cal">
@@ -824,7 +824,7 @@
       <p><b>大決戦の「Torment に挑戦できる防御タイプ」は <code>OpenDifficulty</code> です。</b>防御タイプごとに、その回で開く難易度の番号が入っています。番号は
         Normal・Hard・VeryHard・Hardcore・Extreme・Insane・Torment・Lunatic の順で、
         <b>6 なら Torment まで</b>、5 なら Insane までです。</p>
-      <p><b>「これからの開催」は見積もりではありません。</b>ゲームのデータの期間表から、そのまま出しています。<button type="button" class="qm" data-hint="総力戦は RaidSeasonManageExcelTable、大決戦は EliminateRaidSeasonManageExcelTable、制約解除決戦は MultiFloorRaidSeasonManageExcelTable です。列の綴りが違い、前の 2 つは SeasonStartData / SeasonEndData、制約解除決戦だけ SeasonStartDate / SeasonEndDate です。"></button><b>開催済みのぶんは SchaleDB の <code>raids.min.json</code>、これからのぶんは ba-data の期間表</b>という二本立てです。運営の都合でずれることはあるので、最終的な告知は公式 X の「総力戦＆大決戦スケジュール」と「予告」で出ます。期間表が取れなかったときだけ、直近 6 回の間隔から出した見積もりに戻ります。</p>
+      <p><b>「これからの開催」は見積もりではありません。</b>ゲームのデータの期間表から、そのまま出しています。<button type="button" class="qm" data-hint="総力戦は ゲーム内データ、大決戦は ゲーム内データ、制約解除決戦は ゲーム内データ です。列の綴りが違い、前の 2 つは SeasonStartData / SeasonEndData、制約解除決戦だけ SeasonStartDate / SeasonEndDate です。"></button><b>開催済みのぶんは SchaleDB の <code>raids.min.json</code>、これからのぶんは ゲーム内データ の期間表</b>という二本立てです。運営の都合でずれることはあるので、最終的な告知は公式 X の「総力戦＆大決戦スケジュール」と「予告」で出ます。期間表が取れなかったときだけ、直近 6 回の間隔から出した見積もりに戻ります。</p>
       <p>ボスの装甲と攻撃属性は <code>Raid</code> の <code>ArmorType</code> /
         <code>BulletType</code> / <code>BulletTypeInsane</code> です。
         Insane 以上では攻撃属性が変わるボスがいるので、両方を出しています。相性の詳細は「ボス情報」の区画にあります。</p>
@@ -885,8 +885,7 @@
       <b>このサイトはファンが作った非公式のものです。</b>運営とは関係ありません。
       <small>掲載しているゲーム内の画像・アイコン・名称・数値は、Nexon Games / Yostar の
       「ブルーアーカイブ」から引用したもので、著作権はすべて権利者に帰属します。
-      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> と
-      <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">ba-data</a> から取得しています。
+      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> 等から取得しています。
       権利者の方でご指摘があれば <b>@0r.not</b> までご連絡ください。</small>
     </p>
   </div>
@@ -1149,7 +1148,7 @@
     }).join('');
 
     // **大決戦に Lunatic は無い。**段は Normal〜Torment の 7 つだけで、
-    // `EliminateRaidStageExcelTable` にも Lunatic の行が 1 つも無い。
+    // `ゲーム内データ` にも Lunatic の行が 1 つも無い。
     // `b.mx` は総力戦の `MaxDifficulty` なので、そのまま使うと 8 つ目が出る
     // （2026-09-24 に見つけた）。
     var mx = (mode === 'elim') ? Math.min(b.mx, 6) : b.mx;

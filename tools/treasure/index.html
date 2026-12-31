@@ -408,14 +408,14 @@
       <details class="src">
         <summary>数字の出どころと、計算のしくみ</summary>
         <p><b>備品の名前・大きさ・個数と、当てたときにもらえるものは、イベントのデータそのままです。</b>
-          <code>DB/EventContentTreasureRoundExcelTable.json</code> の <code>RewardID</code> から
-          <code>DB/EventContentTreasureRewardExcelTable.json</code> を引き、
+          ゲーム内データ の <code>RewardID</code> から
+          ゲーム内データ を引き、
           <code>CellUnderImageWidth</code> / <code>CellUnderImageHeight</code>（よこ・たて）と
           <code>RewardParcelType</code> / <code>RewardParcelId</code> / <code>RewardParcelAmount</code>（中身）を読んでいます。
           名前は <code>Item</code> が <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> の
           <code>items.min.json</code>、<code>Equipment</code> が <code>equipment.min.json</code> です。
           <b>どちらにも載っていない Id が 3 つ（85363・85373・85403。復刻イベントの通貨）あり、そこは
-          ba-data の <code>ItemExcelTable</code> ＋ <code>LocalizeEtc</code> の日本語名で補っています。</b>
+          ゲーム内データ ＋ <code>LocalizeEtc</code> の日本語名で補っています。</b>
           それでも引けないものが出たら「？（Item 85363）」のように Id ごと出します。伏せると、何が抜けたのか分からなくなるからです。</p>
         <p><b>開いた直後は、選んだイベントの 1 周目が入っています。</b>周を押せば入れ替わります。
           名前・よこ・たて・個数はどれも手で書き換えられるので、データが追いついていない回でも使えます。</p>
@@ -424,23 +424,23 @@
           <a href="https://github.com/terry-u16/schale-inventory-management" target="_blank" rel="noopener">terry-u16 の在庫管理計算機</a>も、置き方を「回した／回していない」の 2 通りで数えています。</p>
         <p><b>置いてある前提。</b>置き方はあり得る全通りから一様に選ばれていて、開ける前に決まっており、あとから変わらない。この 3 つを仮定しています。決まった型（絶対に出ない配置）があると、ここで出す数字はずれます。</p>
         <p><b>数え上げのやり方。</b>盤を左の列から順に見ていき、各行について「いまの列から先、あと何マスぶん埋まっているか」だけを持ち歩きます。前向きの数え上げと後ろ向きの数え上げを掛け合わせると、1 マスごとの確率が厳密に出ます。1 周目（タツノオトシゴ 4・海藻 3・ウニ 1）なら、置き方は <b>175,761,438 通り</b>あります。</p>
-        <p><b>確定オープン（「踊らされし芸術」から）。</b>公式のお知らせのとおり、何もないマスをめくるたびに 1 回ぶんたまり、使うと「未発見の宝物の中から小さいもの」のマスが開きます。データでは <code>DB/EventContentTreasureExcelTable.json</code> の <code>IsCertainOpen</code> と、<code>EventContentTreasureRoundExcelTable</code> の <code>CertainOpenChargeCount</code> です。
+        <p><b>確定オープン（「踊らされし芸術」から）。</b>公式のお知らせのとおり、何もないマスをめくるたびに 1 回ぶんたまり、使うと「未発見の宝物の中から小さいもの」のマスが開きます。データでは ゲーム内データ の <code>IsCertainOpen</code> と、ゲーム内データ の <code>CertainOpenChargeCount</code> です。
           計算に使うのは 2 つだけです。そのマスにその備品があること、そして<b>出た備品より小さい備品は、どれも今見えているマスのどれかを覆っている</b>こと。小さいほうに見つかっていないものが残っていれば、そちらが開いていたはずだからです。
           <b>その備品のどのマスが選ばれるかは公開されていない</b>ので、選ばれ方そのものからは何も読み取っていません。</p>
         <p><b>備品の大きさと個数は、ゲームのデータから毎日作り直しています。</b>
-          <code>DB/EventContentTreasureRoundExcelTable.json</code> の <code>RewardID</code> と <code>RewardAmount</code> が周ごとの中身、
-          <code>DB/EventContentTreasureRewardExcelTable.json</code> の <code>CellUnderImageWidth</code> / <code>CellUnderImageHeight</code> が備品の大きさ、
+          ゲーム内データ の <code>RewardID</code> と <code>RewardAmount</code> が周ごとの中身、
+          ゲーム内データ の <code>CellUnderImageWidth</code> / <code>CellUnderImageHeight</code> が備品の大きさ、
           <code>TreasureRoundSize</code> が盤の大きさです。備品の名前は <code>LocalizeCodeID</code> を
-          <b>XXHash32（seed 0）</b>にかけて <code>DB/LocalizeExcelTable.json</code> の <code>Key</code> と突き合わせて引いています。<b>新しいイベントが来れば、翌日には選べるようになります。</b></p>
+          <b>XXHash32（seed 0）</b>にかけて ゲーム内データ の <code>Key</code> と突き合わせて引いています。<b>新しいイベントが来れば、翌日には選べるようになります。</b></p>
         <p><b>2026-08-30 まではここに DIVE into OCEAN！の 13 周ぶんを手で書いていました。</b>
           <a href="https://github.com/terry-u16/schale-inventory-management" target="_blank" rel="noopener">terry-u16/schale-inventory-management</a>（MIT ライセンス）の
           <code>src/components/MainArea.tsx</code> から写したものです。データから作り直した値と 1 つ残らず一致しました。「周目」という呼び方も、ゲーム側の列名 <code>TreasureRound</code> と、同じリポジトリの日本語ロケール（1周目〜13周目以降）に合わせています。解き方は同じ考え方の DP ですが、こちらは通り数がいくつでも厳密な値を出します。</p>
         <p><b>過去のイベントもぜんぶ選べます。</b>在庫管理のミニゲームは名前と大きさを変えて何度も来ていて、今のところ 12 回ぶんが入っています。載っていないものでも、備品は毎回 3 種類なので、上の欄を書き換えればそのまま使えます。</p>
         <p><b>備品そのものの絵は出していません。</b>データが指す絵
           （<code>CellUnderImagePath</code>）はゲーム内アセットで、ここが使ってよい
-          出どころ（SchaleDB・ba-data）に実体がありませんでした。
+          出どころ（SchaleDB・ゲーム内データ）に実体がありませんでした。
           代わりに、当てるともらえるもののアイコンを SchaleDB から出しています。</p>
-        <p>出典 — <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（周ごとの中身・備品の大きさ・名前）、<a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（イベント名・報酬のアイコン）。取得は <span id="ver">—</span>。</p>
+        <p>出典 — ゲーム内データ（周ごとの中身・備品の大きさ・名前）、<a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（イベント名・報酬のアイコン）。取得は <span id="ver">—</span>。</p>
       </details>
     </div>
 
@@ -471,8 +471,7 @@
       <b>このサイトはファンが作った非公式のものです。</b>運営とは関係ありません。
       <small>掲載しているゲーム内の画像・アイコン・名称・数値は、Nexon Games / Yostar の
       「ブルーアーカイブ」から引用したもので、著作権はすべて権利者に帰属します。
-      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> と
-      <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">ba-data</a> から取得しています。
+      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> 等から取得しています。
       権利者の方でご指摘があれば <b>@0r.not</b> までご連絡ください。</small>
     </p>
   </div>

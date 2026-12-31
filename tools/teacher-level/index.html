@@ -359,19 +359,19 @@
       <details class="src">
         <summary>数字の出どころ</summary>
         <ul>
-          <li><b>レベルごとの必要経験値・AP 上限・新米先生ブースト</b>は <code>AccountLevelExcelTable</code>。消費した AP と先生経験値は 1 対 1（<code>AccountExpRatio: 1</code>）で、Lv1 から Lv90 までの合計は 294,782 です</li>
+          <li><b>レベルごとの必要経験値・AP 上限・新米先生ブースト</b>は ゲーム内データ。消費した AP と先生経験値は 1 対 1（<code>AccountExpRatio: 1</code>）で、Lv1 から Lv90 までの合計は 294,782 です</li>
           <li><b>新米先生ブースト</b>は Lv50 まで ＋250%、Lv70 まで ＋200%、Lv83 まで ＋150%、Lv85 まで ＋100%、Lv88 まで ＋50%。もらえる経験値が増えるものなので、レベルごとに割って足しています</li>
-          <li><b>月額商品</b>の経験値は同じ表の <code>PlusExpRatio1</code>（＋30%）と <code>PlusExpRatio2</code>（＋20%）、値段は <code>ProductMonthlyExcelTable</code> です</li>
-          <li><b>自然回復</b>は 6 分に 1（<code>CurrencyExcelTable</code>）。上限で止まるので、1 日 240 は溢れさせないときの数です</li>
-          <li><b>ミッション</b>は <code>MissionExcelTable</code>。デイリーがログイン 100 ＋ スケジュール 2 回 50、ウィークリーが 5 日ログイン 200 ＋ スケジュール 9 回 150。<b>サークル</b>の 10 は <code>ClanRewardExcelTable</code> です</li>
-          <li><b>青輝石での回復</b>は 1 回 120 AP。値段は 3 回目まで 30、6 回目まで 60、9 回目まで 100、12 回目まで 150、15 回目まで 200、20 回目まで 300（<code>ShopExcelTable</code>・<code>GoodsExcelTable</code>）</li>
-          <li><b>カフェ</b>は 1 号店の生産量の上限（<code>CafeProductionExcelTable</code>）です</li>
-          <li><b>熟達証書</b>の週の上限は <code>MaxApMasterCoinPerWeek: 12000</code> と月額商品ぶんの +2,000 / +1,000。ミッションからはデイリーで 1 日 120、ウィークリーで週 300。ショップの品と枚数は <code>ShopExcelTable</code> の <code>MasterCoin</code> です</li>
+          <li><b>月額商品</b>の経験値は同じ表の <code>PlusExpRatio1</code>（＋30%）と <code>PlusExpRatio2</code>（＋20%）、値段は ゲーム内データ です</li>
+          <li><b>自然回復</b>は 6 分に 1（ゲーム内データ）。上限で止まるので、1 日 240 は溢れさせないときの数です</li>
+          <li><b>ミッション</b>は ゲーム内データ。デイリーがログイン 100 ＋ スケジュール 2 回 50、ウィークリーが 5 日ログイン 200 ＋ スケジュール 9 回 150。<b>サークル</b>の 10 は ゲーム内データ です</li>
+          <li><b>青輝石での回復</b>は 1 回 120 AP。値段は 3 回目まで 30、6 回目まで 60、9 回目まで 100、12 回目まで 150、15 回目まで 200、20 回目まで 300（ゲーム内データ・ゲーム内データ）</li>
+          <li><b>カフェ</b>は 1 号店の生産量の上限（ゲーム内データ）です</li>
+          <li><b>熟達証書</b>の週の上限は <code>MaxApMasterCoinPerWeek: 12000</code> と月額商品ぶんの +2,000 / +1,000。ミッションからはデイリーで 1 日 120、ウィークリーで週 300。ショップの品と枚数は ゲーム内データ の <code>MasterCoin</code> です</li>
           <li><b>レベルアップの全回復</b>はデータに見つからず、<a href="https://kamigame.jp/bluearchive/page/142932339821927927.html" target="_blank" rel="noopener">神ゲー攻略</a>の「即座に AP が最大値分回復する」に合わせています。AP を使い切ってから上がる前提です</li>
         </ul>
         <p><b>確かめられていないこと。</b>経験値 2 倍の期間とブーストの重なり方は「×2 したうえでブーストを掛ける」、月額商品を両方買ったときは「足し算で ＋50%」として計算しています。</p>
         <p>出典 —
-          <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（上の表の名前がついたもの）、<a href="https://kamigame.jp/bluearchive/page/142932339821927927.html" target="_blank" rel="noopener">神ゲー攻略「先生レベル」</a>（レベルアップの回復とブースト）、<a href="https://game8.jp/blue-archive/666060" target="_blank" rel="noopener">ゲームエイト「熟達証書」</a>（Lv90 のあとの変換と週の上限）。取得は <span id="ver">—</span>。</p>
+          ゲーム内データ（上の表の名前がついたもの）、<a href="https://kamigame.jp/bluearchive/page/142932339821927927.html" target="_blank" rel="noopener">神ゲー攻略「先生レベル」</a>（レベルアップの回復とブースト）、<a href="https://game8.jp/blue-archive/666060" target="_blank" rel="noopener">ゲームエイト「熟達証書」</a>（Lv90 のあとの変換と週の上限）。取得は <span id="ver">—</span>。</p>
       </details>
     </div>
 
@@ -402,8 +402,7 @@
       <b>このサイトはファンが作った非公式のものです。</b>運営とは関係ありません。
       <small>掲載しているゲーム内の画像・アイコン・名称・数値は、Nexon Games / Yostar の
       「ブルーアーカイブ」から引用したもので、著作権はすべて権利者に帰属します。
-      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> と
-      <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">ba-data</a> から取得しています。
+      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> 等から取得しています。
       権利者の方でご指摘があれば <b>@0r.not</b> までご連絡ください。</small>
     </p>
   </div>
@@ -557,7 +556,7 @@
   }
 
   /* **新米先生経験値ブーストはレベルごとに段が変わる。**
-     `DB/AccountLevelExcelTable` の `NewbieExpRatio`（10000 分率）がそれで、
+     `DB/ゲーム内データ` の `NewbieExpRatio`（10000 分率）がそれで、
      Lv50 まで ＋250%、Lv70 まで ＋200%、Lv83 まで ＋150%、Lv85 まで ＋100%、
      Lv88 まで ＋50%、そこから先は 0。**必要経験値が減るのではなく、
      もらえる経験値が増える**ので、レベルごとに割って足す。 */

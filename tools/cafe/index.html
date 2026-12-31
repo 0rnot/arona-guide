@@ -684,13 +684,13 @@
         <ul>
           <li>1 時間あたりの生産量は
             <code>(ParcelProductionCoefficient × 快適度 + ParcelProductionCorrectionValue) / 10000</code>。
-            <code>DB/CafeProductionExcelTable.json</code> の 30 行から引いています。
+            ゲーム内データ の 30 行から引いています。
             <b>10000 で割り忘れるとランク 1 で 1,875 万クレジット/時になります。</b></li>
           <li><b>10000 で割るのが正しいことの裏取り。</b>快適度を各ランクの
             <code>ComfortMax</code> に置くと、<code>ParcelStorageMax ÷ 時給</code> が
             <b>クレジットの 20 行すべてで 24.000</b>（23.998〜24.000）になります。
             倉庫がちょうど 24 時間ぶんという形で、
-            <code>Excel/ConstCommonExcelTable.json</code> の
+            ゲーム内データ の
             <code>CafeAutoChargePeriodInMsc = 3600000</code>（1 時間）とも合います。
             <b>1 行でも 0.01 以上ずれたら、データを作る側で止まります。</b></li>
           <li><b>AP は 24 時間ぶんちょうどではありません。</b>倉庫の上限が
@@ -706,32 +706,32 @@
             （1250.05 / 2291.85 / 5000 / 6771.05 / 7916.65 / 9375.6 / 10625.55）。
             ランク 3 だけ向こうが <code>3541</code> と桁を落としていて、こちらは 3,541.85 です。
             1 号店のランク 2〜5 だけ向こうが「倉庫 ÷ 24」の概数を載せているぶんずれます</li>
-          <li>快適度の上限・招待人数・タグ数は <code>DB/CafeRankExcelTable.json</code>。
+          <li>快適度の上限・招待人数・タグ数は ゲーム内データ。
             <b>1000 から 500 きざみで 5500 まで</b>で、これが並んでいない場合はデータを作る側で止まります。
             上限 5500 は
             <a href="https://game8.jp/blue-archive/645032" target="_blank" rel="noopener">ゲームエイト</a>の
             「1号店2号店ともに5500が最大値」と一致します</li>
-          <li>ランクアップの費用は <code>CafeRankExcelTable.RecipeId</code> →
-            <code>DB/RecipeExcelTable.json</code>（<code>RecipeType</code> が
-            <code>CafeRankUp</code>）→ <code>DB/RecipeIngredientExcelTable.json</code>。
+          <li>ランクアップの費用は ゲーム内データ →
+            ゲーム内データ（<code>RecipeType</code> が
+            <code>CafeRankUp</code>）→ ゲーム内データ。
             <b>ランク N の行に付くレシピは「N から N+1 へ」</b>です。
             ランク 10 の行にもレシピがありますが、上限が 10 なので使いません。
             <b>1 号店と 2 号店でクレジットが同額であることを確かめています</b></li>
-          <li>セットボーナスは <code>DB/FurnitureGroupExcelTable.json</code>。
+          <li>セットボーナスは ゲーム内データ。
             <b>2 / 3 / 5 / 7 個で ＋100 / 200 / 450 / 750</b>（<b>足し上がるので 7 個で合計 ＋1,500</b>。
             データは段ごとの数しか持たないので、
             <a href="https://kamigame.jp/bluearchive/page/143084388039553700.html" target="_blank" rel="noopener">神ゲー攻略</a>と
             <a href="https://game8.jp/blue-archive/645032" target="_blank" rel="noopener">ゲームエイト</a>で確かめました）で、
             <b><span class="n-sets">—</span> セットすべて同じ値</b>でした（1 つでも違えばセットごとに持つ形へ直します）。
-            同時に効く数は <code>ConstCommonExcelTable.CafeSetGroupApplyCount</code> の
+            同時に効く数は ゲーム内データ の
             <b><span id="src-setmax-i">—</span></b></li>
           <li>家具 <b><span id="src-furn">—</span> 個</b>とセット名は
             <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> の
-            <code>furniture</code>。<b>ba-data（<code>DB/</code>）の
-            <code>FurnitureGroupExcelTable</code> も <span class="n-sets">—</span> セットで、SchaleDB の <span class="n-sets">—</span> セットと
+            <code>furniture</code>。<b>ゲーム内データ（ゲーム内データ）の
+            ゲーム内データ も <span class="n-sets">—</span> セットで、SchaleDB の <span class="n-sets">—</span> セットと
             一致します。</b>以前は <code>Excel/</code> 側（20 セットで止まっています）を
             見ていて、足りない 5 セットに「裏が取れていない」と印を付けていました
-            （2026-08-31 に <code>DB/</code> で引き直して解消。裏が取れないセットが
+            （2026-08-31 に ゲーム内データ で引き直して解消。裏が取れないセットが
             また出たときは、一覧に印が付きます）</li>
         </ul>
         <p><b>出していないもの。</b>
@@ -742,7 +742,7 @@
           家具を床に並べる話は<a href="#pane=layout" data-go="layout">家具配置</a>の区画にあります
           （床の広さはカフェの表には無く、家具の大きさと公式テンプレートの座標から確かめています）。</p>
         <p>出典 —
-          <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（生産・ランク・レシピ・セットボーナス・道具の名前）、
+          ゲーム内データ（生産・ランク・レシピ・セットボーナス・道具の名前）、
           <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（家具・セット名・絵）。
           裏取りに <a href="https://gamerch.com/bluearchive/222609" target="_blank" rel="noopener">ブルアカ攻略wiki（Gamerch）</a>、
           <a href="https://game8.jp/blue-archive/645032" target="_blank" rel="noopener">ゲームエイト</a>。
@@ -762,7 +762,7 @@
             <span id="src-wfnm">—</span>
             <b><span class="n-furn">—</span> 個の家具のうち、縦にも横にも 20 を超えるものは 1 つもありません。</b></li>
           <li><b>公式の家具テンプレート <span class="n-tpl">—</span> 個を、その枠に置き直せること。</b>
-            <code>DB/FurnitureTemplateElementExcelTable.json</code> の各行には、
+            ゲーム内データ の各行には、
             テンプレートごとに家具の <code>PositionX</code> / <code>PositionY</code> /
             <code>Rotation</code> が入っています。<b>座標は家具の中心</b>で、
             幅が奇数のときだけ <code>.5</code> が付きます
@@ -787,11 +787,11 @@
         <ul>
           <li>家具そのものの快適度は <code>furniture</code> の <code>ComfortBonus</code>。
             <b>20 / 50 / 120 / 180 / 350 / 500 の 6 段階</b>しかありません</li>
-          <li>セットボーナスの段は <code>DB/FurnitureGroupExcelTable.json</code> の
+          <li>セットボーナスの段は ゲーム内データ の
             <code>RequiredFurnitureCount = [2, 3, 5, 7]</code> と
             <code>ComfortBonus = [100, 200, 450, 750]</code>。
             <b><span class="n-sets">—</span> セットすべて同じ値</b>でした。同時に効くセット数は
-            <code>Excel/ConstCommonExcelTable.json</code> の
+            ゲーム内データ の
             <code>CafeSetGroupApplyCount = <span id="src-setmax">3</span></code></li>
           <li><b>この 4 つは足し上がります。</b>データだけでは「置き換わる」のか
             「足し上がる」のか決められないので、外の表と突き合わせました。
@@ -814,7 +814,7 @@
             <b>2 つの数が食い違ったときは、表の下に注意書きが出ます。</b>
             もう 1 つは<b>効く 3 セットの選び方</b>で、
             この画面は<b>ボーナスが大きい順に 3 つ</b>としています</li>
-          <li>快適度の上限は <code>DB/CafeRankExcelTable.json</code> の
+          <li>快適度の上限は ゲーム内データ の
             <code>ComfortMax</code>。<b>1,000 から 500 きざみで 5,500 まで</b>で、
             これが並んでいなければデータを作る側で止まります</li>
         </ul>
@@ -836,7 +836,7 @@
           <code>characters_st.json</code> を参考にしています</p>
         <p><b>出していないもの。</b>
           <b>1 号店と 2 号店で床の形が違うかどうかは分かりません。</b>
-          <code>DB/CafeInfoExcelTable.json</code> は 2 行しかなく、持っているのは
+          ゲーム内データ は 2 行しかなく、持っているのは
           <code>IsDefault</code> と開放条件の名前、招待券の情報だけで、広さも形も入っていません。
           公式テンプレートにも「どちらの店用か」という欄がありません。
           <b>この画面は両方を 20×20 として扱っています。実際の 2 号店で合わない場合があります。</b>
@@ -850,7 +850,7 @@
           家具を「持っているかどうか」も見ていません。<b>全部持っている前提</b>の画面です。</p>
         <p>出典 —
           <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a>（家具・大きさ・快適度・セット名）、
-          <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">electricgoat/ba-data</a>（家具テンプレート・セットボーナス・カフェのランク）。
+          ゲーム内データ（家具テンプレート・セットボーナス・カフェのランク）。
           考え方の参考に
           <a href="https://kur-3dcg.github.io/Furniture-placement-simulator/" target="_blank" rel="noopener">kur-3dcg／家具シミュレーションツール</a>。
           セットボーナスの積み上げの裏取りに
@@ -907,8 +907,7 @@
       <b>このサイトはファンが作った非公式のものです。</b>運営とは関係ありません。
       <small>掲載しているゲーム内の画像・アイコン・名称・数値は、Nexon Games / Yostar の
       「ブルーアーカイブ」から引用したもので、著作権はすべて権利者に帰属します。
-      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> と
-      <a href="https://github.com/electricgoat/ba-data" target="_blank" rel="noopener">ba-data</a> から取得しています。
+      ツールの計算に使うデータは <a href="https://schaledb.com/" target="_blank" rel="noopener">SchaleDB</a> 等から取得しています。
       権利者の方でご指摘があれば <b>@0r.not</b> までご連絡ください。</small>
     </p>
   </div>
@@ -1043,7 +1042,7 @@ window.cafePut = function (key, val) {
   }
 
   /* ---- 一度だけ組む ---- */
-  /* **段のボーナスは足し上がる。**`FurnitureGroupExcelTable` は段ごとの数しか
+  /* **段のボーナスは足し上がる。**`ゲーム内データ` は段ごとの数しか
      持たないので、データだけでは累積かどうか決められない。外の 2 つが
      どちらも「7 個で合計 1,500」と書いていたので、積み上げで出す
      （2026-08-30。それまで「7 個 ＋750」と非累積で書いていて、
@@ -1732,7 +1731,7 @@ window.cafePut = function (key, val) {
     el('settb').innerHTML = c.rows.map(function (r) {
       if (r.n !== r.k) dup = true;
       return '<tr' + (r.on ? '' : ' class="rowoff"') + '><td class="nmc">' +
-        esc(setnm[r.g] || ('セット' + r.g)) + (setok[r.g] ? '' : '<small>※ ba-data 側に無いセット</small>') +
+        esc(setnm[r.g] || ('セット' + r.g)) + (setok[r.g] ? '' : '<small>※ ゲーム内データ 側に無いセット</small>') +
         '</td><td>' + r.n + '</td><td>' + r.k + '</td><td>' +
         (r.on ? '<b>＋' + num(r.b) + '</b>' : (r.b ? '（' + num(r.b) + '／効いていません）' : '—')) +
         '</td></tr>';
