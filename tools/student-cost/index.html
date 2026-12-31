@@ -721,7 +721,7 @@
             神名文字は <code>30 / 80 / 100 / 120</code> で合計 <b>330 個</b>、クレジットは
             <code>10,000 / 40,000 / 200,000 / 1,000,000</code> で合計 <b>1,250,000</b> です。
             <b>1 人でも違う値が出たら、データを作る側で止まるようにしてあります。</b></li>
-          <li>絆ランクの上限は同じ表の <code>MaxFavorLevel</code>。★1 から順に <code>10 / 10 / 20 / 30 / 100</code> で、★3 で 20、★4 で 30、★5 で 100 まで開きます。<b>★4 のぶんは 20 から 30 に上がりました</b>（ゲーム内データ の 817 行のうち 810 行がこの並び。止まっている <code>Excel/</code> 側はまだ 20 です）</li>
+          <li>絆ランクの上限は同じ表の <code>MaxFavorLevel</code>。★1 から順に <code>10 / 10 / 20 / 30 / 100</code> で、★3 で 20、★4 で 30、★5 で 100 まで開きます。<b>★4 のぶんは 20 から 30 に上がりました</b>（817 行のうち 810 行がこの並び）</li>
         </ul>
 
         <p><b>★5 のあとは「限界解放」です。</b>★の上げ方を<b>神秘解放</b>、固有武器の上げ方を<b>限界解放</b>と呼び分けます
@@ -742,12 +742,12 @@
         <p><b>固有3→固有4 の神名文字 200 個も、いまはゲームのデータに入っています。</b>
           ゲーム内データ の <code>IngredientAmount</code> が
           <code>200</code>、<code>CostAmount</code> が <code>2,000,000</code> です。
-          <b>止まっている <code>Excel/</code> 側では <code>1</code> の仮置きのままで、</b>
+          
           2026-08-31 まではここだけ
           <a href="https://game8.jp/blue-archive/706922" target="_blank" rel="noopener">game8 の「固有武器★4の解放必要素材」</a>の
           200 個で補っていました。<b>データ側の値と、外から取っていた値は同じでした。</b></p>
         <p><b>固有4 で増えるものもデータに入っています</b>（ゲーム内データ の
-          <code>StatType</code> / <code>StatValue</code> の 4 番目。<code>Excel/</code> 側は <code>None</code> のままです）。
+          <code>StatType</code> / <code>StatValue</code> の 4 番目。）。
           ストライカーは <code>Enhance〇〇Rate_Base</code> が <code>1000</code>＝<b>自分の攻撃属性の特効 ＋10%</b>で <span id="e-src-main">—</span> 人、
           スペシャルは <code>MaxCostIncrease_Base</code> が <code>5000</code>＝<b>コスト上限 ＋0.5</b>で <span id="e-src-sup">—</span> 人。
           <b><span id="e-src-n3">—</span> 人ぜんぶが、その子の <code>SquadType</code> と <code>BulletType</code> どおりでした</b>

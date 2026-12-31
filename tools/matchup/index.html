@@ -345,7 +345,7 @@
           <li><a href="https://schaledb.com/data/config.json" target="_blank" rel="noopener">SchaleDB の <code>config.json</code></a> の <code>TypeEffectiveness</code>。攻撃属性 6 種 × 装甲 7 種が全部入っています</li>
           <li>ゲーム内データ（56 行 = 攻撃属性 8 種 × 装甲 7 種）。<code>DamageRate</code> が 10000 分率で、<code>20000</code> が ×2.0 です</li>
           <li><b>重なる <span id="src-n">—</span> 升は 1 つずつ照合して、ぜんぶ一致しました。</b>食い違う升が出たらデータを作るときに止まります</li>
-          <li><b>「分解（Chemical）」と「複合装甲（CompositeArmor）」の行は ゲーム内データ 側に入っています</b>（同じリポジトリの <code>Excel/</code> 側は 42 行のまま止まっていて、この 14 行がありません）。<b>複合装甲の生徒も 2 人います。</b></li>
+          <li><b>「分解（Chemical）」と「複合装甲（CompositeArmor）」の行は ゲーム内データ 側に入っています</b>。<b>複合装甲の生徒も 2 人います。</b></li>
           <li>分解と複合装甲の升は<a href="https://gamerch.com/bluearchive/186855" target="_blank" rel="noopener">ブルアカ攻略wiki（Gamerch）「分解と複合装甲の相性」</a>とも一致しました——「分解は複合装甲に 2 倍有利／重装甲に 1.5 倍有利／軽装備に半減／その他は等倍」「複合装甲は分解に 2 倍弱点／神秘・振動に半減／その他は等倍」。<b>データと記事が別々に一致したので、読み違いではありません。</b></li>
         </ul>
         <p><b>×1.5 という段があります。</b>振動 → 特殊装甲と、分解 → 重装甲の 2 つだけです（<code>DamageAttribute</code> が <code>Effective</code>）。ほかは ×2.0 / ×1.0 / ×0.5 の 3 段です。</p>
